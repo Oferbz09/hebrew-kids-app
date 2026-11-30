@@ -32,6 +32,16 @@ routing is hash-based, and progress is kept in `localStorage` for the `file://` 
 same file path in the same browser to keep progress. Recorded audio in single-file mode must be bundled via
 `src/audio/recordings.ts` (runtime `manifest.json` loading is skipped on `file://`).
 
+## GitHub Pages
+
+`docs/index.html` is the single-file build (self-contained, no service worker, relative/hash routing), so it
+works from a repo subpath like `https://<user>.github.io/hebrew-kids-app/`. Enable Pages with
+*Settings → Pages → Deploy from a branch → `main` / `/docs`*. Refresh it with:
+
+```bash
+npm run build:single && cp ../hebrew-kids-app-release/hebrew-kids-app.html docs/index.html
+```
+
 ## What's inside
 
 | Section | Route | Notes |
