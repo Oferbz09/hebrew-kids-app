@@ -1,0 +1,131 @@
+import { useSyncExternalStore } from 'react';
+import { NIKUD_LEVEL_XP, STARS_PER_STICKER } from '../config';
+import { ALL_VOWEL_IDS, type VowelId } from '../data/nikud';
+import { STICKERS } from '../data/stickers';
+
+export interface Settings {
+  /** nikud selected for practice – all exercises respect it */
+  vowels: VowelId[];
+  speechRate: number;
+  owlSpeaks: boolean;
+  sfx: boolean;
+}
+
+export interface Progress {
+  stars: number;
+  stickers: number; // count unlocked (STICKERS[0..n-1])
+  /** best tracing result per letter (0-3 stars) */
+  letters: Record<string, number>;
+  /** xp per vowel (correct answers that used it) */
+  nikudXp: Partial<Record<VowelId, number>>;
+  storiesRead: string[];
+  gamesPlayed: Record<string, number>;
+}
+
+export interface AppState {
+  settings: Settings;
+  progress: Progress;
+}
+
+const KEY = 'hebrew-kids-app:v1';
+
+const defaultState = (): AppState => ({
+  settings: { vowels: ['kamatz', 'patach'], speechRate: 0.85, owlSpeaks: true, sfx: true },
+  progress: { stars: 0, stickers: 0, letters: {}, nikudXp: {}, storiesRead: [], gamesPlayed: {} },
+});
+
+function load(): AppState {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw) as Partial<AppState>;
+    const d = defaultState();
+    const vowels = (parsed.settings?.vowels ?? d.settings.vowels).filter((v) => ALL_VOWEL_IDS.includes(v));
+    return {
+      settings: { ...d.settings, ...parsed.settings, vowels: vowels.length ? vowels : d.settings.vowels },
+      progress: { ...d.progress, ...parsed.progress },
+    };
+  } catch {
+    return defaultState();
+  }
+}
+
+let state: AppState = load();
+const listeners = new Set<() => void>();
+type RewardListener = (e: RewardEvent) => void;
+const rewardListeners = new Set<RewardListener>();
+
+export type RewardEvent =
+  | { type: 'stars'; amount: number }
+  | { type: 'sticker'; sticker: string }
+  | { type: 'level'; label: string; level: number };
+
+function set(next: AppState) {
+  state = next;
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch {
+    /* storage full / private mode */
+  }
+  listeners.forEach((l) => l());
+}
+
+const emit = (e: RewardEvent) => rewardListeners.forEach((l) => l(e));
+export const onReward = (l: RewardListener) => {
+  rewardListeners.add(l);
+  return () => void rewardListeners.delete(l);
+};
+
+export function useAppState(): AppState {
+  return useSyncExternalStore(
+    (l) => {
+      listeners.add(l);
+      return () => void listeners.delete(l);
+    },
+    () => state,
+  );
+}
+export const getState = () => state;
+
+export const nikudLevel = (xp = 0) => NIKUD_LEVEL_XP.filter((t) => xp >= t).length;
+
+export const actions = {
+  updateSettings(patch: Partial<Settings>) {
+    set({ ...state, settings: { ...state.settings, ...patch } });
+  },
+  addStars(amount: number) {
+    const stars = state.progress.stars + amount;
+    const unlockedShould = Math.min(STICKERS.length, Math.floor(stars / STARS_PER_STICKER));
+    const prevStickers = state.progress.stickers;
+    set({ ...state, progress: { ...state.progress, stars, stickers: Math.max(prevStickers, unlockedShould) } });
+    emit({ type: 'stars', amount });
+    for (let i = prevStickers; i < unlockedShould; i++) emit({ type: 'sticker', sticker: STICKERS[i] });
+  },
+  recordLetter(letter: string, stars: number) {
+    const prev = state.progress.letters[letter] ?? 0;
+    set({ ...state, progress: { ...state.progress, letters: { ...state.progress.letters, [letter]: Math.max(prev, stars) } } });
+  },
+  addNikudXp(vowels: Iterable<VowelId>, amount = 1) {
+    const xp = { ...state.progress.nikudXp };
+    const levelUps: { v: VowelId; level: number }[] = [];
+    for (const v of new Set(vowels)) {
+      const before = nikudLevel(xp[v]);
+      xp[v] = (xp[v] ?? 0) + amount;
+      const after = nikudLevel(xp[v]);
+      if (after > before) levelUps.push({ v, level: after });
+    }
+    set({ ...state, progress: { ...state.progress, nikudXp: xp } });
+    levelUps.forEach((l) => emit({ type: 'level', label: l.v, level: l.level }));
+  },
+  markStory(id: string) {
+    if (state.progress.storiesRead.includes(id)) return;
+    set({ ...state, progress: { ...state.progress, storiesRead: [...state.progress.storiesRead, id] } });
+  },
+  recordGame(id: string) {
+    const g = state.progress.gamesPlayed;
+    set({ ...state, progress: { ...state.progress, gamesPlayed: { ...g, [id]: (g[id] ?? 0) + 1 } } });
+  },
+  resetProgress() {
+    set({ ...state, progress: defaultState().progress });
+  },
+};

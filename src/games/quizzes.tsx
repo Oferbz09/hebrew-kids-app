@@ -1,0 +1,201 @@
+/** Question generators for the quiz-style games. All respect the selected nikud. */
+import type { Question } from './Quiz';
+import type { VowelId } from '../data/nikud';
+import { VOWELS, VOWEL_BY_ID } from '../data/nikud';
+import { BASE_LETTERS } from '../data/letters';
+import { WORD_ENTRIES, wordsFor, sentencesFor, type WordEntry } from '../lib/content';
+import { QUIZ_ROUND_LENGTH } from '../config';
+import {
+  clusters, isHebLetter, pick, sample, shuffle, stripNikud, toFinal, unitText, unitWithVowel, units, wordVowels,
+  type Unit,
+} from '../lib/hebrew';
+
+const MATRES = new Set(['א', 'ה', 'ו', 'י']);
+const HOMOPHONES: string[][] = [['א', 'ע'], ['ט', 'ת'], ['כ', 'ק'], ['ס', 'ש'], ['ח', 'כ'], ['ו', 'ב'], ['ה', 'א']];
+const soundsLike = (a: string, b: string) => HOMOPHONES.some((g) => g.includes(a) && g.includes(b));
+const HATAF = /[\u05B1-\u05B3]/;
+
+/** Render a word, replacing the unit at `u` with custom content. */
+function WordWithGap({ word, u, gap }: { word: string; u: Unit; gap: React.ReactNode }) {
+  const cs = clusters(word);
+  const skip = new Set([u.index, ...(u.mater ? [cs.indexOf(u.mater)] : [])]);
+  return (
+    <span className="quiz-word nikud">
+      {cs.map((c, i) =>
+        i === u.index ? (
+          <span key={i} className="gap">{gap}</span>
+        ) : skip.has(i) ? null : (
+          <span key={i}>{c.text}</span>
+        ),
+      )}
+    </span>
+  );
+}
+
+function pickWords(vowels: VowelId[], n: number, filter: (w: WordEntry) => boolean = () => true): WordEntry[] {
+  let pool = wordsFor(vowels, n).filter(filter);
+  if (pool.length < n) pool = [...pool, ...WORD_ENTRIES.filter((w) => filter(w) && !pool.includes(w))];
+  const chosen = shuffle(pool).slice(0, n);
+  while (chosen.length < n) chosen.push(pick(pool));
+  return chosen;
+}
+
+// ---------------------------------------------------------------- missing letter
+export function fillLetterQuestions(vowels: VowelId[]): Question[] {
+  return pickWords(vowels, QUIZ_ROUND_LENGTH, (w) => stripNikud(w.word).length >= 2).map((w, qi) => {
+    const us = units(w.word);
+    const cands = us.filter((u, k) => u.vowel !== null || (k === us.length - 1 && !MATRES.has(u.cluster.base)));
+    const preferred = cands.filter((u) => u.vowel && vowels.includes(u.vowel));
+    const u = pick(preferred.length ? preferred : cands);
+    const isLast = u === us[us.length - 1] && !u.mater;
+    const correct = u.cluster.base;
+    const pool = BASE_LETTERS.map((l) => l.id).filter((l) => l !== correct && !soundsLike(l, correct) && toFinal(l) !== correct);
+    const letters = [correct, ...sample(pool, 3).map((l) => (isLast ? toFinal(l) : l))];
+    const vowelMarks = [...u.cluster.marks].filter((m) => /[\u05B0-\u05BB\u05C7]/.test(m)).join('');
+    return {
+      key: `fl${qi}${w.word}`,
+      prompt: (
+        <>
+          <span className="quiz-emoji">{w.emoji}</span>
+          <WordWithGap word={w.word} u={u} gap={<span className="gap-box">{'\u25CC' + vowelMarks}{u.mater?.text}</span>} />
+        </>
+      ),
+      promptSay: w.word,
+      solved: (
+        <>
+          <span className="quiz-emoji">{w.emoji}</span>
+          <WordWithGap word={w.word} u={u} gap={<span className="gap-filled">{unitText(u)}</span>} />
+        </>
+      ),
+      solvedSay: w.word,
+      options: shuffle(letters).map((l) => ({ id: l, content: <span className="opt-letter">{l}</span>, correct: l === correct })),
+      vowels: wordVowels(w.word),
+      optionClass: 'letters',
+    };
+  });
+}
+
+// ---------------------------------------------------------------- choose the nikud
+export function chooseNikudQuestions(vowels: VowelId[]): Question[] {
+  const ok = (u: Unit) => u.vowel !== null && !HATAF.test(u.cluster.marks) && isHebLetter(u.cluster.base) && !(u.vowel === 'shuruk' && !u.mater);
+  return pickWords(vowels, QUIZ_ROUND_LENGTH, (w) => units(w.word).some((u, k, a) => ok(u) && !(u.vowel === 'shva' && k === a.length - 1))).map((w, qi) => {
+    const us = units(w.word);
+    const cands = us.filter((u, k) => ok(u) && !(u.vowel === 'shva' && k === us.length - 1));
+    const preferred = cands.filter((u) => vowels.includes(u.vowel!));
+    const u = pick(preferred.length ? preferred : cands);
+    const right = u.vowel!;
+    const sound = VOWEL_BY_ID[right].sound;
+    // distractors must SOUND different (kamatz vs patach would be unfair)
+    const others = (list: VowelId[]) => list.filter((v) => VOWEL_BY_ID[v].sound !== sound && v !== 'shva');
+    let distract = sample(others(vowels), 2);
+    if (distract.length < 2) distract = [...distract, ...sample(others(VOWELS.map((v) => v.id)).filter((v) => !distract.includes(v)), 2 - distract.length)];
+    const opts = shuffle([
+      { id: right, text: unitText(u), correct: true },
+      ...distract.map((v) => ({ id: v, text: unitWithVowel(u, v), correct: false })),
+    ]);
+    return {
+      key: `cn${qi}${w.word}`,
+      prompt: (
+        <>
+          <span className="quiz-emoji">{w.emoji}</span>
+          <WordWithGap word={w.word} u={u} gap={<span className="gap-box">{unitWithVowel(u, null)}</span>} />
+        </>
+      ),
+      promptSay: w.word,
+      solved: (
+        <>
+          <span className="quiz-emoji">{w.emoji}</span>
+          <WordWithGap word={w.word} u={u} gap={<span className="gap-filled">{unitText(u)}</span>} />
+        </>
+      ),
+      solvedSay: w.word,
+      options: opts.map((o) => ({ id: o.id, content: <span className="opt-syl nikud">{o.text}</span>, correct: o.correct })),
+      vowels: [right],
+      optionClass: 'letters',
+    };
+  });
+}
+
+// ---------------------------------------------------------------- picture ↔ word
+export function pictureMatchQuestions(vowels: VowelId[]): Question[] {
+  return pickWords(vowels, QUIZ_ROUND_LENGTH).map((w, qi) => {
+    const pool = wordsFor(vowels, 12).filter((x) => x.emoji !== w.emoji && x.plain !== w.plain);
+    const distract = sample(pool.length >= 2 ? pool : WORD_ENTRIES.filter((x) => x.emoji !== w.emoji), 2);
+    const opts = shuffle([w, ...distract]);
+    const pictureToWord = qi % 2 === 0;
+    return pictureToWord
+      ? {
+          key: `pm${qi}`,
+          prompt: <span className="quiz-emoji huge">{w.emoji}</span>,
+          solved: (
+            <>
+              <span className="quiz-emoji">{w.emoji}</span>
+              <span className="quiz-word nikud">{w.word}</span>
+            </>
+          ),
+          solvedSay: w.word,
+          options: opts.map((o) => ({ id: o.word, content: <span className="opt-word nikud">{o.word}</span>, correct: o === w })),
+          vowels: w.vowels,
+        }
+      : {
+          key: `pm${qi}`,
+          prompt: <span className="quiz-word nikud">{w.word}</span>,
+          promptSay: w.word,
+          solvedSay: w.word,
+          options: opts.map((o) => ({ id: o.word, content: <span className="opt-emoji">{o.emoji}</span>, correct: o === w })),
+          vowels: w.vowels,
+          optionClass: 'emojis',
+        };
+  });
+}
+
+// ---------------------------------------------------------------- missing word in a sentence
+export function fillWordQuestions(vowels: VowelId[]): Question[] {
+  const sentences = shuffle(sentencesFor(vowels, QUIZ_ROUND_LENGTH)).slice(0, QUIZ_ROUND_LENGTH);
+  const wordPool = wordsFor(vowels, 20);
+  return sentences.map((s, qi) => {
+    const tokens = s.text.split(/\s+/);
+    const idxs = tokens.map((t, k) => ({ t, k })).filter(({ t }) => stripNikud(t).replace(/[^\u05D0-\u05EA]/g, '').length >= 2);
+    const { k } = pick(idxs);
+    const tok = tokens[k];
+    const m = tok.match(/^(.*?)([.,!?:]*)$/)!;
+    const answer = m[1];
+    const punct = m[2];
+    const distract = sample(
+      wordPool.map((x) => x.word).filter((x) => stripNikud(x) !== stripNikud(answer)),
+      2,
+    );
+    const render = (fill: React.ReactNode) => (
+      <span className="quiz-sentence nikud">
+        {tokens.map((t, j) =>
+          j === k ? (
+            <span key={j}>
+              {fill}
+              {punct}{' '}
+            </span>
+          ) : (
+            <span key={j}>{t} </span>
+          ),
+        )}
+      </span>
+    );
+    return {
+      key: `fw${qi}`,
+      prompt: (
+        <>
+          <span className="quiz-emoji">{s.emoji}</span>
+          {render(<span className="gap-line">____</span>)}
+        </>
+      ),
+      solved: (
+        <>
+          <span className="quiz-emoji">{s.emoji}</span>
+          {render(<span className="gap-filled">{answer}</span>)}
+        </>
+      ),
+      solvedSay: s.text,
+      options: shuffle([answer, ...distract]).map((o) => ({ id: o, content: <span className="opt-word nikud">{o}</span>, correct: o === answer, say: o })),
+      vowels: s.vowels,
+    };
+  });
+}
