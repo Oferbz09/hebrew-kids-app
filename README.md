@@ -19,6 +19,19 @@ npm run e2e            # Playwright end-to-end run (needs `npm run preview` runn
 `base: './'` is set in `vite.config.ts`, so `dist/` works from any sub-path / static host
 (Netlify, Vercel, GitHub Pages, S3…). On a tablet use *Add to Home Screen* to install it.
 
+## Single-file release (double-click, no server)
+
+```bash
+npm run build:single   # → ../hebrew-kids-app-release/hebrew-kids-app.html (~0.5 MB)
+npm run e2e:single     # opens it via file:// in headless Chromium and plays through it
+```
+
+Everything (JS, CSS, Rubik/Varela Round fonts, the owl image) is inlined; pictures are emoji, so no image
+files are needed. The PWA/service worker is disabled in this mode (`--mode single`, see `vite.config.ts`),
+routing is hash-based, and progress is kept in `localStorage` for the `file://` origin — so keep opening the
+same file path in the same browser to keep progress. Recorded audio in single-file mode must be bundled via
+`src/audio/recordings.ts` (runtime `manifest.json` loading is skipped on `file://`).
+
 ## What's inside
 
 | Section | Route | Notes |

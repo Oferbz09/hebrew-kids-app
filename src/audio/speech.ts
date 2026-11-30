@@ -10,6 +10,7 @@ let manifestLoaded = false;
 export async function loadAudioManifest() {
   if (manifestLoaded) return;
   manifestLoaded = true;
+  if (__SINGLE_FILE__ || location.protocol === 'file:') return; // no fetch on file:// – use RECORDINGS instead
   try {
     const res = await fetch(`${import.meta.env.BASE_URL}audio/manifest.json`, { cache: 'no-cache' });
     if (res.ok) manifest = await res.json();

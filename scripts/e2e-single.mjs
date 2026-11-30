@@ -1,0 +1,112 @@
+/**
+ * Verifies the single-file release by opening it via file:// (no server).
+ *   npm run build:single && npm run e2e:single
+ */
+import { chromium } from 'playwright';
+import path from 'node:path';
+import fs from 'node:fs';
+
+const FILE = path.resolve(process.env.SINGLE_FILE ?? '../hebrew-kids-app-release/hebrew-kids-app.html');
+const URL = 'file://' + FILE;
+const SHOTS = path.resolve('../hebrew-kids-app-shots');
+fs.mkdirSync(SHOTS, { recursive: true });
+
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 820, height: 1180 }, locale: 'he-IL' });
+const page = await ctx.newPage();
+const errors = [];
+const external = [];
+page.on('pageerror', (e) => errors.push(String(e)));
+page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+page.on('request', (r) => { const u = r.url(); if (!u.startsWith('data:') && !u.startsWith('blob:') && u.split('#')[0] !== URL) external.push(u); });
+
+const ok = (c, m) => { if (!c) throw new Error('FAILED: ' + m); console.log('✓', m); };
+const go = async (h) => { await page.goto(URL + '#/' + h); await page.waitForTimeout(500); };
+const stars = async () => +(await page.locator('[data-testid=star-count]').first().innerText());
+
+await page.goto(URL);
+await page.evaluate(() => localStorage.clear());
+await page.reload();
+await page.waitForTimeout(1000);
+ok(await page.locator('[data-testid=tile-letters]').isVisible(), 'home renders from file://');
+ok(await page.locator('img.owl').evaluate((i) => i.complete && i.naturalWidth > 0 && i.src.startsWith('data:')), 'owl image inlined & loaded');
+ok(await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('40px Rubik', 'בָּ') && [...document.fonts].some((f) => f.family.includes('Rubik') && f.status === 'loaded'); }), 'Rubik (nikud font) loaded from inline data');
+ok(await page.evaluate(() => !navigator.serviceWorker?.controller), 'no service worker in single-file mode');
+await page.screenshot({ path: path.join(SHOTS, '20-single-file-home.png') });
+
+// letters + tracing
+await page.click('[data-testid=tile-letters]');
+await page.waitForTimeout(400);
+ok((await page.locator('.letter-tile').count()) === 27, 'letters screen (27 letters)');
+await page.click('[data-testid="letter-ג"]');
+await page.click('[data-testid=tab-trace]');
+await page.waitForTimeout(400);
+const n = await page.locator('.stroke-guide').count();
+for (let i = 0; i < n; i++) {
+  const pts = await page.evaluate((i) => {
+    const p = document.querySelectorAll('.stroke-guide')[i]; const m = p.ownerSVGElement.getScreenCTM(); const len = p.getTotalLength();
+    return Array.from({ length: 51 }, (_, k) => { const q = p.getPointAtLength((len * k) / 50); return { x: q.x * m.a + m.e, y: q.y * m.d + m.f }; });
+  }, i);
+  await page.mouse.move(pts[0].x, pts[0].y); await page.mouse.down();
+  for (const p of pts) await page.mouse.move(p.x, p.y, { steps: 2 });
+  await page.mouse.up(); await page.waitForTimeout(250);
+}
+await page.waitForTimeout(400);
+ok((await page.locator('[data-testid=tracer]').getAttribute('data-finished')) === '1', 'tracing letter ג completed');
+ok((await stars()) >= 1, 'stars awarded for tracing');
+
+// story
+await go('stories');
+await page.locator('[data-testid=story-grid] .story-card').first().click();
+await page.waitForTimeout(400);
+await page.locator('[data-testid=story-word]').first().click();
+await page.waitForTimeout(150);
+ok((await page.locator('.word.hl').count()) === 1, 'story word tap highlights');
+for (let g = 0; g < 15 && !(await page.locator('[data-testid=story-done]').count()); g++) { await page.click('[data-testid=story-next]'); await page.waitForTimeout(200); }
+ok(await page.locator('[data-testid=story-done]').isVisible(), 'story finished');
+
+// game 1: picture ↔ word
+await go('games/picture');
+await page.locator('[data-testid=option][data-correct="0"]').first().click();
+await page.waitForTimeout(250);
+ok((await page.locator('.option.wrong').count()) === 1, 'picture game: gentle wrong answer');
+for (let q = 0; q < 12 && !(await page.locator('[data-testid=round-complete]').count()); q++) {
+  await page.locator('[data-testid=option][data-correct="1"]').click(); await page.waitForTimeout(2100);
+}
+ok(await page.locator('[data-testid=round-complete]').isVisible(), 'picture game round completed');
+
+// game 2: memory
+await go('games/memory');
+await page.waitForTimeout(400);
+const pairs = await page.locator('[data-testid=mem-card]').evaluateAll((els) => els.map((e) => e.dataset.pair));
+const done = new Set();
+for (let i = 0; i < pairs.length; i++) {
+  if (done.has(pairs[i])) continue;
+  const j = pairs.findIndex((p, k) => k !== i && p === pairs[i]);
+  await page.locator('[data-testid=mem-card]').nth(i).click(); await page.waitForTimeout(150);
+  await page.locator('[data-testid=mem-card]').nth(j).click(); await page.waitForTimeout(700);
+  done.add(pairs[i]);
+}
+await page.waitForTimeout(900);
+ok(await page.locator('[data-testid=round-complete]').isVisible(), 'memory game completed');
+
+// rewards
+await go('rewards');
+await page.waitForTimeout(500);
+const before = await stars();
+ok(before >= 8, `rewards shows ${before} stars`);
+await page.screenshot({ path: path.join(SHOTS, '21-single-file-rewards.png') });
+
+// persistence across reload (and a fresh page load of the file)
+await page.reload();
+await page.waitForTimeout(600);
+ok((await stars()) === before, `stars persist after reload (${before})`);
+const page2 = await ctx.newPage();
+await page2.goto(URL + '#/letters');
+await page2.waitForTimeout(600);
+ok(await page2.locator('[data-testid="letter-ג"] .mini-stars').innerText().then((t) => t.includes('★')), 'letter progress persists in a new tab');
+
+ok(external.length === 0, 'no network requests besides the file itself' + (external.length ? ': ' + external.join(', ') : ''));
+ok(errors.length === 0, 'no console/page errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
+await browser.close();
+console.log('\nSINGLE-FILE E2E PASSED');
