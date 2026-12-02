@@ -38,6 +38,8 @@ export interface Progress {
   nikudXp: Partial<Record<VowelId, number>>;
   storiesRead: string[];
   gamesPlayed: Record<string, number>;
+  /** in-progress reader: page + completed page checks, so leaving mid-story can resume */
+  storyCursor: Record<string, { page: number; ready: number[]; phase?: 'read' | 'quiz' }>;
 }
 
 export interface AppState {
@@ -63,7 +65,7 @@ const defaultState = (): AppState => ({
     owlSpeaks: true,
     sfx: true,
   },
-  progress: { stars: 0, stickers: 0, letters: {}, nikudXp: {}, storiesRead: [], gamesPlayed: {} },
+  progress: { stars: 0, stickers: 0, letters: {}, nikudXp: {}, storiesRead: [], gamesPlayed: {}, storyCursor: {} },
 });
 
 function load(): AppState {
@@ -76,7 +78,7 @@ function load(): AppState {
     // Progress (stars, stickers, letters, nikud xp, stories, games) is kept as-is.
     const vowels = (parsed.settings?.vowels ?? d.settings.vowels).filter((v) => ALL_VOWEL_IDS.includes(v));
     const letters = (parsed.settings?.letters ?? ALL_LETTERS).filter((l) => ALL_LETTERS.includes(l));
-    const progress = { ...d.progress, ...parsed.progress };
+    const progress = { ...d.progress, ...parsed.progress, storyCursor: { ...d.progress.storyCursor, ...(parsed.progress?.storyCursor ?? {}) } };
     const profile = { ...d.profile, ...parsed.profile };
     // Returning v1 users (progress already saved, no profile yet) skip first-launch
     // onboarding so their stars and settings stay; they can fill the profile later.
@@ -177,6 +179,14 @@ export const actions = {
   markStory(id: string) {
     if (state.progress.storiesRead.includes(id)) return;
     set({ ...state, progress: { ...state.progress, storiesRead: [...state.progress.storiesRead, id] } });
+  },
+  saveStoryCursor(id: string, cursor: { page: number; ready: number[]; phase?: 'read' | 'quiz' }) {
+    set({ ...state, progress: { ...state.progress, storyCursor: { ...state.progress.storyCursor, [id]: cursor } } });
+  },
+  clearStoryCursor(id: string) {
+    const storyCursor = { ...state.progress.storyCursor };
+    delete storyCursor[id];
+    set({ ...state, progress: { ...state.progress, storyCursor } });
   },
   recordGame(id: string) {
     const g = state.progress.gamesPlayed;

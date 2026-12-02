@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { TopBar } from '../components/TopBar';
 import { SceneView } from '../components/SceneView';
 import { STORY_ENTRIES, seriesOf } from '../lib/content';
+import { inferPageCheck, sameWord, type PageCheck } from '../lib/pageCheck';
 import { preloadAudio, speakTracked, speakWordOf, stopSpeaking } from '../audio/speech';
-import { actions, useAppState } from '../state/store';
+import { actions, getState, useAppState } from '../state/store';
 import { STARS_PER_STORY } from '../config';
 import { celebrate } from '../lib/confetti';
 import { sfx } from '../audio/sfx';
@@ -29,56 +30,109 @@ export function StoryReader({ id }: { id: string }) {
   const series = seriesOf(story);
   const nextChapter = series?.chapters.find((c) => (c.chapter ?? 0) === (story.chapter ?? 0) + 1);
   const { progress } = useAppState();
-  const [page, setPage] = useState(0);
+  const saved = progress.storyCursor?.[id];
+  const [page, setPage] = useState(saved?.page ?? 0);
   const [dir, setDir] = useState<'fwd' | 'back'>('fwd');
   const [hl, setHl] = useState<number | null>(null);
   const [reading, setReading] = useState(false);
-  const [phase, setPhase] = useState<Phase>('read');
-  const [ready, setReady] = useState<Record<number, boolean>>({});
-  const [tapped, setTapped] = useState<Record<number, number[]>>({});
+  const [phase, setPhase] = useState<Phase>(saved?.phase === 'quiz' ? 'quiz' : 'read');
+  const [ready, setReady] = useState<Record<number, boolean>>(
+    Object.fromEntries((saved?.ready ?? []).map((i: number) => [i, true])),
+  );
   const [wrong, setWrong] = useState<string | null>(null);
+  const skipSave = useRef(true);
   const cancel = useRef(false);
   const p = story.pages[page];
   const words = p.text.split(/\s+/);
   const back = series ? `stories/series-${series.id}` : 'stories';
   const pageReady = !!ready[page];
+  const check: PageCheck = useMemo(
+    () => inferPageCheck(p, story, page),
+    // page text is stable per story+index
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [story.id, page],
+  );
   const quizOpts = useMemo(() => shuffleOpts(story.quiz.options, story.id), [story]);
+  const askOpts = useMemo(
+    () => (check.kind === 'ask' ? shuffleOpts(check.options, `${story.id}:${page}`) : []),
+    [check, story.id, page],
+  );
 
   useEffect(() => {
-    setPage(0);
-    setPhase('read');
-    setReady({});
-    setTapped({});
+    const cur = getState().progress.storyCursor?.[id];
+    setPage(cur?.page ?? 0);
+    setPhase(cur?.phase === 'quiz' ? 'quiz' : 'read');
+    setReady(Object.fromEntries((cur?.ready ?? []).map((i: number) => [i, true])));
     setWrong(null);
+    skipSave.current = true;
     preloadAudio(story.pages.map((x) => x.text));
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (skipSave.current) {
+      skipSave.current = false;
+      return;
+    }
+    if (phase === 'done') {
+      actions.clearStoryCursor(id);
+      return;
+    }
+    const readyPages = Object.entries(ready)
+      .filter(([, v]) => v)
+      .map(([k]) => Number(k));
+    actions.saveStoryCursor(id, { page, ready: readyPages, phase });
+  }, [id, page, ready, phase]);
   useEffect(() => {
     cancel.current = true;
     stopSpeaking();
     setHl(null);
     setReading(false);
+    setWrong(null);
   }, [page, id]);
   useEffect(() => () => stopSpeaking(), []);
 
-  const markTapped = (i: number) => {
-    setTapped((prev) => {
-      const cur = new Set(prev[page] ?? []);
-      cur.add(i);
-      const list = [...cur];
-      if (list.length >= words.length) setReady((r) => ({ ...r, [page]: true }));
-      return { ...prev, [page]: list };
-    });
-  };
-  const markPageRead = () => {
-    setTapped((prev) => ({ ...prev, [page]: words.map((_, i) => i) }));
+  const passPage = () => {
     setReady((r) => ({ ...r, [page]: true }));
+    setWrong(null);
+  };
+
+  const onWrong = (key: string) => {
+    sfx.gentle();
+    setWrong(key);
+    window.setTimeout(() => setWrong((w) => (w === key ? null : w)), 700);
+  };
+
+  const onTapWord = (i: number, raw: string) => {
+    if (check.kind !== 'tap' || pageReady) {
+      cancel.current = true;
+      setHl(i);
+      void speakWordOf(p.text, i).then(() => setHl((h) => (h === i ? null : h)));
+      return;
+    }
+    cancel.current = true;
+    setHl(i);
+    void speakWordOf(p.text, i).then(() => setHl((h) => (h === i ? null : h)));
+    if (sameWord(raw, check.word)) {
+      sfx.correct();
+      passPage();
+    } else {
+      onWrong(`w${i}`);
+    }
+  };
+
+  const onAsk = (correct: boolean, label: string) => {
+    if (pageReady) return;
+    if (correct) {
+      sfx.correct();
+      passPage();
+    } else {
+      onWrong(label);
+    }
   };
 
   const readAll = async () => {
     cancel.current = false;
     setReading(true);
     await speakTracked(p.text, setHl, () => cancel.current);
-    if (!cancel.current) markPageRead();
     setReading(false);
   };
 
@@ -94,8 +148,18 @@ export function StoryReader({ id }: { id: string }) {
     setPhase('quiz');
   };
 
+  const restart = () => {
+    sfx.flip();
+    setPhase('read');
+    setPage(0);
+    setReady({});
+    setWrong(null);
+    actions.clearStoryCursor(id);
+  };
+
   const finish = (first: boolean) => {
     setPhase('done');
+    actions.clearStoryCursor(id);
     if (first) {
       actions.markStory(story.id);
       actions.addStars(STARS_PER_STORY);
@@ -134,17 +198,7 @@ export function StoryReader({ id }: { id: string }) {
           <h2 className="nikud">כָּל הַכָּבוֹד!</h2>
           <p className="nikud hint">{story.title}</p>
           <div className="story-done-actions">
-            <button
-              className="story-nav-btn"
-              onClick={() => {
-                setPhase('read');
-                setPage(0);
-                setReady({});
-                setTapped({});
-                setWrong(null);
-              }}
-              aria-label="שוב"
-            >
+            <button className="story-nav-btn" onClick={restart} aria-label="שוב" data-testid="story-restart">
               🔄
             </button>
             {nextChapter ? (
@@ -180,49 +234,110 @@ export function StoryReader({ id }: { id: string }) {
               </button>
             ))}
           </div>
+          <button type="button" className="story-restart" onClick={restart} data-testid="story-restart">
+            <span className="nikud">הַתְחִילוּ מֵחָדָשׁ</span>
+          </button>
         </div>
       </div>
     );
-
-  const heard = new Set(tapped[page] ?? []);
 
   return (
     <div className="screen story-screen">
       <TopBar title={title} back={back} />
       <div className={`story-page turn-${dir}`} key={`${id}-${page}`}>
         <SceneView scene={p.scene ?? story.scene} actors={p.actors} />
-        <div className="story-text-wrap">
-          <p className="story-text nikud" data-testid="story-text">
-            {words.map((w, i) => (
-              <button
-                key={i}
-                className={`word ${hl === i ? 'hl' : ''} ${heard.has(i) ? 'read' : ''}`}
-                onClick={() => {
-                  cancel.current = true;
-                  setHl(i);
-                  sfx.tap();
-                  markTapped(i);
-                  void speakWordOf(p.text, i).then(() => setHl((h) => (h === i ? null : h)));
-                }}
-                data-testid="story-word"
-              >
-                {w}
+        <div className="story-text-wrap" data-testid="story-text-wrap">
+          <div className="story-text-tools">
+            <button
+              type="button"
+              className="story-listen"
+              onClick={readAll}
+              disabled={reading}
+              data-testid="story-listen"
+              aria-label="הקשיבו לדף"
+            >
+              <span aria-hidden>{reading ? '🔊' : '🔈'}</span>
+              <span className="nikud">{reading ? 'מַקְרִיאִים…' : 'שִׁמְעוּ אֶת הַדַּף'}</span>
+            </button>
+            {(page > 0 || pageReady || Object.keys(ready).length > 0) && (
+              <button type="button" className="story-restart" onClick={restart} data-testid="story-restart">
+                <span className="nikud">הַתְחִילוּ מֵחָדָשׁ</span>
               </button>
-            ))}
+            )}
+          </div>
+          <p
+            className={`story-text nikud ${check.kind === 'tap' && !pageReady ? 'tap-mode' : ''}`}
+            data-testid="story-text"
+          >
+            {words.map((w, i) => {
+              const isTarget = check.kind === 'tap' && sameWord(w, check.word);
+              const cls = [
+                'word',
+                hl === i ? 'hl' : '',
+                pageReady && isTarget ? 'found' : '',
+                wrong === `w${i}` ? 'wrong' : '',
+              ]
+                .filter(Boolean)
+                .join(' ');
+              if (check.kind === 'tap' && !pageReady) {
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    className={cls}
+                    onClick={() => onTapWord(i, w)}
+                    data-testid={isTarget ? 'story-word-target' : 'story-word'}
+                  >
+                    {w}
+                  </button>
+                );
+              }
+              return (
+                <span key={i} className={cls} data-testid={isTarget ? 'story-word-target' : 'story-word'}>
+                  {w}
+                </span>
+              );
+            })}
           </p>
-          {!pageReady && (
-            <p className="story-hint nikud" data-testid="story-read-hint">
-              לַחֲצוּ עַל כָּל מִלָּה, אוֹ עַל ▶️, כְּדֵי לְהַמְשִׁיךְ.
-            </p>
-          )}
+          <div className="story-check" data-testid="story-check" data-kind={check.kind} data-ready={pageReady ? '1' : '0'}>
+            {check.kind === 'tap' && !pageReady && (
+              <p className="story-check-prompt nikud">
+                לִחְצוּ עַל הַמִּלָּה <strong data-testid="story-check-target">{check.word}</strong>
+              </p>
+            )}
+            {check.kind === 'tap' && pageReady && (
+              <p className="story-check-prompt ok nikud" data-testid="story-check-ok">
+                ✓ יָפֶה!
+              </p>
+            )}
+            {check.kind === 'ask' && (
+              <>
+                <p className="story-check-prompt nikud" data-testid="story-check-q">
+                  {pageReady ? '✓ יָפֶה!' : check.question}
+                </p>
+                {!pageReady && (
+                  <div className="story-check-options">
+                    {askOpts.map((o) => (
+                      <button
+                        key={o.text}
+                        type="button"
+                        className={`story-check-option nikud ${wrong === o.text ? 'wrong' : ''}`}
+                        onClick={() => onAsk(o.correct, o.text)}
+                        data-testid={o.correct ? 'story-check-correct' : 'story-check-option'}
+                      >
+                        {o.text}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
         </div>
       </div>
-      <div className="story-controls">
+      <div className="story-controls" data-testid="story-controls">
         <button className="story-nav-btn" disabled={page === 0} onClick={() => go(page - 1)} aria-label="הקודם" data-testid="story-prev">
           ➜
-        </button>
-        <button className="story-read-btn" onClick={readAll} disabled={reading} data-testid="read-along" aria-label="הקראה">
-          {reading ? '🔊' : '▶️'}
         </button>
         <span className="page-dots" aria-label={`עמוד ${page + 1} מתוך ${story.pages.length}`}>
           {story.pages.map((_, i) => (

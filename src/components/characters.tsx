@@ -143,102 +143,256 @@ export function Prop({ id }: { id: PropId }) {
 }
 
 
-function Face({ cx = 40, cy = 28, skin = '#f6d2b3' }: { cx?: number; cy?: number; skin?: string }) {
+function Face({
+  cx = 40,
+  cy = 26,
+  skin = '#f6d2b3',
+  r = 11,
+  lashes = false,
+  glasses = false,
+}: {
+  cx?: number;
+  cy?: number;
+  skin?: string;
+  r?: number;
+  lashes?: boolean;
+  glasses?: boolean;
+}) {
   return (
     <>
-      <circle cx={cx} cy={cy} r="16" fill={skin} />
-      <ellipse cx={cx - 8} cy={cy + 5} rx="3.2" ry="2" fill="#f4a8a0" opacity=".45" />
-      <ellipse cx={cx + 8} cy={cy + 5} rx="3.2" ry="2" fill="#f4a8a0" opacity=".45" />
+      <ellipse cx={cx - r + 0.5} cy={cy + 1.5} rx="3.1" ry="4.2" fill={skin} />
+      <ellipse cx={cx + r - 0.5} cy={cy + 1.5} rx="3.1" ry="4.2" fill={skin} />
+      <circle cx={cx} cy={cy} r={r} fill={skin} />
+      <ellipse cx={cx - 5.2} cy={cy + 4.2} rx="2.6" ry="1.6" fill="#f4a8a0" opacity=".5" />
+      <ellipse cx={cx + 5.2} cy={cy + 4.2} rx="2.6" ry="1.6" fill="#f4a8a0" opacity=".5" />
+      <path d={`M${cx - 7} ${cy - 4.2} Q ${cx - 4.5} ${cy - 6.2} ${cx - 2} ${cy - 4.4}`} fill="none" stroke="#5c3d2e" strokeWidth="1.2" strokeLinecap="round" />
+      <path d={`M${cx + 2} ${cy - 4.4} Q ${cx + 4.5} ${cy - 6.2} ${cx + 7} ${cy - 4.2}`} fill="none" stroke="#5c3d2e" strokeWidth="1.2" strokeLinecap="round" />
       <g className="sc-blink">
-        <circle cx={cx - 5} cy={cy} r="2.2" fill="#3d2c5e" />
-        <circle cx={cx + 5} cy={cy} r="2.2" fill="#3d2c5e" />
-        <circle cx={cx - 4.4} cy={cy - 0.8} r="0.7" fill="#fff" />
-        <circle cx={cx + 5.6} cy={cy - 0.8} r="0.7" fill="#fff" />
+        <ellipse cx={cx - 4.2} cy={cy - 0.4} rx="2.1" ry="2.4" fill="#fff" />
+        <ellipse cx={cx + 4.2} cy={cy - 0.4} rx="2.1" ry="2.4" fill="#fff" />
+        <circle cx={cx - 4.0} cy={cy - 0.2} r="1.45" fill="#3d2c5e" />
+        <circle cx={cx + 4.4} cy={cy - 0.2} r="1.45" fill="#3d2c5e" />
+        <circle cx={cx - 3.5} cy={cy - 0.8} r="0.5" fill="#fff" />
+        <circle cx={cx + 4.9} cy={cy - 0.8} r="0.5" fill="#fff" />
+        {lashes && (
+          <>
+            <path d={`M${cx - 6.4} ${cy - 3.4} L ${cx - 5.2} ${cy - 2.2}`} stroke="#3d2c5e" strokeWidth="1" strokeLinecap="round" />
+            <path d={`M${cx - 4.4} ${cy - 3.8} L ${cx - 4.2} ${cy - 2.6}`} stroke="#3d2c5e" strokeWidth="1" strokeLinecap="round" />
+            <path d={`M${cx + 2.6} ${cy - 3.8} L ${cx + 2.8} ${cy - 2.6}`} stroke="#3d2c5e" strokeWidth="1" strokeLinecap="round" />
+            <path d={`M${cx + 5.0} ${cy - 3.4} L ${cx + 6.2} ${cy - 2.2}`} stroke="#3d2c5e" strokeWidth="1" strokeLinecap="round" />
+          </>
+        )}
       </g>
-      <path d={`M${cx - 4} ${cy + 7} Q ${cx} ${cy + 11} ${cx + 4} ${cy + 7}`} fill="none" stroke="#c26a6a" strokeWidth="1.6" strokeLinecap="round" />
+      {glasses && (
+        <g fill="none" stroke="#495057" strokeWidth="1.5">
+          <circle cx={cx - 4.2} cy={cy - 0.2} r="4.4" />
+          <circle cx={cx + 4.2} cy={cy - 0.2} r="4.4" />
+          <path d={`M${cx - 0.2} ${cy - 0.2} H ${cx + 0.2}`} />
+          <path d={`M${cx - 8.6} ${cy - 0.6} L ${cx - r + 1} ${cy - 1}`} />
+          <path d={`M${cx + 8.6} ${cy - 0.6} L ${cx + r - 1} ${cy - 1}`} />
+        </g>
+      )}
+      <path d={`M${cx - 0.8} ${cy + 2.6} Q ${cx} ${cy + 4.4} ${cx + 1.2} ${cy + 2.8}`} fill="none" stroke="#c9a08a" strokeWidth="1.15" strokeLinecap="round" />
+      <path d={`M${cx - 3.4} ${cy + 6.4} Q ${cx} ${cy + 9.2} ${cx + 3.4} ${cy + 6.4}`} fill="none" stroke="#c26a6a" strokeWidth="1.5" strokeLinecap="round" />
     </>
   );
 }
+
+function HumanShadow() {
+  return <ellipse cx="40" cy="96.5" rx="16" ry="3.2" fill="#0002" />;
+}
+
+function Hand({ x, y, skin, flip = false }: { x: number; y: number; skin: string; flip?: boolean }) {
+  const sx = flip ? -1 : 1;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${sx} 1)`}>
+      <ellipse cx="0" cy="0" rx="4.5" ry="4.8" fill={skin} />
+      <ellipse cx="4.3" cy="-1.5" rx="1.7" ry="2.6" fill={skin} />
+    </g>
+  );
+}
+
 
 export function Character({ id }: { id: ActorId }) {
   switch (id) {
     case 'boy':
       return (
         <svg viewBox="0 0 80 100" aria-hidden>
-          <ellipse cx="40" cy="96" rx="16" ry="4" fill="#0002" />
-          <rect x="26" y="44" width="28" height="30" rx="8" fill="#5c7cfa" />
-          <rect x="22" y="72" width="12" height="22" rx="5" fill="#364fc7" />
-          <rect x="46" y="72" width="12" height="22" rx="5" fill="#364fc7" />
-          <circle cx="40" cy="22" r="18" fill="#5c3d2e" />
-          <Face cy={30} skin="#e8b894" />
+          <HumanShadow />
+          {/* arms */}
+          <path d="M28 50 Q 16 60 15 74" fill="none" stroke="#e8b894" strokeWidth="5.5" strokeLinecap="round" />
+          <path d="M52 50 Q 64 60 65 74" fill="none" stroke="#e8b894" strokeWidth="5.5" strokeLinecap="round" />
+          <Hand x={14.5} y={76} skin="#e8b894" flip />
+          <Hand x={65.5} y={76} skin="#e8b894" />
+          {/* legs + shoes */}
+          <rect x="28" y="72" width="9" height="18" rx="4" fill="#343a94" />
+          <rect x="43" y="72" width="9" height="18" rx="4" fill="#343a94" />
+          <ellipse cx="32.5" cy="91.5" rx="7" ry="3.6" fill="#e8590c" />
+          <ellipse cx="47.5" cy="91.5" rx="7" ry="3.6" fill="#e8590c" />
+          {/* torso + short sleeves */}
+          <path d="M26 48 Q 18 54 16 62" fill="none" stroke="#4c6ef5" strokeWidth="8" strokeLinecap="round" />
+          <path d="M54 48 Q 62 54 64 62" fill="none" stroke="#4c6ef5" strokeWidth="8" strokeLinecap="round" />
+          <path d="M26 46 C 26 44 54 44 54 46 L 53 74 Q 40 78 27 74 Z" fill="#4c6ef5" />
+          <path d="M32 46 L 32 62" stroke="#fff" strokeWidth="1.2" opacity=".45" />
+          <rect x="36.5" y="37" width="7" height="9" rx="2.5" fill="#e8b894" />
+          {/* hair back + head */}
+          <circle cx="40" cy="22" r="13.5" fill="#5c3d2e" />
+          <Face cy={25} skin="#e8b894" />
+          <path d="M28 18 Q 40 8 52 18 Q 50 14 40 13 Q 30 14 28 18 Z" fill="#4a3224" />
+          <path d="M27 24 Q 26 16 32 14" fill="#4a3224" />
+          <path d="M53 24 Q 54 16 48 14" fill="#4a3224" />
         </svg>
       );
     case 'girl':
       return (
         <svg viewBox="0 0 80 100" aria-hidden>
-          <ellipse cx="40" cy="96" rx="16" ry="4" fill="#0002" />
-          <path d="M24 48 Q 40 70 56 48 L 56 78 Q 40 88 24 78 Z" fill="#f783ac" />
-          <rect x="22" y="76" width="12" height="18" rx="5" fill="#e64980" />
-          <rect x="46" y="76" width="12" height="18" rx="5" fill="#e64980" />
-          <path d="M18 28 Q 40 -6 62 28 L 58 44 Q 40 36 22 44 Z" fill="#6d4c3d" />
-          <Face cy={32} skin="#f0c4a0" />
+          <HumanShadow />
+          {/* arms */}
+          <path d="M28 51 Q 16 62 15 75" fill="none" stroke="#f0c4a0" strokeWidth="5.5" strokeLinecap="round" />
+          <path d="M52 51 Q 64 62 65 75" fill="none" stroke="#f0c4a0" strokeWidth="5.5" strokeLinecap="round" />
+          <Hand x={14.5} y={77} skin="#f0c4a0" flip />
+          <Hand x={65.5} y={77} skin="#f0c4a0" />
+          {/* legs + shoes */}
+          <rect x="29" y="74" width="8.5" height="16" rx="4" fill="#f0c4a0" />
+          <rect x="42.5" y="74" width="8.5" height="16" rx="4" fill="#f0c4a0" />
+          <ellipse cx="33" cy="91.5" rx="7.2" ry="3.7" fill="#c2255c" />
+          <ellipse cx="47" cy="91.5" rx="7.2" ry="3.7" fill="#c2255c" />
+          {/* dress + short sleeves */}
+          <path d="M24 50 Q 18 54 16 60" fill="none" stroke="#f783ac" strokeWidth="8" strokeLinecap="round" />
+          <path d="M56 50 Q 62 54 64 60" fill="none" stroke="#f783ac" strokeWidth="8" strokeLinecap="round" />
+          <path d="M27 47 C 27 45 53 45 53 47 L 59 76 Q 40 82 21 76 Z" fill="#f783ac" />
+          <path d="M27 47 C 27 45 53 45 53 47 L 50 56 L 30 56 Z" fill="#ff9ec4" />
+          <path d="M32 47 H 48" stroke="#fff" strokeWidth="2.4" opacity=".55" />
+          <rect x="36.5" y="37.5" width="7" height="9" rx="2.5" fill="#f0c4a0" />
+          {/* pigtails */}
+          <ellipse cx="16" cy="30" rx="7.5" ry="10" fill="#6d4c3d" />
+          <ellipse cx="64" cy="30" rx="7.5" ry="10" fill="#6d4c3d" />
+          <circle cx="16" cy="21.5" r="3.3" fill="#ff8fb3" />
+          <circle cx="64" cy="21.5" r="3.3" fill="#ff8fb3" />
+          {/* hair cap, ending at the ears so the jaw stays clear */}
+          <path d="M25 22 Q 40 6 55 22 L 54 28 Q 40 24 26 28 Z" fill="#6d4c3d" />
+          <Face cy={26} skin="#f0c4a0" lashes />
+          {/* bangs */}
+          <path d="M29 16 Q 40 23 51 16 Q 46 13 40 13 Q 34 13 29 16 Z" fill="#5a3d30" />
+          <path d="M26 21 Q 28 15 34 15 L 30 23 Z" fill="#5a3d30" />
+          <path d="M54 21 Q 52 15 46 15 L 50 23 Z" fill="#5a3d30" />
         </svg>
       );
     case 'dad':
       return (
         <svg viewBox="0 0 80 100" aria-hidden>
-          <ellipse cx="40" cy="96" rx="18" ry="4" fill="#0002" />
-          <rect x="24" y="46" width="32" height="32" rx="8" fill="#4263eb" />
-          <rect x="22" y="74" width="13" height="20" rx="5" fill="#343a40" />
-          <rect x="45" y="74" width="13" height="20" rx="5" fill="#343a40" />
-          <circle cx="40" cy="22" r="16" fill="#4a3426" />
-          <rect x="28" y="14" width="24" height="6" rx="3" fill="#2b2118" />
-          <Face cy={28} skin="#d9a07a" />
+          <HumanShadow />
+          <path d="M27 50 Q 14 62 14 76" fill="none" stroke="#d9a07a" strokeWidth="6" strokeLinecap="round" />
+          <path d="M53 50 Q 66 62 66 76" fill="none" stroke="#d9a07a" strokeWidth="6" strokeLinecap="round" />
+          <Hand x={13.5} y={78} skin="#d9a07a" flip />
+          <Hand x={66.5} y={78} skin="#d9a07a" />
+          <rect x="27" y="72" width="10" height="18" rx="4" fill="#212529" />
+          <rect x="43" y="72" width="10" height="18" rx="4" fill="#212529" />
+          <ellipse cx="32" cy="91.5" rx="7.2" ry="3.6" fill="#495057" />
+          <ellipse cx="48" cy="91.5" rx="7.2" ry="3.6" fill="#495057" />
+          <path d="M25 47 Q 16 54 15 62" fill="none" stroke="#4263eb" strokeWidth="8" strokeLinecap="round" />
+          <path d="M55 47 Q 64 54 65 62" fill="none" stroke="#4263eb" strokeWidth="8" strokeLinecap="round" />
+          <path d="M25 45 C 25 43 55 43 55 45 L 54 74 Q 40 78 26 74 Z" fill="#4263eb" />
+          <rect x="36" y="45" width="8" height="10" rx="1" fill="#fff" opacity=".35" />
+          <rect x="36.5" y="36" width="7" height="10" rx="2.5" fill="#d9a07a" />
+          <circle cx="40" cy="20" r="13.4" fill="#4a3426" />
+          <Face cy={24} skin="#d9a07a" r={11.2} />
+          <path d="M27 15 Q 40 7 53 15 Q 48 12 40 11.5 Q 32 12 27 15 Z" fill="#2b2118" />
+          <path d="M32 33 Q 40 39 48 33 Q 40 37 32 33 Z" fill="#4a3426" opacity=".85" />
         </svg>
       );
     case 'mom':
       return (
         <svg viewBox="0 0 80 100" aria-hidden>
-          <ellipse cx="40" cy="96" rx="18" ry="4" fill="#0002" />
-          <path d="M22 48 L 58 48 L 54 80 L 26 80 Z" fill="#ae3ec9" />
-          <rect x="24" y="78" width="12" height="16" rx="5" fill="#7048e8" />
-          <rect x="44" y="78" width="12" height="16" rx="5" fill="#7048e8" />
-          <path d="M16 30 Q 40 4 64 30 L 58 48 Q 40 40 22 48 Z" fill="#5c3d2e" />
-          <Face cy={32} skin="#e8b894" />
+          <HumanShadow />
+          <path d="M28 51 Q 15 62 15 76" fill="none" stroke="#e8b894" strokeWidth="5.5" strokeLinecap="round" />
+          <path d="M52 51 Q 65 62 65 76" fill="none" stroke="#e8b894" strokeWidth="5.5" strokeLinecap="round" />
+          <Hand x={14.5} y={78} skin="#e8b894" flip />
+          <Hand x={65.5} y={78} skin="#e8b894" />
+          <rect x="29" y="74" width="8.5" height="16" rx="4" fill="#e8b894" />
+          <rect x="42.5" y="74" width="8.5" height="16" rx="4" fill="#e8b894" />
+          <ellipse cx="33" cy="91.5" rx="7.2" ry="3.6" fill="#7048e8" />
+          <ellipse cx="47" cy="91.5" rx="7.2" ry="3.6" fill="#7048e8" />
+          <path d="M26 47 C 26 45 54 45 54 47 L 58 76 Q 40 82 22 76 Z" fill="#ae3ec9" />
+          <path d="M26 47 C 26 45 54 45 54 47 L 51 56 L 29 56 Z" fill="#be4bdb" />
+          <rect x="36.5" y="37.5" width="7" height="9" rx="2.5" fill="#e8b894" />
+          {/* long hair */}
+          <path d="M22 26 Q 40 4 58 26 L 60 56 Q 40 64 20 56 Z" fill="#5c3d2e" />
+          <Face cy={26} skin="#e8b894" lashes />
+          <path d="M28 16 Q 40 22 52 16 Q 46 12 40 12 Q 34 12 28 16 Z" fill="#4a3224" />
         </svg>
       );
     case 'grandpa':
       return (
         <svg viewBox="0 0 80 100" aria-hidden>
-          <ellipse cx="40" cy="96" rx="18" ry="4" fill="#0002" />
-          <rect x="24" y="48" width="32" height="30" rx="8" fill="#748ffc" />
-          <rect x="22" y="74" width="13" height="20" rx="5" fill="#495057" />
-          <rect x="45" y="74" width="13" height="20" rx="5" fill="#495057" />
-          <circle cx="40" cy="24" r="16" fill="#dee2e6" />
-          <Face cy={30} skin="#e6c2a0" />
-          <path d="M28 40 Q 40 48 52 40" fill="#f1f3f5" />
+          <HumanShadow />
+          <path d="M27 50 Q 14 62 14 76" fill="none" stroke="#e6c2a0" strokeWidth="6" strokeLinecap="round" />
+          <path d="M53 50 Q 66 62 66 76" fill="none" stroke="#e6c2a0" strokeWidth="6" strokeLinecap="round" />
+          <Hand x={13.5} y={78} skin="#e6c2a0" flip />
+          <Hand x={66.5} y={78} skin="#e6c2a0" />
+          <rect x="27" y="72" width="10" height="18" rx="4" fill="#495057" />
+          <rect x="43" y="72" width="10" height="18" rx="4" fill="#495057" />
+          <ellipse cx="32" cy="91.5" rx="7.2" ry="3.6" fill="#343a40" />
+          <ellipse cx="48" cy="91.5" rx="7.2" ry="3.6" fill="#343a40" />
+          <path d="M25 46 C 25 44 55 44 55 46 L 54 74 Q 40 78 26 74 Z" fill="#748ffc" />
+          <rect x="34" y="54" width="12" height="8" rx="1" fill="#5c7cfa" />
+          <rect x="36.5" y="36.5" width="7" height="10" rx="2.5" fill="#e6c2a0" />
+          <circle cx="40" cy="21.5" r="13.4" fill="#dee2e6" />
+          <Face cy={25} skin="#e6c2a0" glasses />
+          <path d="M30 16 Q 40 10 50 16 Q 48 14 40 13.5 Q 32 14 30 16 Z" fill="#f1f3f5" />
+          <path d="M30 34 Q 40 44 50 34 Q 40 40 30 34 Z" fill="#f1f3f5" />
         </svg>
       );
     case 'grandma':
       return (
         <svg viewBox="0 0 80 100" aria-hidden>
-          <ellipse cx="40" cy="96" rx="18" ry="4" fill="#0002" />
-          <path d="M22 48 L 58 48 L 54 80 L 26 80 Z" fill="#ffa94d" />
-          <rect x="24" y="78" width="12" height="16" rx="5" fill="#e8590c" />
-          <rect x="44" y="78" width="12" height="16" rx="5" fill="#e8590c" />
-          <circle cx="40" cy="26" r="17" fill="#e9ecef" />
-          <Face cy={32} skin="#efc9a8" />
+          <HumanShadow />
+          <path d="M28 51 Q 15 62 15 76" fill="none" stroke="#efc9a8" strokeWidth="5.5" strokeLinecap="round" />
+          <path d="M52 51 Q 65 62 65 76" fill="none" stroke="#efc9a8" strokeWidth="5.5" strokeLinecap="round" />
+          <Hand x={14.5} y={78} skin="#efc9a8" flip />
+          <Hand x={65.5} y={78} skin="#efc9a8" />
+          <rect x="29" y="74" width="8.5" height="16" rx="4" fill="#efc9a8" />
+          <rect x="42.5" y="74" width="8.5" height="16" rx="4" fill="#efc9a8" />
+          <ellipse cx="33" cy="91.5" rx="7.2" ry="3.6" fill="#e8590c" />
+          <ellipse cx="47" cy="91.5" rx="7.2" ry="3.6" fill="#e8590c" />
+          <path d="M26 47 C 26 45 54 45 54 47 L 58 76 Q 40 82 22 76 Z" fill="#ffa94d" />
+          <path d="M26 47 C 26 45 54 45 54 47 L 51 56 L 29 56 Z" fill="#ffc078" />
+          <rect x="36.5" y="37.5" width="7" height="9" rx="2.5" fill="#efc9a8" />
+          {/* bun + hair */}
+          <circle cx="40" cy="10" r="7.5" fill="#e9ecef" />
+          <path d="M23 28 Q 40 8 57 28 L 56 44 Q 40 50 24 44 Z" fill="#e9ecef" />
+          <Face cy={26} skin="#efc9a8" glasses lashes />
+          <path d="M29 17 Q 40 22 51 17 Q 46 14 40 14 Q 34 14 29 17 Z" fill="#dee2e6" />
         </svg>
       );
     case 'teacher':
       return (
         <svg viewBox="0 0 80 100" aria-hidden>
-          <ellipse cx="40" cy="96" rx="18" ry="4" fill="#0002" />
-          <rect x="24" y="46" width="32" height="32" rx="8" fill="#2f9e44" />
-          <rect x="22" y="74" width="13" height="20" rx="5" fill="#1e6b32" />
-          <rect x="45" y="74" width="13" height="20" rx="5" fill="#1e6b32" />
-          <path d="M18 28 Q 40 6 62 28 L 56 46 Q 40 38 24 46 Z" fill="#4a3426" />
-          <Face cy={32} skin="#c98a5e" />
+          <HumanShadow />
+          <path d="M28 52 Q 16 62 15 75" fill="none" stroke="#c98a5e" strokeWidth="5.5" strokeLinecap="round" />
+          <path d="M52 52 Q 64 62 65 75" fill="none" stroke="#c98a5e" strokeWidth="5.5" strokeLinecap="round" />
+          <Hand x={14.5} y={77} skin="#c98a5e" flip />
+          <Hand x={65.5} y={77} skin="#c98a5e" />
+          <rect x="29" y="74" width="8.5" height="16" rx="4" fill="#c98a5e" />
+          <rect x="42.5" y="74" width="8.5" height="16" rx="4" fill="#c98a5e" />
+          <ellipse cx="33" cy="91.5" rx="7.2" ry="3.6" fill="#3d2b20" />
+          <ellipse cx="47" cy="91.5" rx="7.2" ry="3.6" fill="#3d2b20" />
+          {/* short sleeves + dress */}
+          <path d="M26 50 Q 18 55 16 62" fill="none" stroke="#2f9e44" strokeWidth="8" strokeLinecap="round" />
+          <path d="M54 50 Q 62 55 64 62" fill="none" stroke="#2f9e44" strokeWidth="8" strokeLinecap="round" />
+          <path d="M26 47 C 26 45 54 45 54 47 L 58 76 Q 40 82 22 76 Z" fill="#2f9e44" />
+          <path d="M26 47 C 26 45 54 45 54 47 L 51 56 L 29 56 Z" fill="#37b24d" />
+          <path d="M32 47 H 48" stroke="#fff" strokeWidth="2.2" opacity=".55" />
+          <rect x="36.5" y="37.5" width="7" height="9" rx="2.5" fill="#c98a5e" />
+          {/* bun + full hair covering the crown, ending at the ears */}
+          <circle cx="40" cy="9" r="8" fill="#4a3426" />
+          <path d="M23 22 Q 40 4 57 22 L 56 30 Q 40 26 24 30 Z" fill="#4a3426" />
+          <ellipse cx="22" cy="28" rx="6" ry="8" fill="#4a3426" />
+          <ellipse cx="58" cy="28" rx="6" ry="8" fill="#4a3426" />
+          <Face cy={26} skin="#c98a5e" lashes glasses />
+          <path d="M28 16 Q 40 24 52 16 Q 46 13 40 13 Q 34 13 28 16 Z" fill="#3d2b20" />
+          <path d="M25 21 Q 28 15 34 16 L 29 24 Z" fill="#3d2b20" />
+          <path d="M55 21 Q 52 15 46 16 L 51 24 Z" fill="#3d2b20" />
         </svg>
       );
     case 'turtle':

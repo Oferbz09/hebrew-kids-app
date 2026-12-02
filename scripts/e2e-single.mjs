@@ -77,25 +77,55 @@ ok((await page.locator('[data-testid=owl-speech]').count()) === 0, 'nikud: tappi
 await go('stories');
 await page.locator('[data-testid=story-grid] .story-card').first().click();
 await page.waitForTimeout(400);
-ok(await page.locator('[data-testid=story-next]').isDisabled(), 'story: next disabled until the page is read');
-await page.locator('[data-testid=story-word]').first().click();
-await page.waitForTimeout(150);
-ok((await page.locator('.word.hl').count()) === 1, 'story word tap highlights');
-ok((await page.locator('[data-testid=story-done]').count()) === 0, 'story: cannot skip to a reward');
-const readPage = async () => {
-  const words = page.locator('[data-testid=story-word]');
-  const n = await words.count();
-  for (let i = 0; i < n; i++) { await words.nth(i).click(); await page.waitForTimeout(30); }
+ok(await page.locator('[data-testid=story-next]').isDisabled(), 'story: next is disabled until the page check is passed');
+ok(await page.locator('[data-testid=story-listen]').isVisible(), 'story: listen button sits with the text');
+ok((await page.locator('[data-testid=story-controls] [data-testid=story-listen]').count()) === 0, 'story: play is not in the nav row');
+ok(await page.locator('[data-testid=story-check]').isVisible(), 'story: a light per-page check is shown');
+const textDisplay = await page.locator('[data-testid=story-text]').evaluate((el) => getComputedStyle(el).display);
+ok(textDisplay !== 'flex', 'story: page text is normal readable text, not word pills');
+const passPage = async () => {
+  const chk = page.locator('[data-testid=story-check]');
+  if ((await chk.getAttribute('data-ready')) === '1') return;
+  if (await page.locator('[data-testid=story-check-correct]').count()) {
+    await page.locator('[data-testid=story-check-option]').first().click().catch(() => {});
+    await page.waitForTimeout(80);
+    ok((await page.locator('[data-testid=story-done]').count()) === 0, 'story: a wrong page-check answer does not finish the chapter');
+    ok(await page.locator('[data-testid=story-next]').isDisabled(), 'story: next stays disabled after a wrong page-check answer');
+    await page.click('[data-testid=story-check-correct]');
+  } else {
+    const words = page.locator('[data-testid=story-word]');
+    if (await words.count()) {
+      await words.first().click();
+      await page.waitForTimeout(80);
+    }
+    if (await page.locator('[data-testid=story-next]').isDisabled()) {
+      await page.click('[data-testid=story-word-target]');
+    }
+  }
+  await page.waitForTimeout(150);
 };
+await passPage();
+ok(!(await page.locator('[data-testid=story-next]').isDisabled()), 'story: next enables after the page check');
+ok((await page.locator('[data-testid=story-done]').count()) === 0, 'story: cannot skip to a reward');
 for (let g = 0; g < 20 && !(await page.locator('[data-testid=story-quiz]').count()); g++) {
-  await readPage();
   await page.click('[data-testid=story-next]');
   await page.waitForTimeout(200);
+  if (!(await page.locator('[data-testid=story-quiz]').count())) await passPage();
 }
 ok(await page.locator('[data-testid=story-quiz]').isVisible(), 'story: comprehension question before the reward');
 await page.click('[data-testid=story-quiz-correct]');
 await page.waitForTimeout(400);
 ok(await page.locator('[data-testid=story-done]').isVisible(), 'story finished');
+await page.click('[data-testid=story-restart]');
+await page.waitForTimeout(300);
+ok(await page.locator('[data-testid=story-text]').isVisible(), 'story: restart from the celebration returns to page 1');
+ok(await page.locator('[data-testid=story-next]').isDisabled(), 'story: restart after finishing requires the page check again');
+await passPage();
+await go('stories');
+await page.waitForTimeout(250);
+await page.locator('[data-testid=story-grid] .story-card').first().click();
+await page.waitForTimeout(400);
+ok(!(await page.locator('[data-testid=story-next]').isDisabled()), 'story: leaving and returning mid-page keeps the check');
 
 // game 1: picture ↔ word
 await go('games/picture');

@@ -183,23 +183,43 @@ await shot('07b-series');
 await page.click('[data-testid=chapter-1]');
 await page.waitForTimeout(500);
 ok(await page.locator('[data-testid=scene]').isVisible(), 'story: illustrated scene');
-ok(await page.locator('[data-testid=story-next]').isDisabled(), 'story: next is disabled until the page is read');
-await page.locator('[data-testid=story-word]').nth(1).click();
-await page.waitForTimeout(150);
-ok((await page.locator('.word.hl').count()) === 1, 'story: tapped word is highlighted');
+ok(await page.locator('[data-testid=story-next]').isDisabled(), 'story: next is disabled until the page check is passed');
+ok(await page.locator('[data-testid=story-listen]').isVisible(), 'story: listen button sits with the text');
+ok((await page.locator('[data-testid=story-controls] [data-testid=story-listen]').count()) === 0, 'story: play is not in the nav row');
+ok(await page.locator('[data-testid=story-check]').isVisible(), 'story: a light per-page check is shown');
+const textDisplay = await page.locator('[data-testid=story-text]').evaluate((el) => getComputedStyle(el).display);
+ok(textDisplay !== 'flex', 'story: page text is normal readable text, not word pills');
+const passPage = async () => {
+  const chk = page.locator('[data-testid=story-check]');
+  if ((await chk.getAttribute('data-ready')) === '1') return;
+  if (await page.locator('[data-testid=story-check-correct]').count()) {
+    await page.locator('[data-testid=story-check-option]').first().click().catch(() => {});
+    await page.waitForTimeout(80);
+    ok((await page.locator('[data-testid=story-done]').count()) === 0, 'story: a wrong page-check answer does not finish the chapter');
+    ok(await page.locator('[data-testid=story-next]').isDisabled(), 'story: next stays disabled after a wrong page-check answer');
+    await page.click('[data-testid=story-check-correct]');
+  } else {
+    const words = page.locator('[data-testid=story-word]');
+    if (await words.count()) {
+      await words.first().click();
+      await page.waitForTimeout(80);
+    }
+    if (await page.locator('[data-testid=story-next]').isDisabled()) {
+      await page.click('[data-testid=story-word-target]');
+    }
+  }
+  await page.waitForTimeout(150);
+};
+await passPage();
+ok(!(await page.locator('[data-testid=story-next]').isDisabled()), 'story: next enables after the page check');
 await shot('08-story-reader');
 ok((await page.locator('[data-testid=story-done]').count()) === 0, 'story: skipping ahead does not award a reward');
-const readPage = async () => {
-  const words = page.locator('[data-testid=story-word]');
-  const n = await words.count();
-  for (let i = 0; i < n; i++) { await words.nth(i).click(); await page.waitForTimeout(35); }
-};
 let guard = 0;
 while (!(await page.locator('[data-testid=story-quiz]').count()) && guard++ < 20) {
-  await readPage();
-  ok(!(await page.locator('[data-testid=story-next]').isDisabled()), 'story: next enables after every word is tapped');
+  ok(!(await page.locator('[data-testid=story-next]').isDisabled()), 'story: next is enabled after the page check');
   await page.click('[data-testid=story-next]');
   await page.waitForTimeout(250);
+  if (!(await page.locator('[data-testid=story-quiz]').count())) await passPage();
 }
 ok(await page.locator('[data-testid=story-quiz]').isVisible(), 'story: a comprehension question follows the last page');
 if (await page.locator('[data-testid=story-quiz-option]').count()) {
@@ -217,6 +237,24 @@ await page.waitForTimeout(500);
 ok(page.url().includes('tsav-2'), 'story: chapter 2 opens');
 ok(await page.locator('[data-testid=story-text]').isVisible(), 'story: chapter 2 shows the first page (not the previous celebration)');
 ok((await page.locator('[data-testid=story-done]').count()) === 0, 'story: celebration is cleared on the next chapter');
+// resume mid-story instead of restarting from page 1
+await passPage();
+ok(!(await page.locator('[data-testid=story-next]').isDisabled()), 'story: chapter 2 page 1 can be completed');
+await page.click('[data-testid=story-next]');
+await page.waitForTimeout(300);
+await passPage();
+const midDots = await page.locator('.page-dots .dot.on').evaluateAll((els) => els.length);
+ok(midDots === 1, 'story: moved on from the first page before leaving');
+await go('');
+await page.waitForTimeout(300);
+await go('stories/tsav-2');
+await page.waitForTimeout(400);
+ok(await page.locator('[data-testid=story-text]').isVisible(), 'story: coming back keeps the reader open');
+ok(!(await page.locator('[data-testid=story-next]').isDisabled()), 'story: resumed mid-chapter with the page already checked');
+ok(await page.locator('[data-testid=story-restart]').isVisible(), 'story: a restart option is available');
+await page.click('[data-testid=story-restart]');
+await page.waitForTimeout(300);
+ok(await page.locator('[data-testid=story-next]').isDisabled(), 'story: restart returns to an unchecked first page');
 
 
 // add חיריק so option-filter tests use a 3-vowel set (still a subset of all nikud)
@@ -395,8 +433,14 @@ await page.waitForTimeout(400);
 await shot('21b-story-reader-phone');
 const sceneBox = await page.locator('[data-testid=scene]').boundingBox();
 const storyDock = await page.locator('[data-testid=owl-dock]').boundingBox();
-ok(sceneBox && sceneBox.height >= 180, 'story phone: illustration uses a large share of the screen');
+const navBox = await page.locator('[data-testid=story-controls]').boundingBox();
+const prevBox = await page.locator('[data-testid=story-prev]').boundingBox();
+const nextBox = await page.locator('[data-testid=story-next]').boundingBox();
+ok(sceneBox && sceneBox.height >= 150, 'story phone: illustration uses a healthy share of the screen');
 ok(sceneBox && storyDock && sceneBox.y + sceneBox.height <= storyDock.y + 2, 'story phone: owl dock does not cover the illustration');
+ok(navBox && storyDock && navBox.y + navBox.height <= storyDock.y + 2, 'story phone: owl dock does not cover the nav');
+ok(prevBox && nextBox && Math.abs(prevBox.width - nextBox.width) <= 2 && Math.abs(prevBox.height - nextBox.height) <= 2 && Math.abs(prevBox.y - nextBox.y) <= 2, 'story phone: back and next are the same size and aligned');
+ok(await page.locator('[data-testid=story-listen]').isVisible(), 'story phone: labelled listen button is visible with the text');
 
 // compact phone 360×640 + tablet 820×1180: no overflow, gear reachable, owl dock reserved
 for (const [w, h, label] of [[360, 640, 'small-phone'], [820, 1180, 'tablet']]) {
@@ -412,6 +456,17 @@ for (const [w, h, label] of [[360, 640, 'small-phone'], [820, 1180, 'tablet']]) 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   ok(!overflow, `${label}: home has no horizontal overflow`);
   await shot(`home-${label}`);
+  await go('stories/tsav-1');
+  await page.waitForTimeout(300);
+  const overflowStory = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  ok(!overflowStory, `${label}: story reader has no horizontal overflow`);
+  const navB = await page.locator('[data-testid=story-controls]').boundingBox();
+  const dockB = await page.locator('[data-testid=owl-dock]').boundingBox();
+  const listenB = await page.locator('[data-testid=story-listen]').boundingBox();
+  ok(navB && dockB && navB.y + navB.height <= dockB.y + 2, `${label}: owl dock does not cover story nav`);
+  ok(listenB && !await page.locator('[data-testid=story-controls] [data-testid=story-listen]').count(), `${label}: listen stays with the text`);
+  await shot(`story-reader-${label}`);
+
   if (label === 'small-phone') {
     await go('nikud');
     await page.waitForTimeout(300);

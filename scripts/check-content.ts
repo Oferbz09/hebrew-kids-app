@@ -9,6 +9,7 @@ import { extraVowels, STORY_ENTRIES } from '../src/lib/content';
 import { LETTERS } from '../src/data/letters';
 import { allPhraseTexts } from '../src/data/phrases';
 import { units, wordVowels, textVowels, clusters, isHebLetter, stripNikud } from '../src/lib/hebrew';
+import { inferPageCheck, pageWords, sameWord } from '../src/lib/pageCheck';
 import { VOWEL_BY_ID } from '../src/data/nikud';
 
 const MATRES = new Set(['א', 'ה', 'ו', 'י']);
@@ -76,6 +77,36 @@ for (const s of STORIES) {
   if (/(דָּנָה|מִיכַל|אִמָּא|רִינָה|תָּמָר|אֵלָה|נוֹעָה)\s+שָׂמַח(?!ָ)/.test(joined) ||
       /(דָּנָה|מִיכַל|אִמָּא|רִינָה|אֵלָה|נוֹעָה)\s+אָכַל(?!ָ)/.test(joined))
     warn(`story ${s.id}`, 'feminine character with a masculine verb (שָׂמַח/אָכַל)');
+  const femNames = ['מִיכַל', 'דָּנָה', 'רִינָה', 'אִמָּא', 'פּוּפָּה', 'נִרְיָה', 'תָּמָר', 'אֵלָה', 'נוֹעָה', 'סָבְתָא', 'הַמּוֹרָה', 'יַלְדָּה', 'פִּילָה'];
+  const mascVerbs = new Set(['קָם', 'רָץ', 'אָמַר', 'צָחַק', 'רָאָה', 'שָׁתָה', 'יָשַׁב', 'הָלַךְ', 'בָּא', 'נָפַל', 'נָתַן', 'לָקַח', 'שָׂמַח', 'אָכַל', 'שָׁר', 'קָרָא', 'שָׁט', 'בָּכָה', 'חָשַׁב', 'מָצָא', 'נָח', 'קָפַץ', 'שָׂמֵחַ']);
+  const mascMayim = new Set(['נָפַל', 'יָרַד', 'בָּא', 'קָם', 'רָץ', 'הָלַךְ', 'אָמַר']);
+  for (const [i, page] of s.pages.entries()) {
+    const toks = pageWords(page.text);
+    for (let k = 0; k < toks.length - 1; k++) {
+      if (femNames.includes(toks[k]) && mascVerbs.has(toks[k + 1]))
+        warn(`story ${s.id} p${i + 1}`, `feminine "${toks[k]}" with masculine verb "${toks[k + 1]}"`);
+      if ((toks[k] === "הַמַּיִם" || toks[k] === "מַיִם") && mascMayim.has(toks[k + 1]))
+        warn(`story ${s.id} p${i + 1}`, `plural "מַיִם" with singular verb "${toks[k + 1]}"`);
+    }
+  }
+
+  for (const [i, page] of s.pages.entries()) {
+    const chk = inferPageCheck(page, s, i);
+    if (chk.kind === 'tap') {
+      if (!pageWords(page.text).some((w) => sameWord(w, chk.word)))
+        warn(`story ${s.id} p${i + 1}`, `tap-target "${chk.word}" is not on the page`);
+    } else {
+      const rights = chk.options.filter((o) => o.correct);
+      if (rights.length !== 1) warn(`story ${s.id} p${i + 1}`, 'page question needs exactly one correct option');
+      if (chk.options.length < 2 || chk.options.length > 3)
+        warn(`story ${s.id} p${i + 1}`, `page question has ${chk.options.length} options (want 2–3)`);
+      const storyTokens = s.pages.flatMap((pg) => pageWords(pg.text));
+      for (const o of chk.options) {
+        if (!storyTokens.some((w) => sameWord(w, o.text)))
+          warn(`story ${s.id} p${i + 1}`, `option "${o.text}" is not a word from the story`);
+      }
+    }
+  }
 }
 
 console.log(`\n=== Letters (${LETTERS.length}) / phrases ===`);
