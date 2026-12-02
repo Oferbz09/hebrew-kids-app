@@ -329,6 +329,31 @@ button:disabled { cursor: default; }
 .story-text .word.found { background: #d3f9d8; }
 .story-text .word.wrong { background: #ffe3e3; }
 .story-check { width: 100%; text-align: center; }
+.story-q-speak {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff4d6;
+  box-shadow: 0 2px 0 #e8c86a;
+  font-size: 22px;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.story-q-speak:active { transform: translateY(2px); box-shadow: none; }
+.story-check-prompt, .story-quiz-q {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 .story-check-prompt { margin: 2px 0 0; font-size: clamp(18px, 4.2vw, 22px); color: #6b5a86; line-height: 1.5; }
 .story-check-prompt strong {
   display: inline-block;

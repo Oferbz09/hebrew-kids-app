@@ -9,7 +9,7 @@ import { extraVowels, STORY_ENTRIES } from '../src/lib/content';
 import { LETTERS } from '../src/data/letters';
 import { allPhraseTexts } from '../src/data/phrases';
 import { units, wordVowels, textVowels, clusters, isHebLetter, stripNikud } from '../src/lib/hebrew';
-import { inferPageCheck, pageWords, sameWord } from '../src/lib/pageCheck';
+import { inferPageCheck, isBareQuestion, pageWords, sameWord } from '../src/lib/pageCheck';
 import { VOWEL_BY_ID } from '../src/data/nikud';
 
 const MATRES = new Set(['א', 'ה', 'ו', 'י']);
@@ -58,6 +58,8 @@ for (const s of STORIES) {
   if (s.pages.length < 6) warn(`story ${s.id}`, `only ${s.pages.length} pages (want 6–10)`);
   if (s.pages.length > 10) warn(`story ${s.id}`, `${s.pages.length} pages (want at most 10)`);
   if (!s.quiz || s.quiz.options.filter((o) => o.correct).length !== 1) warn(`story ${s.id}`, 'need a quiz with exactly one correct option');
+  if (s.quiz && isBareQuestion(s.quiz.question))
+    warn(`story ${s.id}`, `chapter quiz is a bare question: "${s.quiz.question}"`);
   for (const t of all.split(/\s+/)) checkWord(t, `story ${s.id}`);
   // scene vs text: a sea story should look like the sea, an elephant should appear as an elephant, etc.
   const joined = s.pages.map((p) => p.text).join(' ');
@@ -97,14 +99,19 @@ for (const s of STORIES) {
         warn(`story ${s.id} p${i + 1}`, `tap-target "${chk.word}" is not on the page`);
     } else {
       const rights = chk.options.filter((o) => o.correct);
+      if (isBareQuestion(chk.question))
+        warn(`story ${s.id} p${i + 1}`, `bare/too-short question "${chk.question}"`);
       if (rights.length !== 1) warn(`story ${s.id} p${i + 1}`, 'page question needs exactly one correct option');
       if (chk.options.length < 2 || chk.options.length > 3)
         warn(`story ${s.id} p${i + 1}`, `page question has ${chk.options.length} options (want 2–3)`);
+      const pageTokens = pageWords(page.text);
       const storyTokens = s.pages.flatMap((pg) => pageWords(pg.text));
       for (const o of chk.options) {
         if (!storyTokens.some((w) => sameWord(w, o.text)))
           warn(`story ${s.id} p${i + 1}`, `option "${o.text}" is not a word from the story`);
       }
+      if (rights[0] && !pageTokens.some((w) => sameWord(w, rights[0].text)))
+        warn(`story ${s.id} p${i + 1}`, `correct option "${rights[0].text}" is not on this page`);
     }
   }
 }

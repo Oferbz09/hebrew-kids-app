@@ -81,6 +81,10 @@ ok(await page.locator('[data-testid=story-next]').isDisabled(), 'story: next is 
 ok(await page.locator('[data-testid=story-listen]').isVisible(), 'story: listen button sits with the text');
 ok((await page.locator('[data-testid=story-controls] [data-testid=story-listen]').count()) === 0, 'story: play is not in the nav row');
 ok(await page.locator('[data-testid=story-check]').isVisible(), 'story: a light per-page check is shown');
+ok(await page.locator('[data-testid=story-q-speak]').isVisible(), 'story: the question has a replay speaker');
+const checkPrompt = (await page.locator('[data-testid=story-check] .story-check-prompt').first().innerText()).replace(/\s+/g, ' ').trim();
+ok(!/^(מי|מה|איפה)\s*\??$/.test(checkPrompt), 'story: the page question is a full sentence, not a bare מי?');
+ok(!(await page.locator('[data-testid=story-check-option] [data-testid=story-q-speak]').count()), 'story: options themselves have no speaker');
 const textDisplay = await page.locator('[data-testid=story-text]').evaluate((el) => getComputedStyle(el).display);
 ok(textDisplay !== 'flex', 'story: page text is normal readable text, not word pills');
 const passPage = async () => {
@@ -113,6 +117,9 @@ for (let g = 0; g < 20 && !(await page.locator('[data-testid=story-quiz]').count
   if (!(await page.locator('[data-testid=story-quiz]').count())) await passPage();
 }
 ok(await page.locator('[data-testid=story-quiz]').isVisible(), 'story: comprehension question before the reward');
+ok(await page.locator('[data-testid=story-quiz] [data-testid=story-q-speak]').isVisible(), 'quiz: the question has a replay speaker');
+const quizPrompt = (await page.locator('.story-quiz-q').innerText()).replace(/\s+/g, ' ').trim();
+ok(!/^(מי|מה|איפה)\s*\??$/.test(quizPrompt), 'quiz: the chapter question is a full sentence, not a bare מי?');
 await page.click('[data-testid=story-quiz-correct]');
 await page.waitForTimeout(400);
 ok(await page.locator('[data-testid=story-done]').isVisible(), 'story finished');

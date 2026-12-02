@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { TopBar } from '../components/TopBar';
 import { SceneView } from '../components/SceneView';
 import { STORY_ENTRIES, seriesOf } from '../lib/content';
-import { inferPageCheck, sameWord, type PageCheck } from '../lib/pageCheck';
-import { preloadAudio, speakTracked, speakWordOf, stopSpeaking } from '../audio/speech';
+import { inferPageCheck, promptOf, sameWord, type PageCheck } from '../lib/pageCheck';
+import { preloadAudio, speak, speakTracked, speakWordOf, stopSpeaking } from '../audio/speech';
 import { actions, getState, useAppState } from '../state/store';
 import { STARS_PER_STORY } from '../config';
 import { celebrate } from '../lib/confetti';
@@ -90,6 +90,24 @@ export function StoryReader({ id }: { id: string }) {
   }, [page, id]);
   useEffect(() => () => stopSpeaking(), []);
 
+  const speakPrompt = (text: string) => {
+    void speak(text, { interrupt: true });
+  };
+
+  // Auto-read the page check (or tap prompt) when it appears, so a non-reader can hear it.
+  useEffect(() => {
+    if (phase !== 'read' || pageReady) return;
+    const text = promptOf(check);
+    const t = window.setTimeout(() => speakPrompt(text), 280);
+    return () => window.clearTimeout(t);
+  }, [story.id, page, check, pageReady, phase]);
+
+  useEffect(() => {
+    if (phase !== 'quiz') return;
+    const t = window.setTimeout(() => speakPrompt(story.quiz.question), 280);
+    return () => window.clearTimeout(t);
+  }, [phase, story.id, story.quiz.question]);
+
   const passPage = () => {
     setReady((r) => ({ ...r, [page]: true }));
     setWrong(null);
@@ -134,6 +152,9 @@ export function StoryReader({ id }: { id: string }) {
     setReading(true);
     await speakTracked(p.text, setHl, () => cancel.current);
     setReading(false);
+    if (!cancel.current && !pageReady) {
+      await speak(promptOf(check), { interrupt: false });
+    }
   };
 
   const go = (to: number) => {
@@ -221,7 +242,18 @@ export function StoryReader({ id }: { id: string }) {
         <TopBar title={title} back={back} />
         <div className="story-quiz pop-in" data-testid="story-quiz">
           <SceneView scene={story.pages[story.pages.length - 1].scene ?? story.scene} actors={story.pages[story.pages.length - 1].actors} />
-          <p className="story-quiz-q nikud">{story.quiz.question}</p>
+          <p className="story-quiz-q nikud">
+              <button
+                type="button"
+                className="story-q-speak"
+                onClick={() => speakPrompt(story.quiz.question)}
+                data-testid="story-q-speak"
+                aria-label="הקשיבו לשאלה"
+              >
+                <span aria-hidden>🔊</span>
+              </button>
+              <span>{story.quiz.question}</span>
+          </p>
           <div className="story-quiz-options">
             {quizOpts.map((o) => (
               <button
@@ -302,7 +334,18 @@ export function StoryReader({ id }: { id: string }) {
           <div className="story-check" data-testid="story-check" data-kind={check.kind} data-ready={pageReady ? '1' : '0'}>
             {check.kind === 'tap' && !pageReady && (
               <p className="story-check-prompt nikud">
-                לִחְצוּ עַל הַמִּלָּה <strong data-testid="story-check-target">{check.word}</strong>
+                <button
+                  type="button"
+                  className="story-q-speak"
+                  onClick={() => speakPrompt(promptOf(check))}
+                  data-testid="story-q-speak"
+                  aria-label="הקשיבו לשאלה"
+                >
+                  <span aria-hidden>🔊</span>
+                </button>
+                <span>
+                  לִחְצוּ עַל הַמִּלָּה <strong data-testid="story-check-target">{check.word}</strong>
+                </span>
               </p>
             )}
             {check.kind === 'tap' && pageReady && (
@@ -313,7 +356,22 @@ export function StoryReader({ id }: { id: string }) {
             {check.kind === 'ask' && (
               <>
                 <p className="story-check-prompt nikud" data-testid="story-check-q">
-                  {pageReady ? '✓ יָפֶה!' : check.question}
+                  {pageReady ? (
+                    '✓ יָפֶה!'
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        className="story-q-speak"
+                        onClick={() => speakPrompt(check.question)}
+                        data-testid="story-q-speak"
+                        aria-label="הקשיבו לשאלה"
+                      >
+                        <span aria-hidden>🔊</span>
+                      </button>
+                      <span>{check.question}</span>
+                    </>
+                  )}
                 </p>
                 {!pageReady && (
                   <div className="story-check-options">

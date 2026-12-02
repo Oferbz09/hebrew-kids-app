@@ -1,6 +1,7 @@
 /**
- * Light per-page reading checks: either "tap this word" or a 2–3 option
- * question whose answers are taken from the same story (so nikud stays in-set).
+ * Light per-page reading checks: "tap this word", or a 2–3 option question
+ * whose answers are taken from the same story (so nikud stays in-set).
+ * Questions are always a full natural Hebrew sentence, never a bare "מִי?".
  */
 import type { Story, StoryPage } from '../data/stories';
 import { stripNikud } from './hebrew';
@@ -23,11 +24,24 @@ export function sameWord(a: string, b: string): boolean {
   return stripNikud(cleanToken(a)) === stripNikud(cleanToken(b));
 }
 
+export function promptOf(check: PageCheck): string {
+  if (check.kind === 'tap') return `לִחְצוּ עַל הַמִּלָּה ${check.word}`;
+  return check.question;
+}
+
+/** True for a bare question-word with nothing after it ("מִי?", "מָה?", "אֵיפֹה?"). */
+export function isBareQuestion(question: string): boolean {
+  const words = question.replace(/[?؟]/g, ' ').split(/\s+/).map(cleanToken).filter(Boolean);
+  if (words.length < 2) return true;
+  const only = words.map((w) => stripNikud(w));
+  return only.every((w) => w === 'מי' || w === 'מה' || w === 'איפה' || w === 'אן' || w === 'לאן');
+}
+
 const STOP_PLAIN = new Set([
   'ו', 'עם', 'על', 'אל', 'של', 'את', 'או', 'גם', 'כי', 'אם', 'לא', 'כן',
   'זה', 'זו', 'זאת', 'הוא', 'היא', 'הם', 'הן', 'יש', 'אין', 'כל', 'כך',
   'פה', 'שם', 'אז', 'רק', 'מה', 'מי', 'בין', 'אני', 'אתה', 'את', 'אנחנו',
-  'הם', 'הן', 'לו', 'לה', 'לי', 'בא', 'באה', 'קם', 'קמה',
+  'לו', 'לה', 'לי', 'בא', 'באה', 'קם', 'קמה',
 ]);
 
 function isStop(word: string): boolean {
@@ -48,7 +62,6 @@ export function pickTapWord(text: string, salt = 0): string {
   return use[Math.abs(salt) % use.length];
 }
 
-/** Place-word groups: any form on a page can be asked against a form from another group in the same story. */
 const PLACE_GROUPS: string[][] = [
   ['לַגַּן', 'בַּגַּן', 'הַגַּן', 'גַּן', 'לגן', 'בגן'],
   ['לַיָּם', 'בַּיָּם', 'הַיָּם', 'יָם', 'לַיָם'],
@@ -64,8 +77,74 @@ const PLACE_GROUPS: string[][] = [
   ['בָּרְחוֹב', 'הָרְחוֹב', 'רְחוֹב'],
 ];
 
+const VERBS = new Set([
+  'קָם', 'קָמָה', 'רָץ', 'רָצָה', 'אָמַר', 'אָמְרָה', 'צָחַק', 'צָחֲקָה',
+  'רָאָה', 'רָאֲתָה', 'שָׁתָה', 'שָׁתְתָה', 'יָשַׁב', 'יָשְׁבָה', 'הָלַךְ', 'הָלְכָה',
+  'בָּא', 'בָּאָה', 'נָפַל', 'נָפְלָה', 'נָתַן', 'נָתְנָה', 'לָקַח', 'לָקְחָה',
+  'שָׂמַח', 'שָׂמְחָה', 'אָכַל', 'אָכְלָה', 'שָׁר', 'שָׁרָה', 'קָרָא', 'קָרְאָה',
+  'שָׁט', 'שָׁטָה', 'בָּכָה', 'בָּכְתָה', 'חָשַׁב', 'מָצָא', 'מָצְאָה', 'נָח', 'נָחָה',
+  'קָפַץ', 'קָפְצָה', 'שָׁאַב', 'שָׁאֲבָה', 'הִתִּיז', 'הִתִּיזָה', 'שָׁאַל', 'שָׁאֲלָה',
+  'טָעַם', 'טָעֲמָה', 'עָמַד', 'עָמְדָה', 'בָּרַח', 'בָּרְחָה', 'זָרַק', 'זָרְקָה',
+  'תָּפַס', 'תָּפְסָה', 'עָף', 'עָפָה', 'יָצָא', 'יָצְאָה', 'לָמַד', 'לָמְדָה',
+  'פָּגַשׁ', 'פָּגְשָׁה', 'חִכָּה', 'הֵבִיא', 'הֵבִיאָה', 'שָׁתַל', 'שָׁתְלָה',
+  'פָּתַח', 'פָּתְחָה', 'סָגַר', 'סָגְרָה', 'רָקַד', 'רָקְדָה', 'צָלַל', 'צָלְלָה',
+  'אָהַב', 'אָהֲבָה',
+]);
+
+const OBJECT_VERBS = new Set([
+  'אָכַל', 'אָכְלָה', 'נָתַן', 'נָתְנָה', 'מָצָא', 'מָצְאָה', 'רָאָה', 'רָאֲתָה',
+  'הִתִּיז', 'הִתִּיזָה', 'שָׁתָה', 'שָׁתְתָה', 'שָׁאַב', 'טָעַם', 'טָעֲמָה',
+  'לָקַח', 'לָקְחָה', 'הֵבִיא', 'הֵבִיאָה', 'זָרַק', 'זָרְקָה', 'תָּפַס', 'תָּפְסָה',
+  'שָׁתַל', 'שָׁתְלָה',
+]);
+
+const CHARACTERS = new Set(
+  [
+    'גל', 'מיכל', 'דנה', 'אבא', 'אמא', 'סבא', 'סבתא', 'פילי', 'פיל', 'הפיל', 'פילה',
+    'צב', 'הצב', 'קוקו', 'קוף', 'הקוף', 'בוני', 'כלב', 'הכלב', 'פופה', 'רם', 'דני',
+    'גיל', 'נועם', 'נועה', 'רינה', 'אלה', 'נריה', 'דוד', 'הדוד', 'עומר', 'דן',
+    'ארז', 'מצי', 'מיצי', 'פרה', 'הפרה', 'סוס', 'הסוס', 'גמל', 'הגמל', 'דג', 'הדג',
+    'פרפר', 'הפרפר', 'קיפוד', 'הקיפוד', 'ארנב', 'הארנב', 'מורה', 'המורה', 'ילד',
+    'הילד', 'ילדה', 'הילדה', 'שירה', 'פלפל', 'זוזו', 'נעם', 'רם',
+  ],
+);
+
 function plain(w: string): string {
   return stripNikud(cleanToken(w));
+}
+
+function stem(w: string): string {
+  return plain(w).replace(/^[הבלכמו]/, '');
+}
+
+const ALIASES: string[][] = [
+  ['קוקו', 'קוף'],
+  ['פילי', 'פיל', 'פילה'],
+  ['בוני', 'כלב'],
+  ['מצי', 'מיצי', 'חתול'],
+  ['גל', 'הגל'],
+];
+
+function aliasesOf(w: string): Set<string> {
+  const p = plain(w).replace(/^ה/, '');
+  const set = new Set([p, stem(w)]);
+  for (const group of ALIASES) {
+    if (group.some((x) => x === p || x === stem(w))) group.forEach((x) => set.add(x));
+  }
+  return set;
+}
+
+function tooSimilar(a: string, b: string): boolean {
+  const aa = aliasesOf(a);
+  const bb = aliasesOf(b);
+  for (const x of aa) if (bb.has(x)) return true;
+  const na = stem(a);
+  const nb = stem(b);
+  if (!na || !nb) return false;
+  if (na === nb) return true;
+  // only treat as similar when one full stem is a real prefix of the other (פילי/פיל)
+  if (na.length >= 2 && nb.length >= 2 && (na.startsWith(nb) || nb.startsWith(na))) return true;
+  return false;
 }
 
 function placeGroupIndex(word: string): number {
@@ -73,50 +152,79 @@ function placeGroupIndex(word: string): number {
   return PLACE_GROUPS.findIndex((g) => g.some((x) => plain(x) === p));
 }
 
+function isLocative(word: string): boolean {
+  const p = plain(word);
+  if (placeGroupIndex(word) < 0) return false;
+  return p.startsWith('ב') || p.startsWith('ל');
+}
+
 function findPlace(words: string[]): { word: string; group: number } | null {
   for (const w of words) {
     const g = placeGroupIndex(w);
-    if (g >= 0) return { word: w, group: g };
+    if (g >= 0 && isLocative(w)) return { word: w, group: g };
   }
   return null;
 }
 
-const NOT_A_NAME = new Set([
-  'חם', 'קר', 'חםחם', 'קטן', 'גדול', 'יפה', 'טוב', 'הרבה', 'שם', 'פה',
-  'עפר', 'מים', 'יום', 'לילה', 'אור', 'צל', 'רק', 'גם', 'כל', 'ככה',
-]);
-
-function tooSimilar(a: string, b: string): boolean {
-  const na = plain(a).replace(/^ה/, '');
-  const nb = plain(b).replace(/^ה/, '');
-  if (!na || !nb) return false;
-  if (na === nb) return true;
-  return na.startsWith(nb) || nb.startsWith(na);
+function isCharacter(word: string): boolean {
+  const p = plain(word);
+  return CHARACTERS.has(p) || CHARACTERS.has(p.replace(/^ה/, ''));
 }
 
-/** Sentence subjects and title tokens that look like character names. */
+function isVerb(word: string): boolean {
+  return VERBS.has(cleanToken(word));
+}
+
+const TIME_PLAIN = new Set(['שבת', 'השבת', 'בשבת', 'אז', 'היום', 'מחר', 'פעם']);
+const ADJ_PLAIN = new Set(['קטן', 'קטנה', 'גדול', 'גדולה', 'יפה', 'חם', 'חמה', 'קר', 'קרה', 'טוב', 'טובה']);
+
+function isPrefixed(word: string): boolean {
+  return /^[בלמ]/.test(plain(word));
+}
+
+function isGoodObject(word: string): boolean {
+  if (!word || isCharacter(word) || isVerb(word) || isStop(word) || isLocative(word) || placeGroupIndex(word) >= 0) return false;
+  if (isPrefixed(word)) return false;
+  const p = plain(word);
+  if (TIME_PLAIN.has(p) || ADJ_PLAIN.has(p)) return false;
+  return stripNikud(word).length >= 2;
+}
+
+
+/** Recurring animate subjects (title + sentence-initial characters). */
 function storyNames(story: Story): string[] {
-  const counts = new Map<string, { word: string; n: number }>();
-  const consider = (raw: string) => {
+  const found: string[] = [];
+  const add = (raw: string) => {
     const w = cleanToken(raw);
-    if (!w || isStop(w) || placeGroupIndex(w) >= 0) return;
-    if (plain(w).length < 2 || NOT_A_NAME.has(plain(w))) return;
-    const k = plain(w);
-    const cur = counts.get(k);
-    if (cur) cur.n += 1;
-    else counts.set(k, { word: w, n: 1 });
+    if (!w || !isCharacter(w)) return;
+    if (!found.some((x) => sameWord(x, w) || tooSimilar(x, w))) found.push(w);
   };
-  for (const raw of pageWords(story.title)) consider(raw);
+  for (const raw of pageWords(story.title)) add(raw);
   for (const p of story.pages) {
     for (const sent of p.text.split(/(?<=[.!?])\s+/)) {
       const first = pageWords(sent)[0];
-      if (first) consider(first);
+      if (first) add(first);
     }
   }
-  const titlePlain = new Set(pageWords(story.title).map(plain));
-  const out: string[] = [];
-  for (const [k, v] of counts) {
-    if (v.n >= 2 || titlePlain.has(k)) out.push(v.word);
+  return found;
+}
+
+type Clause = { subject: string; verb: string; rest: string };
+
+function clausesOf(text: string, names: string[]): Clause[] {
+  const out: Clause[] = [];
+  for (const sent of text.split(/(?<=[.!?])\s+/)) {
+    const toks = pageWords(sent);
+    for (let i = 0; i < toks.length - 1; i++) {
+      const subj = toks[i];
+      const verb = toks[i + 1];
+      if (!isVerb(verb)) continue;
+      if (!names.some((n) => sameWord(n, subj) || tooSimilar(n, subj)) && !isCharacter(subj)) continue;
+      let restToks = toks.slice(i + 2).filter((tok) => !isStop(tok) && !isVerb(tok) && !sameWord(tok, verb));
+      if (restToks[0] && isCharacter(restToks[0])) restToks = [];
+      if (restToks.length > 2) restToks = restToks.slice(0, 2);
+      out.push({ subject: subj, verb, rest: restToks.join(' ') });
+    }
   }
   return out;
 }
@@ -131,9 +239,18 @@ function optionsOf(correct: string, distractors: string[], max = 3): { text: str
   return opts;
 }
 
+function whoQuestion(c: Clause): string {
+  const rest = pageWords(c.rest).filter((w) => isLocative(w) || placeGroupIndex(w) >= 0 && /^[בל]/.test(plain(w)));
+  return rest.length ? `מִי ${c.verb} ${rest.join(' ')}?` : `מִי ${c.verb}?`;
+}
+
+function whatQuestion(c: Clause): string {
+  return `מָה ${c.verb} ${c.subject}?`.replace(/\s+/g, ' ');
+}
+
 /**
  * A stable, light check for this page. Even pages prefer "tap the word";
- * odd pages try a short who/where question, then fall back to a tap.
+ * odd pages try a full who/where/what question, then fall back to a tap.
  */
 export function inferPageCheck(page: StoryPage, story: Story, pageIndex: number): PageCheck {
   const authored = (page as StoryPage & { check?: PageCheck }).check;
@@ -143,28 +260,56 @@ export function inferPageCheck(page: StoryPage, story: Story, pageIndex: number)
   if (pageIndex % 2 === 0) return tap;
 
   const words = pageWords(page.text);
-  const otherWords = story.pages
-    .filter((_, i) => i !== pageIndex)
-    .flatMap((p) => pageWords(p.text));
+  const names = storyNames(story);
+  const otherWords = story.pages.filter((_, i) => i !== pageIndex).flatMap((p) => pageWords(p.text));
+  const clauses = clausesOf(page.text, names);
+  const allPageClauses = clauses;
 
-  const herePlace = findPlace(words);
-  if (herePlace) {
-    const otherPlaces = otherWords.filter((w) => {
-      const g = placeGroupIndex(w);
-      return g >= 0 && g !== herePlace.group;
-    });
-    if (otherPlaces.length) {
-      const opts = optionsOf(herePlace.word, otherPlaces);
-      if (opts.length >= 2) return { kind: 'ask', question: 'אֵיפֹה?', options: opts };
+  // WHAT: a unique object of an action on this page
+  for (const c of allPageClauses) {
+    if (!OBJECT_VERBS.has(c.verb) || !c.rest) continue;
+    const obj = pageWords(c.rest).find((w) => isGoodObject(w));
+    if (!obj) continue;
+    const otherObjs = allPageClauses
+      .filter((x) => x !== c && OBJECT_VERBS.has(x.verb))
+      .map((x) => pageWords(x.rest).find((w) => isGoodObject(w)))
+      .filter((w): w is string => !!w);
+    if (otherObjs.some((w) => sameWord(w, obj) || tooSimilar(w, obj))) continue;
+    const storyObjects = story.pages
+      .flatMap((p) => clausesOf(p.text, names))
+      .filter((x) => OBJECT_VERBS.has(x.verb) && x.rest)
+      .map((x) => pageWords(x.rest).find((w) => isGoodObject(w)))
+      .filter((w): w is string => !!w && !sameWord(w, obj) && !tooSimilar(w, obj));
+    const opts = optionsOf(obj, storyObjects);
+    if (opts.length >= 2 && !isBareQuestion(whatQuestion(c))) {
+      return { kind: 'ask', question: whatQuestion(c), options: opts };
     }
   }
 
-  const names = storyNames(story);
-  const hereName = words.find((w) => names.some((n) => sameWord(n, w)));
-  if (hereName) {
-    const otherNames = names.filter((n) => !sameWord(n, hereName) && otherWords.some((w) => sameWord(w, n)));
-    const opts = optionsOf(hereName, otherNames);
-    if (opts.length >= 2) return { kind: 'ask', question: 'מִי?', options: opts };
+  // WHO: a verb (optionally with complement) done by only one character on this page
+  for (const c of allPageClauses) {
+    const rivals = allPageClauses.filter(
+      (x) => x.verb === c.verb && !sameWord(x.subject, c.subject) && !tooSimilar(x.subject, c.subject),
+    );
+    if (rivals.length) continue;
+    const otherNames = names.filter((n) => isCharacter(n) && !sameWord(n, c.subject) && !tooSimilar(n, c.subject) && otherWords.some((w) => sameWord(w, n) || tooSimilar(w, n)));
+    const opts = optionsOf(c.subject, otherNames);
+    const q = whoQuestion(c);
+    if (opts.length >= 2 && !isBareQuestion(q)) return { kind: 'ask', question: q, options: opts };
+  }
+
+  // WHERE: "אֵיפֹה NAME?" when this page has a unique place for that name
+  const herePlace = findPlace(words);
+  const hereName = words.find((w) => isCharacter(w) && names.some((n) => sameWord(n, w) || tooSimilar(n, w)));
+  if (herePlace && hereName) {
+    const otherPlaces = otherWords.filter((w) => {
+      if (!isLocative(w)) return false;
+      const g = placeGroupIndex(w);
+      return g >= 0 && g !== herePlace.group;
+    });
+    const opts = optionsOf(herePlace.word, otherPlaces);
+    const q = `אֵיפֹה ${hereName}?`;
+    if (opts.length >= 2 && !isBareQuestion(q)) return { kind: 'ask', question: q, options: opts };
   }
 
   return tap;
