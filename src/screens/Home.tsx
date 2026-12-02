@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Mascot } from '../components/Mascot';
 import { navigate } from '../lib/router';
 import { useAppState } from '../state/store';
-import { PHRASES } from '../data/phrases';
-import { pick } from '../lib/hebrew';
 import { speak } from '../audio/speech';
 import { sfx } from '../audio/sfx';
 import { APP_TITLE } from '../config';
-import { NikudChips } from '../components/NikudChips';
+import { PracticeBadge } from '../components/PracticeBadge';
+import { phraseFirst } from '../state/owl';
+import { PHRASES } from '../data/phrases';
 
 const TILES = [
   { to: 'letters', icon: 'אב', label: 'אוֹתִיּוֹת', color: '#ff8fab' },
@@ -19,21 +19,21 @@ const TILES = [
 ];
 
 export function Home() {
-  const { progress, settings } = useAppState();
-  const [msg, setMsg] = useState(PHRASES.greet[0]);
-  const [mood, setMood] = useState<'wave' | 'happy'>('wave');
+  const { progress, settings, profile } = useAppState();
+  const name = profile.name.trim();
+  // greeting: "שָׁלוֹם, <name>! מָה נִלְמַד הַיּוֹם?" – the recorded part is the phrase itself
+  const hint = phraseFirst('homeHint');
+  const greetText = name ? `שָׁלוֹם, ${name}! ${hint}` : PHRASES.greet[0] as string;
   const [k, setK] = useState(0);
-  const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [mood, setMood] = useState<'wave' | 'encourage'>('wave');
 
-  const talk = (t: string, m: 'wave' | 'happy' = 'happy') => {
-    setMsg(t);
-    setMood(m);
-    setK((x) => x + 1);
-    if (settings.owlSpeaks) void speak(t);
+  const say = () => {
+    if (!settings.owlSpeaks) return;
+    if (name) void speak(hint, { speechText: greetText });
+    else void speak(greetText);
   };
-
   useEffect(() => {
-    const t = setTimeout(() => talk(pick(PHRASES.homeHint), 'happy'), 4500);
+    const t = setTimeout(say, 500);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -42,18 +42,28 @@ export function Home() {
     <div className="screen home">
       <div className="home-top">
         <h1 className="app-title nikud">{APP_TITLE}</h1>
-        <button className="star-pill big" onClick={() => navigate('rewards')}>
-          ⭐ <span data-testid="star-count">{progress.stars}</span>
-        </button>
+        <div className="row">
+          <button className="star-pill big" onClick={() => navigate('rewards')}>
+            ⭐ <span data-testid="star-count">{progress.stars}</span>
+          </button>
+          <button className="icon-btn gear" aria-label="הגדרות הורים" data-testid="parent-btn" onClick={() => navigate('parent')}>
+            ⚙️
+          </button>
+        </div>
       </div>
       <div className="home-hero">
         <Mascot
           mood={mood}
-          text={msg}
+          text={greetText}
           animKey={k}
-          size={230}
+          size={210}
           bubbleSide="top"
-          onClick={() => talk(pick([...PHRASES.greet, ...PHRASES.success]), 'wave')}
+          onClick={() => {
+            // a short wiggle and repeat the greeting – never random sentences
+            setMood('encourage');
+            setK((x) => x + 1);
+            say();
+          }}
         />
       </div>
       <nav className="tile-grid">
@@ -74,18 +84,7 @@ export function Home() {
         ))}
       </nav>
       <div className="home-foot">
-        <NikudChips compact />
-        <button
-          className="parent-btn"
-          aria-label="הורים – לחצו והחזיקו"
-          data-testid="parent-btn"
-          onPointerDown={() => (holdTimer.current = setTimeout(() => navigate('parent'), 1200))}
-          onPointerUp={() => clearTimeout(holdTimer.current)}
-          onPointerLeave={() => clearTimeout(holdTimer.current)}
-          onContextMenu={(e) => e.preventDefault()}
-        >
-          ⚙️ <small>הורים (לחיצה ארוכה)</small>
-        </button>
+        <PracticeBadge />
       </div>
     </div>
   );

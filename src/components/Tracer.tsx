@@ -1,8 +1,6 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { sfx } from '../audio/sfx';
-import { owlSay, owlPraise } from '../state/owl';
-import { PHRASES } from '../data/phrases';
-import { pick } from '../lib/hebrew';
+import { owlSay, owlPraise, phrase, phraseFirst } from '../state/owl';
 
 type Pt = { x: number; y: number };
 const SAMPLES = 36;
@@ -74,7 +72,7 @@ export function Tracer({ strokes, onComplete }: Props) {
     const p = toSvg(e);
     if (dist(p, samples[current][0]) > START_TOL) {
       sfx.gentle();
-      owlSay(PHRASES.traceStart[0], 'encourage');
+      owlSay(phraseFirst('traceStart'), 'encourage');
       mistakes.current++;
       return;
     }
@@ -116,12 +114,12 @@ export function Tracer({ strokes, onComplete }: Props) {
         owlPraise();
         onComplete(stars);
       } else {
-        owlSay(pick(PHRASES.traceStroke), 'happy');
+        owlSay(phrase('traceStroke'), 'happy');
       }
     } else {
       sfx.gentle();
       mistakes.current++;
-      owlSay(pick(PHRASES.traceOff), 'encourage');
+      owlSay(phrase('traceOff'), 'encourage');
       setInk([]);
     }
   };

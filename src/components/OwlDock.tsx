@@ -1,9 +1,7 @@
-import { useOwl, owlSay } from '../state/owl';
+import { useOwl, owlTap } from '../state/owl';
 import { Mascot } from './Mascot';
-import { pick } from '../lib/hebrew';
-import { PHRASES } from '../data/phrases';
 
-/** Small owl companion pinned to the screen corner, talks via owlSay(). */
+/** Small owl companion pinned to the screen corner, talks via owlSay(). Tap = wiggle + repeat the last hint. */
 export function OwlDock() {
   const o = useOwl();
   return (
@@ -13,7 +11,7 @@ export function OwlDock() {
         text={o.text}
         animKey={o.key}
         size={92}
-        onClick={() => owlSay(pick(PHRASES.success), 'wave')}
+        onClick={owlTap}
       />
     </div>
   );

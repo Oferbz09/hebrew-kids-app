@@ -1,5 +1,5 @@
 import { TopBar } from '../components/TopBar';
-import { NikudChips } from '../components/NikudChips';
+import { PracticeBadge } from '../components/PracticeBadge';
 import { navigate } from '../lib/router';
 import { useAppState } from '../state/store';
 import { sfx } from '../audio/sfx';
@@ -19,7 +19,7 @@ export function Games() {
   return (
     <div className="screen">
       <TopBar title={<span className="nikud">מִשְׂחָקִים</span>} />
-      <NikudChips editable />
+      <PracticeBadge />
       <div className="tile-grid games">
         {GAMES.map((g, i) => (
           <button

@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react';
 import { onReward, type RewardEvent } from '../state/store';
 import { celebrate } from '../lib/confetti';
 import { sfx } from '../audio/sfx';
-import { owlSay } from '../state/owl';
-import { PHRASES } from '../data/phrases';
+import { owlSay, phrase } from '../state/owl';
 import { VOWEL_BY_ID, type VowelId } from '../data/nikud';
 import { syllable } from '../lib/hebrew';
 
@@ -12,25 +11,31 @@ export function RewardLayer() {
   const [stars, setStars] = useState<{ id: number; amount: number }[]>([]);
   const [popup, setPopup] = useState<RewardEvent | null>(null);
 
-  useEffect(
-    () =>
-      onReward((e) => {
-        if (e.type === 'stars') {
-          const id = Date.now() + Math.random();
-          setStars((s) => [...s, { id, amount: e.amount }]);
-          setTimeout(() => setStars((s) => s.filter((x) => x.id !== id)), 1400);
-        } else {
-          setTimeout(() => {
+  useEffect(() => {
+    const timers: number[] = [];
+    const unsub = onReward((e) => {
+      if (e.type === 'stars') {
+        const id = Date.now() + Math.random();
+        setStars((s) => [...s, { id, amount: e.amount }]);
+        timers.push(window.setTimeout(() => setStars((s) => s.filter((x) => x.id !== id)), 1400));
+      } else {
+        timers.push(
+          window.setTimeout(() => {
             setPopup(e);
-            setTimeout(() => setPopup((cur) => (cur === e ? null : cur)), 2800);
+            timers.push(window.setTimeout(() => setPopup((cur) => (cur === e ? null : cur)), 2800));
             celebrate();
             sfx.win();
-            if (e.type === 'sticker') owlSay(PHRASES.sticker[0], 'happy');
-          }, 600);
-        }
-      }),
-    [],
-  );
+            if (e.type === 'sticker') owlSay(phrase('sticker'), 'happy');
+          }, 600),
+        );
+      }
+    });
+    return () => {
+      unsub();
+      timers.forEach(clearTimeout);
+      setPopup(null);
+    };
+  }, []);
 
   return (
     <>
@@ -53,7 +58,7 @@ export function RewardLayer() {
                   {syllable('ב', popup.label as VowelId)}
                 </div>
                 <div className="modal-title nikud">
-                  עָלִית שָׁלָב! {'⭐'.repeat(popup.level)}
+                  {phrase('levelUp')} {'⭐'.repeat(popup.level)}
                 </div>
               </>
             ) : null}

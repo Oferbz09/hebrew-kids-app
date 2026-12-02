@@ -49,7 +49,11 @@ export default defineConfig(({ mode }) => {
                 { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
               ],
             },
-            workbox: { globPatterns: ['**/*.{js,css,html,png,webp,woff2,json}'] },
+            workbox: {
+              globPatterns: ['**/*.{js,css,html,png,webp,woff2,json}'],
+              // natural-voice recordings: cached as they are played (or all at once from the parent screen)
+              runtimeCaching: [{ urlPattern: /\/audio\/.*\.mp3$/, handler: 'CacheFirst', options: { cacheName: 'audio-v1', rangeRequests: true } }],
+            },
           }),
         ],
   };

@@ -1,6 +1,6 @@
 import { BASE_LETTERS, LETTER_BY_ID } from '../data/letters';
 import type { VowelId } from '../data/nikud';
-import { syllablesFor } from '../lib/content';
+import { activeLetters, syllablesFor } from '../lib/content';
 import { pick } from '../lib/hebrew';
 
 /** An item shown in bubble/catch games: a letter or a syllable. */
@@ -13,7 +13,10 @@ export interface Token {
 export type TokenMode = 'syllables' | 'letters';
 
 export function tokensFor(mode: TokenMode, vowels: VowelId[]): Token[] {
-  if (mode === 'letters') return BASE_LETTERS.map((l) => ({ text: l.id, speech: l.name, letter: l.id }));
+  if (mode === 'letters') {
+    const act = activeLetters();
+    return BASE_LETTERS.filter((l) => act.includes(l.id)).map((l) => ({ text: l.id, speech: l.name, letter: l.id }));
+  }
   return syllablesFor(vowels).map((s) => ({ text: s.text, speech: s.speech, vowel: s.vowel, letter: s.letter }));
 }
 

@@ -21,13 +21,23 @@ page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 page.on('request', (r) => { const u = r.url(); if (!u.startsWith('data:') && !u.startsWith('blob:') && u.split('#')[0] !== URL) external.push(u); });
 
 const ok = (c, m) => { if (!c) throw new Error('FAILED: ' + m); console.log('✓', m); };
-const go = async (h) => { await page.goto(URL + '#/' + h); await page.waitForTimeout(500); };
+const go = async (h) => {
+  await page.evaluate((hash) => { window.location.hash = '/' + hash; }, h);
+  await page.waitForFunction((hash) => location.hash.replace(/^#\/?/, '') === hash, h);
+  await page.waitForTimeout(350);
+};
 const stars = async () => +(await page.locator('[data-testid=star-count]').first().innerText());
 
 await page.goto(URL);
 await page.evaluate(() => localStorage.clear());
 await page.reload();
-await page.waitForTimeout(1000);
+await page.waitForTimeout(800);
+ok(await page.locator('[data-testid=onboarding]').isVisible(), 'onboarding: shown on first launch');
+await page.fill('[data-testid=profile-name]', 'תּוֹם');
+await page.click('[data-testid=gender-boy]');
+await page.click('[data-testid=age-6]');
+await page.click('[data-testid=onboarding-done]');
+await page.waitForTimeout(800);
 ok(await page.locator('[data-testid=tile-letters]').isVisible(), 'home renders from file://');
 ok(await page.locator('img.owl').evaluate((i) => i.complete && i.naturalWidth > 0 && i.src.startsWith('data:')), 'owl image inlined & loaded');
 ok(await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('40px Rubik', 'בָּ') && [...document.fonts].some((f) => f.family.includes('Rubik') && f.status === 'loaded'); }), 'Rubik (nikud font) loaded from inline data');
@@ -67,6 +77,8 @@ ok(await page.locator('[data-testid=story-done]').isVisible(), 'story finished')
 
 // game 1: picture ↔ word
 await go('games/picture');
+await page.locator('[data-testid=option]').first().waitFor({ state: 'visible', timeout: 10000 });
+ok(await page.locator('[data-testid=prompt-speaker]').count() >= 1, 'picture: speaker button present');
 await page.locator('[data-testid=option][data-correct="0"]').first().click();
 await page.waitForTimeout(250);
 ok((await page.locator('.option.wrong').count()) === 1, 'picture game: gentle wrong answer');
@@ -106,7 +118,9 @@ await page2.goto(URL + '#/letters');
 await page2.waitForTimeout(600);
 ok(await page2.locator('[data-testid="letter-ג"] .mini-stars').innerText().then((t) => t.includes('★')), 'letter progress persists in a new tab');
 
-ok(external.length === 0, 'no network requests besides the file itself' + (external.length ? ': ' + external.join(', ') : ''));
+const unexpected = external.filter((u) => !/^file:/.test(u) || !/\/audio\/[^/]+\.(mp3|json)$/.test(u));
+ok(unexpected.length === 0, 'no remote network requests' + (unexpected.length ? ': ' + unexpected.join(', ') : ''));
+
 ok(errors.length === 0, 'no console/page errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
 await browser.close();
 console.log('\nSINGLE-FILE E2E PASSED');

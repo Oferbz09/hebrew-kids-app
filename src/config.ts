@@ -23,5 +23,12 @@ export const STARS_PER_STORY = 2;
 /** XP thresholds for nikud levels 1..3 (correct answers containing that vowel). */
 export const NIKUD_LEVEL_XP = [8, 20, 40];
 
-/** Number of questions in one quiz-style round. */
-export const QUIZ_ROUND_LENGTH = 8;
+/**
+ * Difficulty per level (level comes from the child's age, or is set in parent settings):
+ * 1 = age 5-6, 2 = age 7, 3 = age 8-9.
+ */
+export const DIFFICULTY = {
+  1: { quizLength: 6, memoryPairs: 4, bubbleGoal: 6, bubbleSpeed: 1, catchGoal: 5, catchSpeed: 0.8 },
+  2: { quizLength: 8, memoryPairs: 6, bubbleGoal: 8, bubbleSpeed: 1.2, catchGoal: 6, catchSpeed: 1 },
+  3: { quizLength: 10, memoryPairs: 8, bubbleGoal: 10, bubbleSpeed: 1.45, catchGoal: 8, catchSpeed: 1.3 },
+} as const;

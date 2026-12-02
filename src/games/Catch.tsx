@@ -8,7 +8,8 @@ import { pick } from '../lib/hebrew';
 import { speak } from '../audio/speech';
 import { sfx } from '../audio/sfx';
 import { owlEncourage, owlPraise } from '../state/owl';
-import { STARS_PER_ROUND } from '../config';
+import { DIFFICULTY, STARS_PER_ROUND } from '../config';
+import { childLevel } from '../state/store';
 import { ModeToggle } from './ModeToggle';
 
 interface Drop {
@@ -18,12 +19,13 @@ interface Drop {
   y: number; // 0..100 (%)
   speed: number; // % per second
 }
-const GOAL = 6;
 const BASKET_W = 22; // % of width
 
 /** Move the basket (drag anywhere) to catch the falling target letter/syllable. */
 export function Catch() {
   const { settings } = useAppState();
+  const diff = DIFFICULTY[childLevel()];
+  const GOAL = diff.catchGoal;
   const [mode, setMode] = useState<TokenMode>('letters');
   const all = useMemo(() => tokensFor(mode, settings.vowels), [mode, settings.vowels]);
   const [target, setTarget] = useState<Token>(() => pick(all));
@@ -71,7 +73,7 @@ export function Catch() {
         s.lastSpawn = ts;
         const hasT = next.some((d) => d.token.text === s.target.text);
         const token = !hasT || Math.random() < 0.35 ? s.target : distractor(s.target, all);
-        next.push({ id: s.nextId++, token, x: 10 + Math.random() * 80, y: -8, speed: 13 + Math.random() * 6 });
+        next.push({ id: s.nextId++, token, x: 10 + Math.random() * 80, y: -8, speed: (13 + Math.random() * 6) * diff.catchSpeed });
       }
       dropsRef.current = next;
       setDrops(next);

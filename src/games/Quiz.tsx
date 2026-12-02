@@ -14,14 +14,19 @@ export interface QOption {
   id: string;
   content: ReactNode;
   correct: boolean;
-  /** text spoken when the option is tapped (optional) */
+  /** text spoken when a wrong option is tapped (optional) */
   say?: string;
+  /** adds a small 🔊 on the option that speaks it WITHOUT choosing it */
+  hear?: { text: string; speech?: string };
 }
 export interface Question {
   key: string;
   prompt: ReactNode;
   /** text read aloud when the question appears / speaker tapped */
   promptSay?: string;
+  /** spoken only when the 🔊 on the prompt is tapped (not automatically) */
+  hearSay?: string;
+  hearSpeech?: string;
   /** shown after a correct answer (e.g. the completed word) */
   solved?: ReactNode;
   solvedSay?: string;
@@ -125,26 +130,45 @@ export function Quiz({ gameId, title, generate }: Props) {
       </div>
       <div className="quiz-prompt pop-in" key={q.key} data-testid="quiz-prompt">
         {solved && q.solved ? q.solved : q.prompt}
-        {q.promptSay && (
-          <button className="icon-btn soft speak-btn" onClick={() => void speak(q.promptSay!)} aria-label="השמע">
+        {(q.promptSay || q.hearSay) && (
+          <button
+            className="icon-btn soft speak-btn"
+            onClick={() => void speak(q.hearSay ?? q.promptSay!, { speechText: q.hearSpeech })}
+            aria-label="השמע"
+            data-testid="prompt-speaker"
+          >
             🔊
           </button>
         )}
       </div>
       <div className={`quiz-options ${q.optionClass ?? ''}`} key={`o${q.key}`}>
         {q.options.map((o) => (
-          <button
-            key={o.id}
-            className={`option pop-in ${wrong.has(o.id) ? 'wrong' : ''} ${solved && o.correct ? 'right' : ''}`}
-            onClick={(e) => {
-              if (o.say && !o.correct) void speak(o.say);
-              choose(o, e.currentTarget);
-            }}
-            data-testid="option"
-            data-correct={o.correct ? '1' : '0'}
-          >
-            {o.content}
-          </button>
+          <div key={o.id} className={`option-wrap ${o.hear ? 'has-hear' : ''}`}>
+            <button
+              className={`option pop-in ${wrong.has(o.id) ? 'wrong' : ''} ${solved && o.correct ? 'right' : ''}`}
+              onClick={(e) => {
+                if (o.say && !o.correct) void speak(o.say);
+                choose(o, e.currentTarget);
+              }}
+              data-testid="option"
+              data-correct={o.correct ? '1' : '0'}
+            >
+              {o.content}
+            </button>
+            {o.hear && (
+              <button
+                className="opt-hear"
+                aria-label="השמע"
+                data-testid="option-speaker"
+                onClick={() => {
+                  sfx.tap();
+                  void speak(o.hear!.text, { speechText: o.hear!.speech });
+                }}
+              >
+                🔊
+              </button>
+            )}
+          </div>
         ))}
       </div>
     </div>

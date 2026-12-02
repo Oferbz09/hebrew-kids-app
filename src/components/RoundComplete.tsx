@@ -1,9 +1,7 @@
 import { useEffect } from 'react';
 import { celebrate } from '../lib/confetti';
 import { sfx } from '../audio/sfx';
-import { owlSay } from '../state/owl';
-import { PHRASES } from '../data/phrases';
-import { pick } from '../lib/hebrew';
+import { owlSay, phrase } from '../state/owl';
 import { Mascot } from './Mascot';
 import { navigate } from '../lib/router';
 
@@ -12,7 +10,7 @@ export function RoundComplete({ stars, onAgain, back = 'games' }: { stars: numbe
   useEffect(() => {
     celebrate();
     sfx.win();
-    owlSay(pick(PHRASES.roundDone), 'happy', { ms: 4000 });
+    owlSay(phrase('roundDone'), 'happy', { ms: 4000, withName: Math.random() < 0.5 });
   }, []);
   return (
     <div className="round-complete pop-in" data-testid="round-complete">

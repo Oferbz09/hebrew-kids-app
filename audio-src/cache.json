@@ -1,0 +1,2922 @@
+{
+ "אֲבַטִּיחַ": {
+  "file": "bff19a1353c4.mp3",
+  "speech": "אֲבַטִּיחַ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.146
+ },
+ "אֲבָל אֵין תְּשׁוּבָה": {
+  "file": "e141a6d5b4b2.mp3",
+  "speech": "אֲבָל אֵין תְּשׁוּבָה.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.56,
+  "words": [
+   0.12,
+   0.525,
+   0.93,
+   1.56
+  ]
+ },
+ "אֲנִי אִתְּךָ, נְנַסֶּה יַחַד": {
+  "file": "2772fe07ac9b.mp3",
+  "speech": "אֲנִי אִתְּךָ, נְנַסֶּה יַחַד!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.5,
+  "words": [
+   0.12,
+   0.625,
+   1.13,
+   1.775,
+   2.28
+  ]
+ },
+ "אֲנִי אִתָּךְ, נְנַסֶּה יַחַד": {
+  "file": "a0684071dae2.mp3",
+  "speech": "אֲנִי אִתָּךְ, נְנַסֶּה יַחַד!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.6,
+  "words": [
+   0.12,
+   0.648,
+   1.177,
+   1.852,
+   2.38
+  ]
+ },
+ "אֲנָנָס": {
+  "file": "5810e11506a2.mp3",
+  "speech": "אֲנָנָס",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.152
+ },
+ "אֲפַרְסֵק": {
+  "file": "5c75aaa32f9e.mp3",
+  "speech": "אֲפַרְסֵק",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.244
+ },
+ "אִי": {
+  "file": "683f309481d5.mp3",
+  "speech": "אִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.61
+ },
+ "אִמָּא": {
+  "file": "5d5990d6502a.mp3",
+  "speech": "אִמָּא",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.813
+ },
+ "אֵה": {
+  "file": "0ad2ae87842c.mp3",
+  "speech": "אֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.59
+ },
+ "אֵיזֶה צָב חַכְמָן": {
+  "file": "cd413d197a06.mp3",
+  "speech": "אֵיזֶה צָב חַכְמָן!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.805,
+  "words": [
+   0.099,
+   0.679,
+   1.007,
+   1.585
+  ]
+ },
+ "אֵיזוֹ הַצְלָחָה": {
+  "file": "312a516d0e1a.mp3",
+  "speech": "אֵיזוֹ הַצְלָחָה!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.96,
+  "words": [
+   0.0,
+   0.884,
+   1.96
+  ]
+ },
+ "אֵיפֹה זֶה": {
+  "file": "e33c38a92a69.mp3",
+  "speech": "אֵיפֹה זֶה?",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.941,
+  "words": [
+   0.12,
+   0.567,
+   0.82
+  ]
+ },
+ "אֵלָה אוֹהֶבֶת אֶת בּוֹנִי": {
+  "file": "29b3c6cca864.mp3",
+  "speech": "אֵלָה אוֹהֶבֶת אֶת בּוֹנִי.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.44,
+  "words": [
+   0.12,
+   0.41,
+   0.86,
+   1.07,
+   1.44
+  ]
+ },
+ "אֵלָה רוֹצָה לָצֵאת": {
+  "file": "20fd31007a3d.mp3",
+  "speech": "אֵלָה רוֹצָה לָצֵאת.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.84,
+  "words": [
+   0.0,
+   0.456,
+   1.038,
+   1.62
+  ]
+ },
+ "אֵשׁ": {
+  "file": "3b8a372138bb.mp3",
+  "speech": "אֵשׁ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.914
+ },
+ "אַבָּא": {
+  "file": "eda87b871cdc.mp3",
+  "speech": "אַבָּא",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.738
+ },
+ "אַבָּא נָתַן לַצָּב חַסָּה": {
+  "file": "c78f0026ef15.mp3",
+  "speech": "אַבָּא נָתַן לַצָּב חַסָּה.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.82,
+  "words": [
+   0.0,
+   0.705,
+   1.41,
+   2.115,
+   2.82
+  ]
+ },
+ "אַבָּא רָאָה צָב": {
+  "file": "9fe7a5172ea9.mp3",
+  "speech": "אַבָּא רָאָה צָב.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.4,
+  "words": [
+   0.0,
+   0.514,
+   1.029,
+   1.4
+  ]
+ },
+ "אַגָּס": {
+  "file": "66e044be39c7.mp3",
+  "speech": "אַגָּס",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.053
+ },
+ "אַחֲרֵי הַצָּהֳרַיִם גַּל יוֹצֵא לַגִּנָּה": {
+  "file": "6d574cfdd005.mp3",
+  "speech": "אַחֲרֵי הַצָּהֳרַיִם גַּל יוֹצֵא לַגִּנָּה.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.6,
+  "words": [
+   0.0,
+   0.476,
+   1.159,
+   1.428,
+   1.904,
+   2.38
+  ]
+ },
+ "אַף": {
+  "file": "cbcaa97eac70.mp3",
+  "speech": "אַף",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.874
+ },
+ "אַרְיֵה": {
+  "file": "ef2ec6153aa7.mp3",
+  "speech": "אַרְיֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.942
+ },
+ "אַרְנָב": {
+  "file": "1de2770e4040.mp3",
+  "speech": "אַרְנָב",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.996
+ },
+ "אַתְּ אַלּוּפָה": {
+  "file": "6e4ef94a420d.mp3",
+  "speech": "אַתְּ אַלּוּפָה!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.28,
+  "words": [
+   0.0,
+   0.406,
+   1.28
+  ]
+ },
+ "אַתָּה אַלּוּף": {
+  "file": "6d3cff8ec3f7.mp3",
+  "speech": "אַתָּה אַלּוּף!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.76,
+  "words": [
+   0.0,
+   0.773,
+   1.76
+  ]
+ },
+ "אָה": {
+  "file": "b263a8a69625.mp3",
+  "speech": "אָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.65
+ },
+ "אָלֶף": {
+  "file": "4df1a4a39cd7.mp3",
+  "speech": "אָלֶף",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.922
+ },
+ "אֹזֶן": {
+  "file": "19960f063db3.mp3",
+  "speech": "אֹזֶן",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.849
+ },
+ "אוֹ": {
+  "file": "0c62d7322452.mp3",
+  "speech": "אוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.606
+ },
+ "אוֹטוֹבּוּס": {
+  "file": "713f2445b8d2.mp3",
+  "speech": "אוֹטוֹבּוּס",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.183
+ },
+ "אוֹפַנַּיִם": {
+  "file": "499fbdbd771e.mp3",
+  "speech": "אוֹפַנַּיִם",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.905
+ },
+ "אוּ": {
+  "file": "95b863a550f4.mp3",
+  "speech": "אוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.44
+ },
+ "בִּי": {
+  "file": "1d26f5ca8fc0.mp3",
+  "speech": "בִּי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.741
+ },
+ "בֵּה": {
+  "file": "977d2a0dbc1c.mp3",
+  "speech": "בֵּה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.71
+ },
+ "בֵּיצָה": {
+  "file": "39b1052d484a.mp3",
+  "speech": "בֵּיצָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.848
+ },
+ "בֵּית": {
+  "file": "60b86d4172a6.mp3",
+  "speech": "בֵּית",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.882
+ },
+ "בַּבֹּקֶר גַּל רָץ לַגִּנָּה": {
+  "file": "fc687e6a541f.mp3",
+  "speech": "בַּבֹּקֶר גַּל רָץ לַגִּנָּה.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.12,
+  "words": [
+   0.12,
+   0.689,
+   1.01,
+   1.331,
+   1.9
+  ]
+ },
+ "בַּיִת": {
+  "file": "9f95d5f81306.mp3",
+  "speech": "בַּיִת",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.902
+ },
+ "בַּרְוָז": {
+  "file": "96bce10ed3b1.mp3",
+  "speech": "בַּרְוָז",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.108
+ },
+ "בָּה": {
+  "file": "5815a5263e16.mp3",
+  "speech": "בָּה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.542
+ },
+ "בָּלוֹן": {
+  "file": "f9b44a64a1c2.mp3",
+  "speech": "בָּלוֹן",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.015
+ },
+ "בָּנָנָה": {
+  "file": "e661864e960a.mp3",
+  "speech": "בָּנָנָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.953
+ },
+ "בָּרָק": {
+  "file": "f06c2a3f8476.mp3",
+  "speech": "בָּרָק",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.027
+ },
+ "בּוֹ": {
+  "file": "e9d2372b0a53.mp3",
+  "speech": "בּוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.708
+ },
+ "בּוֹנִי אוֹהֵב אֶת אֵלָה": {
+  "file": "b49e74d96c79.mp3",
+  "speech": "בּוֹנִי אוֹהֵב אֶת אֵלָה.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.28,
+  "words": [
+   0.0,
+   0.681,
+   1.362,
+   1.747,
+   2.28
+  ]
+ },
+ "בּוֹנִי רוֹאֶה אֶת הֶחָתוּל": {
+  "file": "c672bedd014f.mp3",
+  "speech": "בּוֹנִי רוֹאֶה אֶת הֶחָתוּל.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.46,
+  "words": [
+   0.0,
+   0.386,
+   0.772,
+   0.99,
+   1.46
+  ]
+ },
+ "בּוּ": {
+  "file": "40231a685a1d.mp3",
+  "speech": "בּוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.712
+ },
+ "גְּבִינָה": {
+  "file": "980b87f4cab4.mp3",
+  "speech": "גְּבִינָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.316
+ },
+ "גְּלִידָה": {
+  "file": "65f8122c751a.mp3",
+  "speech": "גְּלִידָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.026
+ },
+ "גִּיטָרָה": {
+  "file": "feaee2e19d46.mp3",
+  "speech": "גִּיטָרָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.929
+ },
+ "גִּימֶל": {
+  "file": "aade8c79eedd.mp3",
+  "speech": "גִּימֶל",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.96
+ },
+ "גִי": {
+  "file": "dc6c97dc1040.mp3",
+  "speech": "גִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.053
+ },
+ "גֵה": {
+  "file": "0c01a64c7829.mp3",
+  "speech": "גֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.745
+ },
+ "גֶּזֶר": {
+  "file": "056dec1536bd.mp3",
+  "speech": "גֶּזֶר",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.001
+ },
+ "גֶּשֶׁם": {
+  "file": "0523b3ceb229.mp3",
+  "speech": "גֶּשֶׁם",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.047
+ },
+ "גַּל וְאַבָּא צוֹחֲקִים": {
+  "file": "c85c095f8a15.mp3",
+  "speech": "גַּל וְאַבָּא צוֹחֲקִים.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.94,
+  "words": [
+   0.12,
+   0.421,
+   0.955,
+   1.72
+  ]
+ },
+ "גַּל מְשַׂחֵק בַּגִּנָּה": {
+  "file": "bad7f95d5191.mp3",
+  "speech": "גַּל מְשַׂחֵק בַּגִּנָּה.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.66,
+  "words": [
+   0.0,
+   0.366,
+   1.013,
+   1.66
+  ]
+ },
+ "גַּל נָתַן לַצָּב תָּמָר": {
+  "file": "5af583f106b8.mp3",
+  "speech": "גַּל נָתַן לַצָּב תָּמָר.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.42,
+  "words": [
+   0.0,
+   0.47,
+   1.12,
+   1.77,
+   2.42
+  ]
+ },
+ "גַּם אַבָּא צָחַק": {
+  "file": "71f1d0bc9c52.mp3",
+  "speech": "גַּם אַבָּא צָחַק.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.24,
+  "words": [
+   0.0,
+   0.329,
+   0.784,
+   1.24
+  ]
+ },
+ "גַּם הַצָּב שָׂמַח": {
+  "file": "ea3c1c54d4af.mp3",
+  "speech": "גַּם הַצָּב שָׂמַח.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.84,
+  "words": [
+   0.0,
+   0.488,
+   1.164,
+   1.84
+  ]
+ },
+ "גַּם פִּילִי בָּא": {
+  "file": "f0f64202dddb.mp3",
+  "speech": "גַּם פִּילִי בָּא.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.28,
+  "words": [
+   0.0,
+   0.34,
+   0.94,
+   1.28
+  ]
+ },
+ "גַּם רִינָה שָׁרָה": {
+  "file": "612699b7b6fb.mp3",
+  "speech": "גַּם רִינָה שָׁרָה!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.0,
+  "words": [
+   0.12,
+   0.52,
+   1.227,
+   1.78
+  ]
+ },
+ "גָּמָל": {
+  "file": "656ed1bf40d1.mp3",
+  "speech": "גָּמָל",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.089
+ },
+ "גָה": {
+  "file": "0c11a2169d23.mp3",
+  "speech": "גָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.778
+ },
+ "גוֹ": {
+  "file": "89dbc47aba4c.mp3",
+  "speech": "גוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.735
+ },
+ "גוּ": {
+  "file": "9f14496de326.mp3",
+  "speech": "גוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.7
+ },
+ "דְּבַשׁ": {
+  "file": "e0848e1b818a.mp3",
+  "speech": "דְּבַשׁ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.182
+ },
+ "דְּבוֹרָה": {
+  "file": "9d517f0cad44.mp3",
+  "speech": "דְּבוֹרָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.853
+ },
+ "דִי": {
+  "file": "1ea9583a91f5.mp3",
+  "speech": "דִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.759
+ },
+ "דֵה": {
+  "file": "d5807cf0114f.mp3",
+  "speech": "דֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.784
+ },
+ "דֶּלֶת": {
+  "file": "3b0d9a6b7a6d.mp3",
+  "speech": "דֶּלֶת",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.067
+ },
+ "דָּג": {
+  "file": "0e6367c18f16.mp3",
+  "speech": "דָּג",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.898
+ },
+ "דָּלֶת": {
+  "file": "a3c5c6af5771.mp3",
+  "speech": "דָּלֶת",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.041
+ },
+ "דָה": {
+  "file": "4566b434fc1e.mp3",
+  "speech": "דָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.706
+ },
+ "דֹּב": {
+  "file": "d75635fa5823.mp3",
+  "speech": "דֹּב",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.907
+ },
+ "דֻּבְדְּבָן": {
+  "file": "776dc44b5d83.mp3",
+  "speech": "דֻּבְדְּבָן",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.227
+ },
+ "דוֹ": {
+  "file": "0247c4160972.mp3",
+  "speech": "דוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.77
+ },
+ "דוּ": {
+  "file": "72b6e96c1d07.mp3",
+  "speech": "דוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.758
+ },
+ "הִי": {
+  "file": "0c7a142ff7dc.mp3",
+  "speech": "הִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.704
+ },
+ "הִיא רָצָה לַגַּן": {
+  "file": "f9e4bda76fe7.mp3",
+  "speech": "הִיא רָצָה לַגַּן.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.74,
+  "words": [
+   0.12,
+   0.66,
+   1.2,
+   1.74
+  ]
+ },
+ "הִצְלַחְתְּ": {
+  "file": "c29f04b94b62.mp3",
+  "speech": "הִצְלַחְתְּ!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.14
+ },
+ "הִצְלַחְתָּ": {
+  "file": "97aa20c92753.mp3",
+  "speech": "הִצְלַחְתָּ!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.7
+ },
+ "הֵא": {
+  "file": "2a95a067051a.mp3",
+  "speech": "הֵא",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.774
+ },
+ "הֵה": {
+  "file": "14550b26d51f.mp3",
+  "speech": "הֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.642
+ },
+ "הַצְלָחָה": {
+  "file": "2f558d91255c.mp3",
+  "speech": "הַצְלָחָה!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.7
+ },
+ "הַצָּב הָלַךְ, הָלַךְ, הָלַךְ": {
+  "file": "0d7ac09aceef.mp3",
+  "speech": "הַצָּב הָלַךְ, הָלַךְ, הָלַךְ.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.16,
+  "words": [
+   0.0,
+   0.54,
+   1.08,
+   1.62,
+   2.16
+  ]
+ },
+ "הַצָּב כְּבָר מְחַכֶּה לוֹ": {
+  "file": "6be2662039b9.mp3",
+  "speech": "הַצָּב כְּבָר מְחַכֶּה לוֹ.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.62,
+  "words": [
+   0.12,
+   0.465,
+   0.81,
+   1.251,
+   1.5
+  ]
+ },
+ "הַצָּב לֹא רוֹצֶה": {
+  "file": "736c827c10ff.mp3",
+  "speech": "הַצָּב לֹא רוֹצֶה.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.62,
+  "words": [
+   0.12,
+   0.62,
+   0.981,
+   1.62
+  ]
+ },
+ "הַצָּב לֹא שָׁם": {
+  "file": "4e75177acd7b.mp3",
+  "speech": "הַצָּב לֹא שָׁם!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.6,
+  "words": [
+   0.12,
+   0.635,
+   1.008,
+   1.38
+  ]
+ },
+ "הַצָּב מִסְתּוֹבֵב וְהוֹלֵךְ": {
+  "file": "f3d42f90e294.mp3",
+  "speech": "הַצָּב מִסְתּוֹבֵב וְהוֹלֵךְ.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.78,
+  "words": [
+   0.12,
+   0.498,
+   1.192,
+   1.78
+  ]
+ },
+ "הַצָּב מַבִּיט בְּגַל": {
+  "file": "6b4961273dea.mp3",
+  "speech": "הַצָּב מַבִּיט בְּגַל.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.6,
+  "words": [
+   0.12,
+   0.504,
+   0.996,
+   1.38
+  ]
+ },
+ "הַצָּב מַכְנִיס אֶת הָרֹאשׁ לַשִּׁרְיוֹן": {
+  "file": "f962d9fb810c.mp3",
+  "speech": "הַצָּב מַכְנִיס אֶת הָרֹאשׁ לַשִּׁרְיוֹן.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.78,
+  "words": [
+   0.0,
+   0.435,
+   1.112,
+   1.426,
+   1.982,
+   2.78
+  ]
+ },
+ "הַצָּב נָח בַּחַסָּה": {
+  "file": "7e05b5f12441.mp3",
+  "speech": "הַצָּב נָח בַּחַסָּה.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.44,
+  "words": [
+   0.0,
+   0.813,
+   1.401,
+   2.44
+  ]
+ },
+ "הַר": {
+  "file": "ecba1012577f.mp3",
+  "speech": "הַר",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.864
+ },
+ "הָה": {
+  "file": "4501036f547b.mp3",
+  "speech": "הָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.675
+ },
+ "הוֹ": {
+  "file": "b5b9e2a1564d.mp3",
+  "speech": "הוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.639
+ },
+ "הוּ": {
+  "file": "1419824dc286.mp3",
+  "speech": "הוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.724
+ },
+ "הוּא אוֹכֵל בְּשֶׁקֶט, כְּאִלּוּ שֶׁלֹּא קָרָה כְּלוּם": {
+  "file": "4504d0cbbfc2.mp3",
+  "speech": "הוּא אוֹכֵל בְּשֶׁקֶט, כְּאִלּוּ שֶׁלֹּא קָרָה כְּלוּם.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 3.26,
+  "words": [
+   0.0,
+   0.375,
+   0.854,
+   1.333,
+   1.812,
+   2.186,
+   2.561,
+   3.04
+  ]
+ },
+ "הוּא זָרַק כַּדּוּר": {
+  "file": "7f19253b41e9.mp3",
+  "speech": "הוּא זָרַק כַּדּוּר.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.46,
+  "words": [
+   0.0,
+   0.445,
+   0.891,
+   1.46
+  ]
+ },
+ "הוּא מֵבִיא לַצָּב בָּנָנָה": {
+  "file": "5d02326b04a7.mp3",
+  "speech": "הוּא מֵבִיא לַצָּב בָּנָנָה.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.16,
+  "words": [
+   0.12,
+   0.52,
+   1.03,
+   1.43,
+   1.94
+  ]
+ },
+ "הוּא מֵבִיא תָּמָר מָתוֹק": {
+  "file": "d5dbe8aa5e33.mp3",
+  "speech": "הוּא מֵבִיא תָּמָר מָתוֹק.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.04,
+  "words": [
+   0.0,
+   0.4,
+   0.91,
+   1.31,
+   1.82
+  ]
+ },
+ "הוּא קְצָת מְפַחֵד": {
+  "file": "e42b6f8638f5.mp3",
+  "speech": "הוּא קְצָת מְפַחֵד.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.8,
+  "words": [
+   0.0,
+   0.482,
+   0.964,
+   1.58
+  ]
+ },
+ "הוּא קָפַץ עַל הַגַּג": {
+  "file": "408047aad65f.mp3",
+  "speech": "הוּא קָפַץ עַל הַגַּג.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.9,
+  "words": [
+   0.0,
+   0.451,
+   0.903,
+   1.229,
+   1.68
+  ]
+ },
+ "הוּא רָאָה בָּנָנָה": {
+  "file": "1f352f738133.mp3",
+  "speech": "הוּא רָאָה בָּנָנָה.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.64,
+  "words": [
+   0.0,
+   0.433,
+   0.866,
+   1.42
+  ]
+ },
+ "הוּא רָץ לַחַלּוֹן": {
+  "file": "0e2bf14e41aa.mp3",
+  "speech": "הוּא רָץ לַחַלּוֹן.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.48,
+  "words": [
+   0.0,
+   0.452,
+   0.778,
+   1.48
+  ]
+ },
+ "וִי": {
+  "file": "f7113d02b8a1.mp3",
+  "speech": "וִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.801
+ },
+ "וֵה": {
+  "file": "cef566d42955.mp3",
+  "speech": "וֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.785
+ },
+ "וֶרֶד": {
+  "file": "ae3e6ce21949.mp3",
+  "speech": "וֶרֶד",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.029
+ },
+ "וָה": {
+  "file": "35b24e316089.mp3",
+  "speech": "וָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.795
+ },
+ "וָו": {
+  "file": "c1e6a55beb5a.mp3",
+  "speech": "וָו",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.033
+ },
+ "וָואוּ! אֵיזֶה יֹפִי": {
+  "file": "9005bbc00f44.mp3",
+  "speech": "וָואוּ! אֵיזֶה יֹפִי!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.98,
+  "words": [
+   0.0,
+   1.071,
+   2.142,
+   2.98
+  ]
+ },
+ "ווֹ": {
+  "file": "bd7f4ba2549e.mp3",
+  "speech": "ווֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.781
+ },
+ "ווּ": {
+  "file": "837db4c5725e.mp3",
+  "speech": "ווּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.72
+ },
+ "זְאֵב": {
+  "file": "2491f79a570e.mp3",
+  "speech": "זְאֵב",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.031
+ },
+ "זִי": {
+  "file": "7efb6cfb62f5.mp3",
+  "speech": "זִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.84
+ },
+ "זֵה": {
+  "file": "62bc688aafcb.mp3",
+  "speech": "זֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.815
+ },
+ "זֶבְּרָה": {
+  "file": "a3d6110b82f7.mp3",
+  "speech": "זֶבְּרָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.942
+ },
+ "זֶה צָב קָטָן": {
+  "file": "437fc69a84d2.mp3",
+  "speech": "זֶה צָב קָטָן!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.9,
+  "words": [
+   0.0,
+   0.561,
+   1.123,
+   1.9
+  ]
+ },
+ "זַיִן": {
+  "file": "9b6fa68061f0.mp3",
+  "speech": "זַיִן",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.043
+ },
+ "זָה": {
+  "file": "eb32193b6f6a.mp3",
+  "speech": "זָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.822
+ },
+ "זוֹ": {
+  "file": "b4267a4e8370.mp3",
+  "speech": "זוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.831
+ },
+ "זוּ": {
+  "file": "c42cec563a48.mp3",
+  "speech": "זוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.77
+ },
+ "חֲזִיר": {
+  "file": "321c4a007962.mp3",
+  "speech": "חֲזִיר",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.036
+ },
+ "חֲמוֹר": {
+  "file": "00b45164635a.mp3",
+  "speech": "חֲמוֹר",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.049
+ },
+ "חִי": {
+  "file": "17c13ecfbb39.mp3",
+  "speech": "חִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.744
+ },
+ "חִירִיק": {
+  "file": "09f2e579ae47.mp3",
+  "speech": "חִירִיק",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.058
+ },
+ "חֵה": {
+  "file": "150262e0cf36.mp3",
+  "speech": "חֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.756
+ },
+ "חֵית": {
+  "file": "071d6bff8e05.mp3",
+  "speech": "חֵית",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.951
+ },
+ "חָה": {
+  "file": "94437849c9e1.mp3",
+  "speech": "חָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.783
+ },
+ "חָלָב": {
+  "file": "5f25e4c5fdc3.mp3",
+  "speech": "חָלָב",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.008
+ },
+ "חָתוּל": {
+  "file": "c15e93d0ba8e.mp3",
+  "speech": "חָתוּל",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.078
+ },
+ "חוֹ": {
+  "file": "93001de134e0.mp3",
+  "speech": "חוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.744
+ },
+ "חוֹלָם": {
+  "file": "6c7bcee33140.mp3",
+  "speech": "חוֹלָם",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.036
+ },
+ "חוּ": {
+  "file": "5a777f02e8b9.mp3",
+  "speech": "חוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.742
+ },
+ "טִי": {
+  "file": "72ec77520f75.mp3",
+  "speech": "טִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.63
+ },
+ "טֵה": {
+  "file": "9286bf232757.mp3",
+  "speech": "טֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.62
+ },
+ "טֵית": {
+  "file": "68580d17bb34.mp3",
+  "speech": "טֵית",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.806
+ },
+ "טֶלֶפוֹן": {
+  "file": "0e3c6a8307b2.mp3",
+  "speech": "טֶלֶפוֹן",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.105
+ },
+ "טַוָּס": {
+  "file": "6f930e4396bd.mp3",
+  "speech": "טַוָּס",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.919
+ },
+ "טָה": {
+  "file": "bf8d1e3da67e.mp3",
+  "speech": "טָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.624
+ },
+ "טָעֻיּוֹת עוֹזְרוֹת לִלְמֹד": {
+  "file": "592171f1a406.mp3",
+  "speech": "טָעֻיּוֹת עוֹזְרוֹת לִלְמֹד!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.02,
+  "words": [
+   0.0,
+   0.673,
+   1.467,
+   2.02
+  ]
+ },
+ "טוֹ": {
+  "file": "fc226f577501.mp3",
+  "speech": "טוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.632
+ },
+ "טוּ": {
+  "file": "a4d866ce4d06.mp3",
+  "speech": "טוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.509
+ },
+ "יִי": {
+  "file": "f7585b767fdd.mp3",
+  "speech": "יִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.697
+ },
+ "יֵה": {
+  "file": "457ea357eb76.mp3",
+  "speech": "יֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.636
+ },
+ "יֵשׁ לוֹ אַף שָׁחֹר": {
+  "file": "e9573b7d7e92.mp3",
+  "speech": "יֵשׁ לוֹ אַף שָׁחֹר.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.76,
+  "words": [
+   0.12,
+   0.444,
+   0.768,
+   1.092,
+   1.54
+  ]
+ },
+ "יֵשׁ לוֹ שִׁרְיוֹן חוּם וְעֵינַיִם שְׁחוֹרוֹת": {
+  "file": "7999478544fb.mp3",
+  "speech": "יֵשׁ לוֹ שִׁרְיוֹן חוּם וְעֵינַיִם שְׁחוֹרוֹת.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 3.18,
+  "words": [
+   0.0,
+   0.3,
+   0.599,
+   1.244,
+   1.659,
+   2.42,
+   3.18
+  ]
+ },
+ "יֶלֶד": {
+  "file": "e6bcaa1adf02.mp3",
+  "speech": "יֶלֶד",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.894
+ },
+ "יַלְדָּה": {
+  "file": "c2501e1fe034.mp3",
+  "speech": "יַלְדָּה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.875
+ },
+ "יַנְשׁוּף": {
+  "file": "485f449e98bc.mp3",
+  "speech": "יַנְשׁוּף",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.116
+ },
+ "יָד": {
+  "file": "895f1578421d.mp3",
+  "speech": "יָד",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.928
+ },
+ "יָה": {
+  "file": "51ee21425481.mp3",
+  "speech": "יָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.516
+ },
+ "יָם": {
+  "file": "572c5b1c4554.mp3",
+  "speech": "יָם",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.709
+ },
+ "יָפֶה מְאוֹד": {
+  "file": "2a44e7db50ad.mp3",
+  "speech": "יָפֶה מְאוֹד!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.68,
+  "words": [
+   0.0,
+   0.641,
+   1.46
+  ]
+ },
+ "יָרֵחַ": {
+  "file": "2343c60a170e.mp3",
+  "speech": "יָרֵחַ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.124
+ },
+ "יוֹ": {
+  "file": "2a3465ecc23d.mp3",
+  "speech": "יוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.698
+ },
+ "יוֹד": {
+  "file": "fb626d3399f3.mp3",
+  "speech": "יוֹד",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.929
+ },
+ "יוֹם חַם בַּקַּיִץ": {
+  "file": "21237303be65.mp3",
+  "speech": "יוֹם חַם בַּקַּיִץ.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.12,
+  "words": [
+   0.0,
+   0.707,
+   1.217,
+   2.12
+  ]
+ },
+ "יוֹנָה": {
+  "file": "c218a5a0711c.mp3",
+  "speech": "יוֹנָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.831
+ },
+ "יוּ": {
+  "file": "830f2222b17a.mp3",
+  "speech": "יוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.629
+ },
+ "כִּבְשָׂה": {
+  "file": "437c5c5a6ee1.mp3",
+  "speech": "כִּבְשָׂה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.867
+ },
+ "כִּי": {
+  "file": "c4205a7c86d2.mp3",
+  "speech": "כִּי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.667
+ },
+ "כִּמְעַט! נְנַסֶּה שׁוּב": {
+  "file": "35cd21b5831f.mp3",
+  "speech": "כִּמְעַט! נְנַסֶּה שׁוּב?",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.56,
+  "words": [
+   0.0,
+   0.92,
+   1.84,
+   2.56
+  ]
+ },
+ "כִּסֵּא": {
+  "file": "484b03c12bc4.mp3",
+  "speech": "כִּסֵּא",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.816
+ },
+ "כֵּה": {
+  "file": "692603aebbfa.mp3",
+  "speech": "כֵּה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.658
+ },
+ "כֶּלֶב": {
+  "file": "d182e4c00646.mp3",
+  "speech": "כֶּלֶב",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.951
+ },
+ "כֶּתֶר": {
+  "file": "e44f8593a0c6.mp3",
+  "speech": "כֶּתֶר",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.89
+ },
+ "כַּדּוּר": {
+  "file": "20197bf65e9d.mp3",
+  "speech": "כַּדּוּר",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.961
+ },
+ "כַּף": {
+  "file": "8ac95c2d0341.mp3",
+  "speech": "כַּף",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.855
+ },
+ "כַּף סוֹפִית": {
+  "file": "8fa6e37e8b89.mp3",
+  "speech": "כַּף סוֹפִית",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.271,
+  "words": [
+   0.12,
+   0.377,
+   1.051
+  ]
+ },
+ "כָּה": {
+  "file": "bbdc1a2bc355.mp3",
+  "speech": "כָּה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.657
+ },
+ "כָּל הַכָּבוֹד": {
+  "file": "8b0d76c17303.mp3",
+  "speech": "כָּל הַכָּבוֹד!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.96,
+  "words": [
+   0.12,
+   0.386,
+   0.96
+  ]
+ },
+ "כּוֹ": {
+  "file": "73124f454c81.mp3",
+  "speech": "כּוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.689
+ },
+ "כּוֹבַע": {
+  "file": "edb93cb32a2d.mp3",
+  "speech": "כּוֹבַע",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.73
+ },
+ "כּוֹכָב": {
+  "file": "3b9832a057b8.mp3",
+  "speech": "כּוֹכָב",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.004
+ },
+ "כּוּ": {
+  "file": "86ef18ddf3a3.mp3",
+  "speech": "כּוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.637
+ },
+ "לְאַט לְאַט הָרֹאשׁ יוֹצֵא": {
+  "file": "cfb2293010f2.mp3",
+  "speech": "לְאַט לְאַט הָרֹאשׁ יוֹצֵא.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.08,
+  "words": [
+   0.12,
+   0.502,
+   0.884,
+   1.372,
+   1.86
+  ]
+ },
+ "לִוְיָתָן": {
+  "file": "4bd4cbb43d4a.mp3",
+  "speech": "לִוְיָתָן",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.171
+ },
+ "לִי": {
+  "file": "b5160cdedd96.mp3",
+  "speech": "לִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.741
+ },
+ "לִימוֹן": {
+  "file": "c4c5101f9d54.mp3",
+  "speech": "לִימוֹן",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.04
+ },
+ "לֵב": {
+  "file": "35e6fe6c32d8.mp3",
+  "speech": "לֵב",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.949
+ },
+ "לֵה": {
+  "file": "97b93b1314e4.mp3",
+  "speech": "לֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.683
+ },
+ "לֵיצָן": {
+  "file": "420755d3e7e5.mp3",
+  "speech": "לֵיצָן",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.808
+ },
+ "לֶחֶם": {
+  "file": "877671a8ba82.mp3",
+  "speech": "לֶחֶם",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.867
+ },
+ "לָה": {
+  "file": "e0120b698594.mp3",
+  "speech": "לָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.713
+ },
+ "לָמֶד": {
+  "file": "3cc4a8aceac7.mp3",
+  "speech": "לָמֶד",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.029
+ },
+ "לֹא נוֹרָא, נַסִּי שׁוּב": {
+  "file": "8a50faadab8e.mp3",
+  "speech": "לֹא נוֹרָא, נַסִּי שׁוּב!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.18,
+  "words": [
+   0.0,
+   0.354,
+   0.98,
+   1.47,
+   1.96
+  ]
+ },
+ "לֹא נוֹרָא, נַסֵּה שׁוּב": {
+  "file": "9cac775515b3.mp3",
+  "speech": "לֹא נוֹרָא, נַסֵּה שׁוּב!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.2,
+  "words": [
+   0.12,
+   0.456,
+   1.05,
+   1.515,
+   1.98
+  ]
+ },
+ "לֹא נוֹרָא, עוֹד נִסָּיוֹן": {
+  "file": "5f72d19cd002.mp3",
+  "speech": "לֹא נוֹרָא, עוֹד נִסָּיוֹן!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.32,
+  "words": [
+   0.12,
+   0.434,
+   0.989,
+   1.424,
+   2.1
+  ]
+ },
+ "לוֹ": {
+  "file": "263e18ef7144.mp3",
+  "speech": "לוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.708
+ },
+ "לוּ": {
+  "file": "0af06a15f2f3.mp3",
+  "speech": "לוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.634
+ },
+ "מְכוֹנִית": {
+  "file": "58ddbc8093c5.mp3",
+  "speech": "מְכוֹנִית",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.205
+ },
+ "מְלָפְפוֹן": {
+  "file": "c45ee4038092.mp3",
+  "speech": "מְלָפְפוֹן",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.051
+ },
+ "מְצֻיָּן": {
+  "file": "6bc265fb7288.mp3",
+  "speech": "מְצֻיָּן!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.4
+ },
+ "מִטְרִיָּה": {
+  "file": "069d53d99e98.mp3",
+  "speech": "מִטְרִיָּה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.999
+ },
+ "מִטָּה": {
+  "file": "04a26feb54fe.mp3",
+  "speech": "מִטָּה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.826
+ },
+ "מִי": {
+  "file": "7464e7b6f426.mp3",
+  "speech": "מִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.709
+ },
+ "מִיכַל בָּאָה לַיָּם": {
+  "file": "d6d63306b352.mp3",
+  "speech": "מִיכַל בָּאָה לַיָּם.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.98,
+  "words": [
+   0.0,
+   0.772,
+   1.376,
+   1.98
+  ]
+ },
+ "מִיכַל בָּאָה לַכִּתָּה": {
+  "file": "70403999b149.mp3",
+  "speech": "מִיכַל בָּאָה לַכִּתָּה.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.556,
+  "words": [
+   0.12,
+   0.558,
+   0.9,
+   1.336
+  ]
+ },
+ "מִסְפָּרַיִם": {
+  "file": "73107a550d92.mp3",
+  "speech": "מִסְפָּרַיִם",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.13
+ },
+ "מֵה": {
+  "file": "dc43cff54fa8.mp3",
+  "speech": "מֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.724
+ },
+ "מֵם": {
+  "file": "8783e2df9aa1.mp3",
+  "speech": "מֵם",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.915
+ },
+ "מֵם סוֹפִית": {
+  "file": "576fb19e0512.mp3",
+  "speech": "מֵם סוֹפִית",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.288,
+  "words": [
+   0.12,
+   0.379,
+   1.068
+  ]
+ },
+ "מֶלֶךְ": {
+  "file": "d71f3cd393d7.mp3",
+  "speech": "מֶלֶךְ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.04
+ },
+ "מַדְבֵּקָה חֲדָשָׁה": {
+  "file": "c5f52ddd47d1.mp3",
+  "speech": "מַדְבֵּקָה חֲדָשָׁה!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.24,
+  "words": [
+   0.0,
+   0.681,
+   1.24
+  ]
+ },
+ "מַזְלֵג": {
+  "file": "f9e6ce30525e.mp3",
+  "speech": "מַזְלֵג",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.02
+ },
+ "מַחְשֵׁב": {
+  "file": "effc8f7252f5.mp3",
+  "speech": "מַחְשֵׁב",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.087
+ },
+ "מַיִם": {
+  "file": "b7fe33db7292.mp3",
+  "speech": "מַיִם",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.997
+ },
+ "מַלְכָּה": {
+  "file": "b769731ee625.mp3",
+  "speech": "מַלְכָּה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.852
+ },
+ "מַפְתֵּחַ": {
+  "file": "9c64e9920835.mp3",
+  "speech": "מַפְתֵּחַ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.955
+ },
+ "מַתָּנָה": {
+  "file": "5c10dca77a7c.mp3",
+  "speech": "מַתָּנָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.922
+ },
+ "מָה": {
+  "file": "f936eb2bf5fe.mp3",
+  "speech": "מָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.682
+ },
+ "מָה נִלְמַד הַיּוֹם": {
+  "file": "cc87162816e1.mp3",
+  "speech": "מָה נִלְמַד הַיּוֹם?",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.0,
+  "words": [
+   0.0,
+   0.397,
+   1.098,
+   1.8
+  ]
+ },
+ "מָטוֹס": {
+  "file": "eb2a1de7b0f5.mp3",
+  "speech": "מָטוֹס",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.143
+ },
+ "מוֹ": {
+  "file": "13c913c665b0.mp3",
+  "speech": "מוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.783
+ },
+ "מוּ": {
+  "file": "b38e85c1526c.mp3",
+  "speech": "מוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.716
+ },
+ "נְמָלָה": {
+  "file": "7ffca1145c77.mp3",
+  "speech": "נְמָלָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.913
+ },
+ "נְנַסֶּה יַחַד": {
+  "file": "bf824b004379.mp3",
+  "speech": "נְנַסֶּה יַחַד!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.52,
+  "words": [
+   0.12,
+   0.905,
+   1.52
+  ]
+ },
+ "נִי": {
+  "file": "b23d90079403.mp3",
+  "speech": "נִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.703
+ },
+ "נֵה": {
+  "file": "ba9acaf3e06d.mp3",
+  "speech": "נֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.775
+ },
+ "נַעַל": {
+  "file": "cd26a49b71f6.mp3",
+  "speech": "נַעַל",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.974
+ },
+ "נָה": {
+  "file": "ce5255202228.mp3",
+  "speech": "נָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.712
+ },
+ "נָחָשׁ": {
+  "file": "c3424185ac43.mp3",
+  "speech": "נָחָשׁ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.009
+ },
+ "נָכוֹן": {
+  "file": "ca4b0729520e.mp3",
+  "speech": "נָכוֹן!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.96
+ },
+ "נוֹ": {
+  "file": "697cea33b55d.mp3",
+  "speech": "נוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.854
+ },
+ "נוּ": {
+  "file": "043327178ecc.mp3",
+  "speech": "נוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.695
+ },
+ "נוּן": {
+  "file": "42b105d31459.mp3",
+  "speech": "נוּן",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.975
+ },
+ "נוּן סוֹפִית": {
+  "file": "1d647e0d0192.mp3",
+  "speech": "נוּן סוֹפִית",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.294,
+  "words": [
+   0.12,
+   0.438,
+   1.074
+  ]
+ },
+ "סִי": {
+  "file": "0b0380120168.mp3",
+  "speech": "סִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.795
+ },
+ "סִירָה": {
+  "file": "7654c4409ad2.mp3",
+  "speech": "סִירָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.946
+ },
+ "סֵה": {
+  "file": "f41c469ca967.mp3",
+  "speech": "סֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.803
+ },
+ "סֵפֶר": {
+  "file": "c65526d9fe17.mp3",
+  "speech": "סֵפֶר",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.09
+ },
+ "סֶגּוֹל": {
+  "file": "406139dbec15.mp3",
+  "speech": "סֶגּוֹל",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.053
+ },
+ "סַבְתָּא": {
+  "file": "78486a04279e.mp3",
+  "speech": "סַבְתָּא",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.007
+ },
+ "סַבָּא": {
+  "file": "55f0afd95097.mp3",
+  "speech": "סַבָּא",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.837
+ },
+ "סָה": {
+  "file": "29ff82f15c44.mp3",
+  "speech": "סָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.8
+ },
+ "סָמֶךְ": {
+  "file": "19b26d56ccda.mp3",
+  "speech": "סָמֶךְ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.156
+ },
+ "סֻכָּרִיָּה": {
+  "file": "1cd5c254829f.mp3",
+  "speech": "סֻכָּרִיָּה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.119
+ },
+ "סוֹ": {
+  "file": "6ffb96801b1c.mp3",
+  "speech": "סוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.773
+ },
+ "סוּ": {
+  "file": "f8fdc22744d7.mp3",
+  "speech": "סוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.802
+ },
+ "סוּס": {
+  "file": "5a5ecb21c373.mp3",
+  "speech": "סוּס",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.034
+ },
+ "עֲנָבִים": {
+  "file": "04cff7912252.mp3",
+  "speech": "עֲנָבִים",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.027
+ },
+ "עִי": {
+  "file": "1cb5d81793e7.mp3",
+  "speech": "עִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.636
+ },
+ "עִפָּרוֹן": {
+  "file": "2d64d0bd5b27.mp3",
+  "speech": "עִפָּרוֹן",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.04
+ },
+ "עֵה": {
+  "file": "e198ff851cd8.mp3",
+  "speech": "עֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.628
+ },
+ "עֵץ": {
+  "file": "d9cb9a9ab413.mp3",
+  "speech": "עֵץ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.873
+ },
+ "עַגְבָנִיָּה": {
+  "file": "0edbab3d221b.mp3",
+  "speech": "עַגְבָנִיָּה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.025
+ },
+ "עַיִן": {
+  "file": "1f6ab617126a.mp3",
+  "speech": "עַיִן",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.907
+ },
+ "עַכְבָּר": {
+  "file": "20b294560da3.mp3",
+  "speech": "עַכְבָּר",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.998
+ },
+ "עַכָּבִישׁ": {
+  "file": "aced6b126129.mp3",
+  "speech": "עַכָּבִישׁ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.103
+ },
+ "עָה": {
+  "file": "38fec60c9dd6.mp3",
+  "speech": "עָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.645
+ },
+ "עָלִית שָׁלָב": {
+  "file": "c8e7367ef16b.mp3",
+  "speech": "עָלִית שָׁלָב!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.9,
+  "words": [
+   0.0,
+   0.505,
+   0.9
+  ]
+ },
+ "עָלִיתָ שָׁלָב": {
+  "file": "a41a4fde920f.mp3",
+  "speech": "עָלִיתָ שָׁלָב!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.32,
+  "words": [
+   0.0,
+   0.617,
+   1.1
+  ]
+ },
+ "עָלֶה": {
+  "file": "33668afa9398.mp3",
+  "speech": "עָלֶה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.715
+ },
+ "עָנָן": {
+  "file": "4f799a7bb5ec.mp3",
+  "speech": "עָנָן",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.96
+ },
+ "עוֹ": {
+  "file": "91775138ef70.mp3",
+  "speech": "עוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.628
+ },
+ "עוֹד סִפּוּר שָׁלֵם": {
+  "file": "fce115d39ef3.mp3",
+  "speech": "עוֹד סִפּוּר שָׁלֵם!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.22,
+  "words": [
+   0.0,
+   0.372,
+   0.848,
+   1.22
+  ]
+ },
+ "עוֹד פַּעַם, אַתְּ יְכוֹלָה": {
+  "file": "f942de010276.mp3",
+  "speech": "עוֹד פַּעַם, אַתְּ יְכוֹלָה!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.52,
+  "words": [
+   0.0,
+   0.589,
+   1.178,
+   1.604,
+   2.52
+  ]
+ },
+ "עוֹד פַּעַם, אַתָּה יָכוֹל": {
+  "file": "37de075c45e3.mp3",
+  "speech": "עוֹד פַּעַם, אַתָּה יָכוֹל!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.2,
+  "words": [
+   0.0,
+   0.463,
+   0.926,
+   1.389,
+   1.98
+  ]
+ },
+ "עוֹד פַּעַם, זֶה יַצְלִיחַ": {
+  "file": "95cbdf59910a.mp3",
+  "speech": "עוֹד פַּעַם, זֶה יַצְלִיחַ!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.58,
+  "words": [
+   0.12,
+   0.644,
+   1.167,
+   1.545,
+   2.36
+  ]
+ },
+ "עוּ": {
+  "file": "6dee9dd5b2f4.mp3",
+  "speech": "עוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.639
+ },
+ "עוּגִיָּה": {
+  "file": "84b09cd18828.mp3",
+  "speech": "עוּגִיָּה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.89
+ },
+ "עוּגָה": {
+  "file": "7feffcc37d34.mp3",
+  "speech": "עוּגָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.728
+ },
+ "פִּטְרִיָּה": {
+  "file": "91e29165c5d1.mp3",
+  "speech": "פִּטְרִיָּה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.986
+ },
+ "פִּי": {
+  "file": "1ce7905ce4d1.mp3",
+  "speech": "פִּי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.612
+ },
+ "פִּיל": {
+  "file": "84c8b2e1bfe5.mp3",
+  "speech": "פִּיל",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.733
+ },
+ "פִּילִי לָקַח גִּיר": {
+  "file": "dbe360f1c3c6.mp3",
+  "speech": "פִּילִי לָקַח גִּיר.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.36,
+  "words": [
+   0.12,
+   0.603,
+   0.982,
+   1.36
+  ]
+ },
+ "פִּילִי שָׁט בַּמַּיִם": {
+  "file": "6cfe076745b5.mp3",
+  "speech": "פִּילִי שָׁט בַּמַּיִם.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.88,
+  "words": [
+   0.0,
+   0.733,
+   1.147,
+   1.88
+  ]
+ },
+ "פִּינְגְּוִין": {
+  "file": "b95ebd39c880.mp3",
+  "speech": "פִּינְגְּוִין",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.014
+ },
+ "פִּיצָה": {
+  "file": "a9a41618901e.mp3",
+  "speech": "פִּיצָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.727
+ },
+ "פֵּא": {
+  "file": "e95ce0c63984.mp3",
+  "speech": "פֵּא",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.61
+ },
+ "פֵּא סוֹפִית": {
+  "file": "a004625a2268.mp3",
+  "speech": "פֵּא סוֹפִית",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.09,
+  "words": [
+   0.12,
+   0.312,
+   0.87
+  ]
+ },
+ "פֵּה": {
+  "file": "26151696dfbf.mp3",
+  "speech": "פֵּה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.615
+ },
+ "פֶּה": {
+  "file": "2c38731caf5f.mp3",
+  "speech": "פֶּה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.547
+ },
+ "פֶּרֶק חָדָשׁ נִפְתַּח": {
+  "file": "d9c8990e6d31.mp3",
+  "speech": "פֶּרֶק חָדָשׁ נִפְתַּח!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.52,
+  "words": [
+   0.0,
+   0.464,
+   0.927,
+   1.52
+  ]
+ },
+ "פֶּרַח": {
+  "file": "a0d6796fa83e.mp3",
+  "speech": "פֶּרַח",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.008
+ },
+ "פַּעֲמוֹן": {
+  "file": "10bb49a6562f.mp3",
+  "speech": "פַּעֲמוֹן",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.964
+ },
+ "פַּרְפַּר": {
+  "file": "a2a3a0e98d8e.mp3",
+  "speech": "פַּרְפַּר",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.023
+ },
+ "פַּתָּח": {
+  "file": "1b851ae81f5a.mp3",
+  "speech": "פַּתָּח",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.985
+ },
+ "פָּה": {
+  "file": "0216add45270.mp3",
+  "speech": "פָּה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.59
+ },
+ "פָּרָה": {
+  "file": "e80804abba7f.mp3",
+  "speech": "פָּרָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.731
+ },
+ "פּוֹ": {
+  "file": "d8e2c83c3e65.mp3",
+  "speech": "פּוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.644
+ },
+ "פּוּ": {
+  "file": "0a56161de13c.mp3",
+  "speech": "פּוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.481
+ },
+ "צְפַרְדֵּעַ": {
+  "file": "d4d3e5db2cf4.mp3",
+  "speech": "צְפַרְדֵּעַ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.037
+ },
+ "צִי": {
+  "file": "f12e8e9e6b40.mp3",
+  "speech": "צִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.665
+ },
+ "צֵה": {
+  "file": "4df0fdcf4bb2.mp3",
+  "speech": "צֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.666
+ },
+ "צֵירֵי": {
+  "file": "898ae1f3bf2c.mp3",
+  "speech": "צֵירֵי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.033
+ },
+ "צָב": {
+  "file": "dfa4fc55a283.mp3",
+  "speech": "צָב",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.925
+ },
+ "צָדִי": {
+  "file": "0d1a550ba03a.mp3",
+  "speech": "צָדִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.912
+ },
+ "צָדִי סוֹפִית": {
+  "file": "11a495526302.mp3",
+  "speech": "צָדִי סוֹפִית",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.329,
+  "words": [
+   0.12,
+   0.454,
+   1.109
+  ]
+ },
+ "צָה": {
+  "file": "859a3ae9ef3b.mp3",
+  "speech": "צָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.583
+ },
+ "צוֹ": {
+  "file": "8cf987390540.mp3",
+  "speech": "צוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.738
+ },
+ "צוּ": {
+  "file": "2da261258e6b.mp3",
+  "speech": "צוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.763
+ },
+ "קִבַּלְתְּ מַדְבֵּקָה חֲדָשָׁה": {
+  "file": "e4e761ed8cef.mp3",
+  "speech": "קִבַּלְתְּ מַדְבֵּקָה חֲדָשָׁה!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.56,
+  "words": [
+   0.0,
+   0.485,
+   1.075,
+   1.56
+  ]
+ },
+ "קִבַּלְתָּ מַדְבֵּקָה חֲדָשָׁה": {
+  "file": "7dc863001ecc.mp3",
+  "speech": "קִבַּלְתָּ מַדְבֵּקָה חֲדָשָׁה!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.78,
+  "words": [
+   0.0,
+   0.553,
+   1.227,
+   1.78
+  ]
+ },
+ "קִי": {
+  "file": "9364a25a1f4e.mp3",
+  "speech": "קִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.793
+ },
+ "קִפּוֹד": {
+  "file": "ed3459489ebd.mp3",
+  "speech": "קִפּוֹד",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.954
+ },
+ "קֵה": {
+  "file": "8ea9c5a0048a.mp3",
+  "speech": "קֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.638
+ },
+ "קֶשֶׁת": {
+  "file": "7406727faa70.mp3",
+  "speech": "קֶשֶׁת",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.94
+ },
+ "קָה": {
+  "file": "952ff6b3a856.mp3",
+  "speech": "קָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.798
+ },
+ "קָמָץ": {
+  "file": "ef4e1a3791c4.mp3",
+  "speech": "קָמָץ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.098
+ },
+ "קוֹ": {
+  "file": "850a6bdc51da.mp3",
+  "speech": "קוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.648
+ },
+ "קוֹף": {
+  "file": "540c23c155fc.mp3",
+  "speech": "קוֹף",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.869
+ },
+ "קוֹקוֹ אָכַל בָּנָנָה": {
+  "file": "33b7e4759e70.mp3",
+  "speech": "קוֹקוֹ אָכַל בָּנָנָה.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.56,
+  "words": [
+   0.12,
+   0.638,
+   1.043,
+   1.56
+  ]
+ },
+ "קוֹקוֹ תָּפַס כַּדּוּר": {
+  "file": "6ebe22487ee5.mp3",
+  "speech": "קוֹקוֹ תָּפַס כַּדּוּר.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.72,
+  "words": [
+   0.12,
+   0.645,
+   1.055,
+   1.58
+  ]
+ },
+ "קוּ": {
+  "file": "7111ed0ef5b5.mp3",
+  "speech": "קוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.691
+ },
+ "רִי": {
+  "file": "fbd8c1d212eb.mp3",
+  "speech": "רִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.779
+ },
+ "רֵה": {
+  "file": "37143449b25e.mp3",
+  "speech": "רֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.894
+ },
+ "רֵישׁ": {
+  "file": "5cf4034b5b28.mp3",
+  "speech": "רֵישׁ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.039
+ },
+ "רֶגֶל": {
+  "file": "1816df1271aa.mp3",
+  "speech": "רֶגֶל",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.964
+ },
+ "רַכֶּבֶת": {
+  "file": "d0d89ddec1d2.mp3",
+  "speech": "רַכֶּבֶת",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.124
+ },
+ "רָה": {
+  "file": "79327fc3d797.mp3",
+  "speech": "רָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.762
+ },
+ "רוֹ": {
+  "file": "c9f21900c1f5.mp3",
+  "speech": "רוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.813
+ },
+ "רוּ": {
+  "file": "07ed1b7b1d58.mp3",
+  "speech": "רוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.78
+ },
+ "שְׁוָא": {
+  "file": "4cdd093b05d4.mp3",
+  "speech": "שְׁוָא",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.768
+ },
+ "שִׁי": {
+  "file": "8683e7f55aa3.mp3",
+  "speech": "שִׁי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.893
+ },
+ "שִׁין": {
+  "file": "84fd8d7d0a4f.mp3",
+  "speech": "שִׁין",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.966
+ },
+ "שֵׁה": {
+  "file": "78ce61b2696b.mp3",
+  "speech": "שֵׁה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.845
+ },
+ "שֵׁן": {
+  "file": "80597e38d1c8.mp3",
+  "speech": "שֵׁן",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.893
+ },
+ "שֶׁלֶג": {
+  "file": "787740fd4650.mp3",
+  "speech": "שֶׁלֶג",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.03
+ },
+ "שֶׁמֶשׁ": {
+  "file": "38538f510d44.mp3",
+  "speech": "שֶׁמֶשׁ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.064
+ },
+ "שָׁה": {
+  "file": "62af1fb09c17.mp3",
+  "speech": "שָׁה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.807
+ },
+ "שָׁלָב חָדָשׁ": {
+  "file": "5598350631d5.mp3",
+  "speech": "שָׁלָב חָדָשׁ!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.24,
+  "words": [
+   0.12,
+   0.68,
+   1.24
+  ]
+ },
+ "שָׁלוֹם! אֲנִי פּוּפָּה הַיַּנְשׁוּפָה": {
+  "file": "d29cf14409a5.mp3",
+  "speech": "שָׁלוֹם! אֲנִי פּוּפָּה הַיַּנְשׁוּפָה!",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.38,
+  "words": [
+   0.0,
+   0.537,
+   0.957,
+   1.493,
+   2.38
+  ]
+ },
+ "שָׁלוֹם! בּוֹאוּ נִקְרָא יַחַד": {
+  "file": "bf641b5b9d43.mp3",
+  "speech": "שָׁלוֹם! בּוֹאוּ נִקְרָא יַחַד.",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.052,
+  "words": [
+   0.12,
+   0.612,
+   1.103,
+   1.595,
+   1.98
+  ]
+ },
+ "שָׁעוֹן": {
+  "file": "267a3ef19dcb.mp3",
+  "speech": "שָׁעוֹן",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.047
+ },
+ "שׁוֹ": {
+  "file": "3e4408e38099.mp3",
+  "speech": "שׁוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.889
+ },
+ "שׁוּ": {
+  "file": "b305fb37948f.mp3",
+  "speech": "שׁוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.801
+ },
+ "שׁוּעָל": {
+  "file": "b74979638e1e.mp3",
+  "speech": "שׁוּעָל",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.174
+ },
+ "שׁוּרוּק / קֻבּוּץ": {
+  "file": "7e70e32799bb.mp3",
+  "speech": "שׁוּרוּק / קֻבּוּץ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 2.236,
+  "words": [
+   0.12,
+   1.104,
+   1.209,
+   2.016
+  ]
+ },
+ "תְּמָנוּן": {
+  "file": "d0152ffd1795.mp3",
+  "speech": "תְּמָנוּן",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.936
+ },
+ "תִּינוֹק": {
+  "file": "06a274352f90.mp3",
+  "speech": "תִּינוֹק",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.895
+ },
+ "תִּיק": {
+  "file": "ae4d7888586b.mp3",
+  "speech": "תִּיק",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.736
+ },
+ "תִּירָס": {
+  "file": "9178f825d5f6.mp3",
+  "speech": "תִּירָס",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.893
+ },
+ "תִי": {
+  "file": "e88090a4402a.mp3",
+  "speech": "תִי",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.691
+ },
+ "תֵה": {
+  "file": "3952ac18e0c3.mp3",
+  "speech": "תֵה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.666
+ },
+ "תַּנִּין": {
+  "file": "ac4cf51e108f.mp3",
+  "speech": "תַּנִּין",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.871
+ },
+ "תַּפּוּז": {
+  "file": "764dde481de8.mp3",
+  "speech": "תַּפּוּז",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.941
+ },
+ "תַּפּוּחַ": {
+  "file": "4a85ef5bf0ea.mp3",
+  "speech": "תַּפּוּחַ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.941
+ },
+ "תַּרְנְגוֹל": {
+  "file": "d0e2cbd969f7.mp3",
+  "speech": "תַּרְנְגוֹל",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 1.079
+ },
+ "תָּו": {
+  "file": "c46e7b63fba8.mp3",
+  "speech": "תָּו",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.804
+ },
+ "תָה": {
+  "file": "540f2adca17a.mp3",
+  "speech": "תָה",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.659
+ },
+ "תֹּף": {
+  "file": "3c535e5904a8.mp3",
+  "speech": "תֹּף",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.789
+ },
+ "תּוּת": {
+  "file": "af7e5e82f11e.mp3",
+  "speech": "תּוּת",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.783
+ },
+ "תוֹ": {
+  "file": "9b7d463539db.mp3",
+  "speech": "תוֹ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.69
+ },
+ "תוּ": {
+  "file": "8ba6dc4e7bd3.mp3",
+  "speech": "תוּ",
+  "voice": "s0T0DT6EAPeX57MQpn3I",
+  "model": "eleven_v3",
+  "dur": 0.647
+ }
+}

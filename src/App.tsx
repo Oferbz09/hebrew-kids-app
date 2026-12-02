@@ -4,34 +4,36 @@ import { Home } from './screens/Home';
 import { Letters } from './screens/Letters';
 import { LetterDetail } from './screens/LetterDetail';
 import { Nikud } from './screens/Nikud';
-import { Stories } from './screens/Stories';
+import { Stories, SeriesScreen } from './screens/Stories';
 import { StoryReader } from './screens/StoryReader';
 import { GameRouter } from './screens/GameRouter';
 import { Rewards } from './screens/Rewards';
 import { MapScreen } from './screens/MapScreen';
 import { Parent } from './screens/Parent';
+import { Practice } from './screens/Practice';
+import { Onboarding } from './screens/Onboarding';
 import { OwlDock } from './components/OwlDock';
 import { RewardLayer } from './components/RewardLayer';
 import { useAppState } from './state/store';
 import { configureSpeech, loadAudioManifest, stopSpeaking } from './audio/speech';
 import { setSfxEnabled } from './audio/sfx';
 import { owlClear } from './state/owl';
-import confetti from 'canvas-confetti';
+import { resetConfetti } from './lib/confetti';
 
 export default function App() {
   const route = useRoute();
-  const { settings } = useAppState();
+  const { settings, profile } = useAppState();
   const [section, param] = route;
 
   useEffect(() => {
-    configureSpeech({ rate: settings.speechRate });
+    configureSpeech({ rate: settings.speechRate, enabled: settings.voice });
     setSfxEnabled(settings.sfx);
-  }, [settings.speechRate, settings.sfx]);
+  }, [settings.speechRate, settings.sfx, settings.voice]);
   useEffect(() => void loadAudioManifest(), []);
   useEffect(() => {
     stopSpeaking();
     owlClear();
-    confetti.reset();
+    resetConfetti();
     window.scrollTo(0, 0);
   }, [route.join('/')]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -44,7 +46,7 @@ export default function App() {
       screen = <Nikud />;
       break;
     case 'stories':
-      screen = param ? <StoryReader id={param} /> : <Stories />;
+      screen = !param ? <Stories /> : param.startsWith('series-') ? <SeriesScreen id={param.slice(7)} /> : <StoryReader key={param} id={param} />;
       break;
     case 'games':
       screen = <GameRouter id={param} />;
@@ -58,10 +60,14 @@ export default function App() {
     case 'parent':
       screen = <Parent />;
       break;
+    case 'practice':
+      screen = <Practice />;
+      break;
     default:
       screen = <Home />;
   }
-  const showDock = section && section !== 'parent';
+  if (!profile.onboarded) screen = <Onboarding />;
+  const showDock = profile.onboarded && section && !['parent', 'practice'].includes(section);
   return (
     <div className="app" dir="rtl">
       {screen}

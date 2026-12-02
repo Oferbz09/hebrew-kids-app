@@ -4,9 +4,9 @@
  * Run: npm run check-content
  */
 import { WORDS } from '../src/data/words';
-import { STORIES } from '../src/data/stories';
+import { SERIES, STORIES } from '../src/data/stories';
 import { LETTERS } from '../src/data/letters';
-import { PHRASES } from '../src/data/phrases';
+import { allPhraseTexts } from '../src/data/phrases';
 import { units, wordVowels, textVowels, clusters, isHebLetter, stripNikud } from '../src/lib/hebrew';
 import { VOWEL_BY_ID } from '../src/data/nikud';
 
@@ -52,7 +52,7 @@ for (const w of WORDS) {
 console.log(`\n=== Stories (${STORIES.length}) ===`);
 for (const s of STORIES) {
   const all = [s.title, ...s.pages.map((p) => p.text)].join(' ');
-  console.log(`${s.cover} ${s.title} (L${s.level}) [${fmt(textVowels(all))}]`);
+  console.log(`${s.cover} ${s.series ? `[${s.series} ${s.chapter}] ` : ''}${s.title} (L${s.level}) [${fmt(textVowels(all))}]`);
   for (const t of all.split(/\s+/)) checkWord(t, `story ${s.id}`);
 }
 
@@ -63,7 +63,44 @@ for (const l of LETTERS) {
   if (!stripNikud(l.example.word).includes(l.id) && !l.isFinal) warn(`letter ${l.id}`, `example ${l.example.word} doesn't contain the letter`);
   if (l.isFinal && !stripNikud(l.example.word).endsWith(l.id)) warn(`letter ${l.id}`, `example ${l.example.word} doesn't end with final letter`);
 }
-for (const list of Object.values(PHRASES)) for (const p of list) for (const t of p.split(/\s+/)) checkWord(t, 'phrase');
+for (const p of allPhraseTexts()) for (const t of p.split(/\s+/)) checkWord(t, 'phrase');
+
+console.log(`\n=== Series (${SERIES.length}) ===`);
+for (const ser of SERIES) {
+  const ch = STORIES.filter((s) => s.series === ser.id).sort((a, b) => (a.chapter ?? 0) - (b.chapter ?? 0));
+  const nums = ch.map((c) => c.chapter ?? 0);
+  console.log(`${ser.cover} ${ser.title} — ${ch.length} chapters [${nums.join(', ')}]`);
+  if (ch.length !== 3) warn(`series ${ser.id}`, `expected 3 chapters, found ${ch.length}`);
+  if (nums.join() !== '1,2,3') warn(`series ${ser.id}`, `chapters not in order 1,2,3: ${nums.join(',')}`);
+  for (const c of ch) {
+    for (const [i, page] of c.pages.entries()) {
+      const sentences = page.text.split(/(?<=[.!?])\s+/).filter(Boolean);
+      if (sentences.length < 1 || sentences.length > 2) warn(`story ${c.id} p${i + 1}`, `${sentences.length} sentences (want 1–2)`);
+      const wc = page.text.split(/\s+/).filter(Boolean).length;
+      if (wc > 16) warn(`story ${c.id} p${i + 1}`, `long page (${wc} words)`);
+    }
+  }
+}
+
+// same consonants, different nikud between the word bank and a story token
+console.log('\n=== Spelling consistency (word bank vs stories) ===');
+const byPlain = new Map<string, string>();
+for (const w of WORDS) byPlain.set(stripNikud(w.word), w.word);
+const reported = new Set<string>();
+for (const s of STORIES) {
+  for (const page of s.pages) {
+    for (const raw of page.text.split(/\s+/)) {
+      const token = raw.replace(/[^\u05D0-\u05EA\u0591-\u05C7]/g, '');
+      const plain = stripNikud(token);
+      const bank = byPlain.get(plain);
+      if (plain.length <= 2) continue; // short homographs like פֶּה / פֹּה
+      if (bank && bank !== token && !reported.has(plain)) {
+        reported.add(plain);
+        warn('spelling', `סיפור "${token}" מול מאגר "${bank}"`);
+      }
+    }
+  }
+}
 
 void isHebLetter;
 console.log(`\n${warnings} warning(s).`);

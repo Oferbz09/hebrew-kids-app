@@ -2,11 +2,29 @@ import { useSyncExternalStore } from 'react';
 import { NIKUD_LEVEL_XP, STARS_PER_STICKER } from '../config';
 import { ALL_VOWEL_IDS, type VowelId } from '../data/nikud';
 import { STICKERS } from '../data/stickers';
+import { BASE_LETTERS } from '../data/letters';
+
+export type Gender = 'girl' | 'boy' | 'neutral';
+export type Level = 1 | 2 | 3;
+
+export interface Profile {
+  name: string;
+  gender: Gender;
+  age: number; // 5-9
+  /** false until the first-launch setup was completed */
+  onboarded: boolean;
+}
 
 export interface Settings {
   /** nikud selected for practice – all exercises respect it */
   vowels: VowelId[];
+  /** base letters selected for practice (games/exercises prefer these) */
+  letters: string[];
+  /** 'auto' = derived from the child's age */
+  difficulty: 'auto' | Level;
   speechRate: number;
+  /** all spoken audio (letters, words, stories); off = silent app */
+  voice: boolean;
   owlSpeaks: boolean;
   sfx: boolean;
 }
@@ -23,14 +41,28 @@ export interface Progress {
 }
 
 export interface AppState {
+  version: 2;
+  profile: Profile;
   settings: Settings;
   progress: Progress;
 }
 
 const KEY = 'hebrew-kids-app:v1';
 
+const ALL_LETTERS = BASE_LETTERS.map((l) => l.id);
+
 const defaultState = (): AppState => ({
-  settings: { vowels: ['kamatz', 'patach'], speechRate: 0.85, owlSpeaks: true, sfx: true },
+  version: 2,
+  profile: { name: '', gender: 'neutral', age: 6, onboarded: false },
+  settings: {
+    vowels: ['kamatz', 'patach'],
+    letters: ALL_LETTERS,
+    difficulty: 'auto',
+    speechRate: 0.85,
+    voice: true,
+    owlSpeaks: true,
+    sfx: true,
+  },
   progress: { stars: 0, stickers: 0, letters: {}, nikudXp: {}, storiesRead: [], gamesPlayed: {} },
 });
 
@@ -40,10 +72,27 @@ function load(): AppState {
     if (!raw) return defaultState();
     const parsed = JSON.parse(raw) as Partial<AppState>;
     const d = defaultState();
+    // v1 → v2 migration: v1 had no `version`/`profile` and no settings.letters/difficulty.
+    // Progress (stars, stickers, letters, nikud xp, stories, games) is kept as-is.
     const vowels = (parsed.settings?.vowels ?? d.settings.vowels).filter((v) => ALL_VOWEL_IDS.includes(v));
+    const letters = (parsed.settings?.letters ?? ALL_LETTERS).filter((l) => ALL_LETTERS.includes(l));
+    const progress = { ...d.progress, ...parsed.progress };
+    const profile = { ...d.profile, ...parsed.profile };
+    // Returning v1 users (progress already saved, no profile yet) skip first-launch
+    // onboarding so their stars and settings stay; they can fill the profile later.
+    if (!parsed.profile && (progress.stars > 0 || Object.keys(progress.letters).length || progress.storiesRead.length)) {
+      profile.onboarded = true;
+    }
     return {
-      settings: { ...d.settings, ...parsed.settings, vowels: vowels.length ? vowels : d.settings.vowels },
-      progress: { ...d.progress, ...parsed.progress },
+      version: 2,
+      profile,
+      settings: {
+        ...d.settings,
+        ...parsed.settings,
+        vowels: vowels.length ? vowels : d.settings.vowels,
+        letters: letters.length >= 2 ? letters : ALL_LETTERS,
+      },
+      progress,
     };
   } catch {
     return defaultState();
@@ -87,9 +136,17 @@ export function useAppState(): AppState {
 }
 export const getState = () => state;
 
+/** Level derived from age: 5-6 → 1, 7 → 2, 8-9 → 3 (unless overridden in settings). */
+export const ageLevel = (age: number): Level => (age <= 6 ? 1 : age === 7 ? 2 : 3);
+export const childLevel = (s: AppState = state): Level =>
+  s.settings.difficulty === 'auto' ? ageLevel(s.profile.age) : s.settings.difficulty;
+
 export const nikudLevel = (xp = 0) => NIKUD_LEVEL_XP.filter((t) => xp >= t).length;
 
 export const actions = {
+  updateProfile(patch: Partial<Profile>) {
+    set({ ...state, profile: { ...state.profile, ...patch } });
+  },
   updateSettings(patch: Partial<Settings>) {
     set({ ...state, settings: { ...state.settings, ...patch } });
   },

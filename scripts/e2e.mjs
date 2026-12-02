@@ -19,16 +19,43 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 
 const shot = (name) => page.screenshot({ path: path.join(SHOTS, `${name}.png`) });
-const go = async (hash) => { await page.goto(BASE + '#/' + hash); await page.waitForTimeout(500); };
+const go = async (hash) => {
+  await page.evaluate((h) => { window.location.hash = '/' + h; }, hash);
+  await page.waitForFunction((h) => location.hash.replace(/^#\/?/, '') === h, hash);
+  await page.waitForTimeout(350);
+};
 const ok = (cond, msg) => { if (!cond) throw new Error('FAILED: ' + msg); console.log('✓', msg); };
 const stars = async () => +(await page.locator('[data-testid=star-count]').first().innerText());
+const audioReqs = [];
+page.on('request', (r) => /\/audio\/[^/]+\.mp3/.test(r.url()) && audioReqs.push(r.url()));
+/** pass the parent gate (simple addition) if it is shown */
+const passGate = async () => {
+  await page.waitForTimeout(300);
+  if (await page.locator('[data-testid=parent-gate]').count()) {
+    const ans = await page.locator('[data-testid=gate-question]').getAttribute('data-answer');
+    await page.locator('[data-testid=gate-option]', { hasText: new RegExp(`^${ans}$`) }).click();
+    await page.waitForTimeout(300);
+  }
+};
 
 await page.goto(BASE);
 await page.evaluate(() => localStorage.clear());
 await page.reload();
+await page.waitForTimeout(800);
+// ---- first launch: onboarding (name, gender, age)
+ok(await page.locator('[data-testid=onboarding]').isVisible(), 'onboarding: shown on first launch');
+await shot('00-onboarding');
+ok(await page.locator('[data-testid=onboarding-done]').isDisabled(), 'onboarding: needs gender + age first');
+await page.fill('[data-testid=profile-name]', 'נוֹגָה');
+await page.click('[data-testid=gender-girl]');
+await page.click('[data-testid=age-6]');
+await page.click('[data-testid=onboarding-done]');
 await page.waitForTimeout(1200);
 await shot('01-home');
 ok(await page.locator('.speech').isVisible(), 'home: owl greets with speech bubble');
+ok((await page.locator('.speech').innerText()).includes('נוֹגָה'), 'home: greeting uses the child\'s name');
+ok(await page.locator('[data-testid=parent-btn]').isVisible(), 'home: settings gear is visible');
+ok(await page.locator('[data-testid=practice-btn]').isVisible(), 'home: "what we practice" badge is visible');
 
 // ---- letters + tracing
 await page.click('[data-testid=tile-letters]');
@@ -68,6 +95,7 @@ const box = await page.locator('[data-testid=tracer]').boundingBox();
 await page.mouse.click(box.x + 20, box.y + box.height - 20);
 await page.waitForTimeout(300);
 ok(await page.locator('.speech').isVisible(), 'tracing: gentle hint when starting off the green dot');
+ok(audioReqs.length > 0, `audio: natural recordings are played (${audioReqs.length} mp3 requests so far)`);
 await page.locator('.stroke-guide').first().evaluate(() => 0);
 // draw half of the first stroke and show it
 const s0 = await page.evaluate(() => {
@@ -93,11 +121,17 @@ await traceAll();
 await page.waitForTimeout(400);
 ok((await page.locator('[data-testid=tracer]').getAttribute('data-finished')) === '1', 'tracing: letter א (3 strokes) completed');
 
-// ---- nikud
-await go('nikud');
+// ---- practice setup (parent-gated): add חיריק + חולם
+await go('practice');
+await passGate();
+ok(await page.locator('[data-testid=letter-toggles]').isVisible(), 'practice: setup screen behind the parent gate');
 await page.click('[data-vowel=hirik]');
 await page.click('[data-vowel=holam]');
+await shot('05b-practice');
+// ---- nikud
+await go('nikud');
 await page.waitForTimeout(300);
+ok((await page.locator('text=לְשַׂחֵק').count()) === 0, 'nikud: no "play" button on the learning screen');
 ok((await page.locator('.syllable-card').count()) === 4, 'nikud: filter adds vowels (4 cards)');
 await page.click('[data-testid="strip-ל"]');
 await page.click('[data-testid=syl-kamatz]');
@@ -105,9 +139,17 @@ await page.waitForTimeout(400);
 await shot('06-nikud');
 const syls = await page.locator('.syl').allInnerTexts();
 ok(syls.join(' ') === 'לָ לַ לִ לוֹ', 'nikud: syllables for ל = ' + syls.join(' '));
-// back to kamatz+patach for the filter test
+// back to kamatz+patach for the filter test; only the first 10 letters
+await go('practice');
+await passGate();
 await page.click('[data-vowel=hirik]');
 await page.click('[data-vowel=holam]');
+await page.click('[data-testid=letters-preset-first10]');
+await go('nikud');
+ok((await page.locator('[data-testid^=strip-]').count()) === 10, 'practice: letter selection limits the nikud screen to 10 letters');
+await go('practice');
+await passGate();
+await page.click('[data-testid=letters-preset-all]');
 
 // ---- stories (filter)
 await go('stories');
@@ -121,8 +163,20 @@ ok(badgeTexts.every((t) => ['בָּ', 'בַּ'].map((x) => x.normalize()).includ
 await page.locator('[data-testid=only-mine] input').uncheck();
 ok((await exactCards.count()) >= 15, `stories: full bank has ${await exactCards.count()} stories`);
 await page.locator('[data-testid=only-mine] input').check();
-await exactCards.first().click();
+// series: only the kamatz+patach telling fits
+const seriesCards = page.locator('[data-testid=series-grid] .series-card');
+ok((await seriesCards.count()) >= 1 && (await page.locator('[data-testid=series-tsav]').count()) === 1, 'stories: the קמץ+פתח series is offered');
+await page.locator('[data-testid=only-mine] input').uncheck();
+ok((await seriesCards.count()) >= 6, `stories: ${await seriesCards.count()} serialized stories in the bank`);
+await page.locator('[data-testid=only-mine] input').check();
+await page.click('[data-testid=series-tsav]');
+await page.waitForTimeout(400);
+ok((await page.locator('[data-testid=chapter-list] .chapter-card').count()) === 3, 'series: 3 chapters');
+ok(await page.locator('[data-testid=variant-switch]').isVisible(), 'series: nikud variants of the same plot');
+await shot('07b-series');
+await page.click('[data-testid=chapter-1]');
 await page.waitForTimeout(500);
+ok(await page.locator('[data-testid=scene]').isVisible(), 'story: illustrated scene');
 await page.locator('[data-testid=story-word]').nth(1).click();
 await page.waitForTimeout(150);
 ok((await page.locator('.word.hl').count()) === 1, 'story: tapped word is highlighted');
@@ -136,13 +190,25 @@ while (!(await page.locator('[data-testid=story-done]').count()) && guard++ < 15
 }
 await page.waitForTimeout(500);
 ok(await page.locator('[data-testid=story-done]').isVisible(), 'story: finished → celebration');
+ok(await page.locator('[data-testid=next-chapter]').isVisible(), 'story: next chapter offered');
+await page.click('[data-testid=next-chapter]');
+await page.waitForTimeout(500);
+ok(page.url().includes('tsav-2'), 'story: chapter 2 opens');
+ok(await page.locator('[data-testid=story-text]').isVisible(), 'story: chapter 2 shows the first page (not the previous celebration)');
+ok((await page.locator('[data-testid=story-done]').count()) === 0, 'story: celebration is cleared on the next chapter');
+
 
 // ---- quiz games
 await go('games');
 await shot('09-games');
 for (const g of ['picture', 'letter', 'nikud', 'sentence']) {
   await go('games/' + g);
-  await page.waitForTimeout(400);
+  await page.locator('[data-testid=option]').first().waitFor({ state: 'visible', timeout: 10000 });
+  if (g === 'picture') {
+    ok(await page.locator('[data-testid=prompt-speaker]').count() >= 1, 'picture: speaker button on the prompt (picture→word)');
+    ok(await page.locator('[data-testid=option-speaker]').count() >= 2, 'picture: speaker button on each word option');
+  }
+  ok(await page.locator('[data-testid=prompt-speaker]').count() >= 1, `${g}: prompt has a speaker button`);
   // one wrong answer first → gentle, no fail
   await page.locator('[data-testid=option][data-correct="0"]').first().click();
   await page.waitForTimeout(300);
@@ -226,14 +292,17 @@ ok((await page.locator('[data-testid=map-node]').count()) > 30, 'map: progress p
 await shot('16-map');
 await go('');
 await page.waitForTimeout(400);
-const pb = await page.locator('[data-testid=parent-btn]').boundingBox();
-await page.mouse.move(pb.x + 10, pb.y + 10);
-await page.mouse.down();
-await page.waitForTimeout(1500);
-await page.mouse.up();
-await page.waitForTimeout(500);
-ok(page.url().includes('#/parent'), 'parent: long-press opens settings');
+await page.click('[data-testid=parent-btn]');
+await page.waitForTimeout(300);
+ok(page.url().includes('#/parent'), 'parent: gear opens settings');
+await passGate();
+ok((await page.locator('[data-testid=profile-summary]').innerText()).includes('נוֹגָה'), 'parent: profile shown');
+ok(await page.locator('[data-testid=about]').isVisible(), 'parent: about section');
+ok((await page.locator('[data-testid=tts-status]').innerText()).includes('הקלטות'), 'parent: natural recordings reported');
 await shot('17-parent');
+await page.click('[data-testid=difficulty-3]');
+ok((await page.evaluate(() => JSON.parse(localStorage.getItem('hebrew-kids-app:v1')).settings.difficulty)) === 3, 'parent: difficulty saved');
+await page.click('[data-testid=difficulty-auto]');
 await page.click('[data-testid=reset]');
 await page.click('[data-testid=reset-confirm]');
 await page.waitForTimeout(300);
@@ -250,6 +319,19 @@ await page.setViewportSize({ width: 390, height: 844 });
 await go('');
 await page.waitForTimeout(800);
 await shot('18-home-phone');
+// sticky header: content scrolls *under* an opaque top bar (no overlap)
+for (const [hash, name] of [['stories', '19-stories-phone'], ['games', '20-games-phone'], ['nikud', '21-nikud-phone']]) {
+  await go(hash);
+  await page.mouse.wheel(0, 500);
+  await page.waitForTimeout(400);
+  const bar = await page.locator('.topbar').boundingBox();
+  const hit = await page.evaluate(({ x, y }) => !!document.elementFromPoint(x, y)?.closest('.topbar'), { x: bar.x + bar.width / 2, y: bar.y + bar.height / 2 });
+  const bg = await page.locator('.topbar').evaluate((el) => getComputedStyle(el).backgroundColor);
+  ok(bar.y >= -1 && hit && bg !== 'rgba(0, 0, 0, 0)', `${hash}: top bar stays on top while scrolling (phone)`);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  ok(!overflow, `${hash}: no horizontal overflow at 390px`);
+  await shot(name);
+}
 
 const real = errors.filter((e) => !/speech|favicon/i.test(e));
 ok(real.length === 0, 'no console/page errors' + (real.length ? ': ' + real.join(' | ') : ''));

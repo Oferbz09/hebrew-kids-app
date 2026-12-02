@@ -8,8 +8,9 @@ import { pick } from '../lib/hebrew';
 import { speak } from '../audio/speech';
 import { sfx } from '../audio/sfx';
 import { burst } from '../lib/confetti';
-import { owlEncourage, owlPraise, owlSay } from '../state/owl';
-import { STARS_PER_ROUND } from '../config';
+import { owlEncourage, owlPraise, owlSay, phraseFirst } from '../state/owl';
+import { DIFFICULTY, STARS_PER_ROUND } from '../config';
+import { childLevel } from '../state/store';
 import { ModeToggle } from './ModeToggle';
 
 interface Bubble {
@@ -21,11 +22,12 @@ interface Bubble {
   hue: number;
   state: 'up' | 'pop' | 'wobble';
 }
-const GOAL = 8;
 const PER_TARGET = 2;
 
 export function BubblePop() {
   const { settings } = useAppState();
+  const diff = DIFFICULTY[childLevel()];
+  const GOAL = diff.bubbleGoal;
   const [mode, setMode] = useState<TokenMode>('syllables');
   const all = useMemo(() => tokensFor(mode, settings.vowels), [mode, settings.vowels]);
   const [target, setTarget] = useState<Token>(() => pick(all));
@@ -63,13 +65,13 @@ export function BubblePop() {
         for (let tries = 0; tries < 6 && used.some((u) => Math.abs(u - x) < 14); tries++) x = 6 + Math.random() * 74;
         return [
           ...bs,
-          { id: nextId.current++, token, x, dur: 7 + Math.random() * 4, size: 104 + Math.random() * 30, hue: Math.floor(Math.random() * 360), state: 'up' },
+          { id: nextId.current++, token, x, dur: (7 + Math.random() * 4) / diff.bubbleSpeed, size: 104 + Math.random() * 30, hue: Math.floor(Math.random() * 360), state: 'up' },
         ];
       });
     spawn();
     const iv = setInterval(spawn, 1100);
     return () => clearInterval(iv);
-  }, [target, all, done]);
+  }, [target, all, done, diff.bubbleSpeed]);
 
   const remove = (id: number) => setBubbles((bs) => bs.filter((b) => b.id !== id));
 
@@ -138,7 +140,7 @@ export function BubblePop() {
           className="target-card nikud"
           onClick={() => {
             sayTarget(target);
-            owlSay('אֵיפֹה זֶה?', 'think', { speak: false });
+            owlSay(phraseFirst('findIt'), 'think', { speak: false });
           }}
           data-testid="bubble-target"
         >

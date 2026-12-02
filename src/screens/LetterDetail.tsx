@@ -5,10 +5,9 @@ import { LETTERS, LETTER_BY_ID } from '../data/letters';
 import { navigate } from '../lib/router';
 import { actions } from '../state/store';
 import { speak } from '../audio/speech';
-import { owlSay } from '../state/owl';
+import { owlSay, phraseFirst } from '../state/owl';
 import { burst } from '../lib/confetti';
 import { sfx } from '../audio/sfx';
-import { PHRASES } from '../data/phrases';
 
 export function LetterDetail({ id }: { id: string }) {
   const letter = LETTER_BY_ID[id] ?? LETTERS[0];
@@ -40,7 +39,7 @@ export function LetterDetail({ id }: { id: string }) {
             className={`tab ${mode === 'trace' ? 'on' : ''}`}
             onClick={() => {
               setMode('trace');
-              owlSay(PHRASES.traceStart[0], 'think');
+              owlSay(phraseFirst('traceStart'), 'think');
             }}
             data-testid="tab-trace"
           >
@@ -67,11 +66,14 @@ export function LetterDetail({ id }: { id: string }) {
               <span className="example-word nikud">{letter.example.word}</span>
             </button>
             <button className="big-btn green" onClick={() => setMode('trace')}>
-              ✍️ <span className="nikud">בּוֹאִי נִכְתֹּב</span>
+              ✍️ <span className="nikud">{phraseFirst('letsWrite')}</span>
             </button>
           </div>
         ) : (
           <div className="trace-wrap">
+            <button className="hear-chip" onClick={() => void speak(letter.name)} data-testid="trace-speaker" aria-label="השמע">
+              🔊 <span className="hear-chip-letter">{letter.id}</span> <span className="nikud">{letter.name}</span>
+            </button>
             <Tracer
               strokes={letter.strokes}
               onComplete={(stars) => {

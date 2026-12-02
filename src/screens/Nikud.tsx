@@ -1,27 +1,28 @@
 import { useState } from 'react';
 import { TopBar } from '../components/TopBar';
-import { NikudChips } from '../components/NikudChips';
+import { PracticeBadge } from '../components/PracticeBadge';
+import { activeLetters } from '../lib/content';
 import { BASE_LETTERS } from '../data/letters';
 import { VOWELS, VOWEL_BY_ID } from '../data/nikud';
 import { actions, nikudLevel, useAppState } from '../state/store';
 import { syllable, syllableSpeech } from '../lib/hebrew';
 import { speak } from '../audio/speech';
 import { sfx } from '../audio/sfx';
-import { navigate } from '../lib/router';
 import { owlPraise } from '../state/owl';
 
 export function Nikud() {
   const { settings, progress } = useAppState();
-  const [letter, setLetter] = useState('ב');
+  const letters = BASE_LETTERS.filter((l) => activeLetters().includes(l.id));
+  const [letter, setLetter] = useState(letters.some((l) => l.id === 'ב') ? 'ב' : letters[0].id);
   const [taps, setTaps] = useState(0);
   const selected = VOWELS.filter((v) => settings.vowels.includes(v.id));
 
   return (
     <div className="screen">
       <TopBar title={<span className="nikud">צְלִילִים וְנִקּוּד</span>} />
-      <NikudChips editable />
+      <PracticeBadge />
       <div className="letter-strip" role="listbox">
-        {BASE_LETTERS.map((l) => (
+        {letters.map((l) => (
           <button
             key={l.id}
             className={`strip-letter ${l.id === letter ? 'on' : ''}`}
@@ -69,11 +70,6 @@ export function Nikud() {
             </button>
           );
         })}
-      </div>
-      <div className="row center">
-        <button className="big-btn green" onClick={() => navigate('games/bubbles')}>
-          🫧 <span className="nikud">לְשַׂחֵק</span>
-        </button>
       </div>
     </div>
   );

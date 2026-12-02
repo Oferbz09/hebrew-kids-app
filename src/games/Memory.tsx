@@ -9,7 +9,8 @@ import { speak } from '../audio/speech';
 import { sfx } from '../audio/sfx';
 import { owlEncourage, owlPraise } from '../state/owl';
 import { burst } from '../lib/confetti';
-import { STARS_PER_ROUND } from '../config';
+import { DIFFICULTY, STARS_PER_ROUND } from '../config';
+import { childLevel } from '../state/store';
 import owlImg from '../assets/mascot-owl.webp';
 
 interface Card {
@@ -19,9 +20,8 @@ interface Card {
   word: string;
   emoji: string;
 }
-const PAIRS = 6;
 
-function deal(vowels: string[]): Card[] {
+function deal(vowels: string[], PAIRS: number): Card[] {
   const ws = sample(
     wordsFor(vowels as never, PAIRS).filter((w, i, a) => a.findIndex((x) => x.emoji === w.emoji) === i),
     PAIRS,
@@ -37,19 +37,20 @@ function deal(vowels: string[]): Card[] {
 
 export function Memory() {
   const { settings } = useAppState();
-  const [cards, setCards] = useState<Card[]>(() => deal(settings.vowels));
+  const PAIRS = DIFFICULTY[childLevel()].memoryPairs;
+  const [cards, setCards] = useState<Card[]>(() => deal(settings.vowels, PAIRS));
   const [open, setOpen] = useState<number[]>([]);
   const [matched, setMatched] = useState<Set<string>>(new Set());
   const [misses, setMisses] = useState(0);
   const [done, setDone] = useState(false);
 
   const restart = useCallback(() => {
-    setCards(deal(settings.vowels));
+    setCards(deal(settings.vowels, PAIRS));
     setOpen([]);
     setMatched(new Set());
     setMisses(0);
     setDone(false);
-  }, [settings.vowels]);
+  }, [settings.vowels, PAIRS]);
   useEffect(restart, [restart]);
 
   const flip = (c: Card, el: HTMLElement) => {
@@ -106,7 +107,7 @@ export function Memory() {
         }
       />
       <NikudChips compact />
-      <div className="memory-grid" data-testid="memory-grid">
+      <div className="memory-grid" data-testid="memory-grid" data-n={cards.length}>
         {cards.map((c) => {
           const up = open.includes(c.id) || matched.has(c.pair);
           return (

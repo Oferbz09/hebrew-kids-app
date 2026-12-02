@@ -11,7 +11,10 @@
     "check-content": "tsx scripts/check-content.ts",
     "e2e": "node scripts/e2e.mjs",
     "build:single": "tsc -b && vite build --mode single && node scripts/finish-single.mjs",
-    "e2e:single": "node scripts/e2e-single.mjs"
+    "e2e:single": "node scripts/e2e-single.mjs",
+    "audio:plan": "tsx scripts/audio.ts plan",
+    "audio:manifest": "tsx scripts/audio.ts manifest",
+    "pages": "npm run build:single && node scripts/publish-pages.mjs"
   },
   "dependencies": {
     "@fontsource/rubik": "^5.3.0",
