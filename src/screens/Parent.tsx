@@ -9,6 +9,8 @@ import { LETTERS } from '../data/letters';
 import { VOWELS } from '../data/nikud';
 import { STORIES } from '../data/stories';
 import { WORDS } from '../data/words';
+import { STICKERS, stickerNeed } from '../data/stickers';
+import { STARS_PER_STICKER, STARS_PER_ROUND, STARS_PER_STORY } from '../config';
 import { MASCOT } from '../config';
 import { navigate } from '../lib/router';
 
@@ -145,6 +147,19 @@ function ParentInner() {
             <button className="small-btn" onClick={() => setConfirm(false)}>ביטול</button>
           </div>
         )}
+      </section>
+
+      <section className="panel" data-testid="prizes-help">
+        <h2>פרסים ומדבקות</h2>
+        <p className="muted">הילד או הילדה אוספים כוכבים, ובכל {STARS_PER_STICKER} כוכבים נפתחת מדבקה חדשה. ההתקדמות מוצגת במסך הפרסים ועל כפתור הכוכבים בבית.</p>
+        <ul className="muted">
+          <li>סיום משחק: {STARS_PER_ROUND} כוכבים</li>
+          <li>סיום סיפור: {STARS_PER_STORY} כוכבים</li>
+          <li>תרגול כתיבת אות: כוכבים לפי איכות הקו</li>
+        </ul>
+        <p className="muted">
+          יש {STICKERS.length} מדבקות. נפתחו {progress.stickers}. הבאה נפתחת ב־{stickerNeed(progress.stickers, STARS_PER_STICKER)} כוכבים (או שכל המדבקות כבר פתוחות).
+        </p>
       </section>
 
       <section className="panel" data-testid="about">

@@ -79,6 +79,7 @@ ok(await page.locator('[data-testid=story-done]').isVisible(), 'story finished')
 await go('games/picture');
 await page.locator('[data-testid=option]').first().waitFor({ state: 'visible', timeout: 10000 });
 ok(await page.locator('[data-testid=prompt-speaker]').count() >= 1, 'picture: speaker button present');
+ok((await page.locator('[data-testid=option-speaker]').count()) === 0, 'picture: no option speakers that could reveal the answer');
 await page.locator('[data-testid=option][data-correct="0"]').first().click();
 await page.waitForTimeout(250);
 ok((await page.locator('.option.wrong').count()) === 1, 'picture game: gentle wrong answer');

@@ -94,7 +94,7 @@ async function traceAll() {
 const box = await page.locator('[data-testid=tracer]').boundingBox();
 await page.mouse.click(box.x + 20, box.y + box.height - 20);
 await page.waitForTimeout(300);
-ok(await page.locator('.speech').isVisible(), 'tracing: gentle hint when starting off the green dot');
+ok(await page.locator('[data-testid=owl-speech]').isVisible(), 'tracing: gentle hint when starting off the green dot');
 ok(audioReqs.length > 0, `audio: natural recordings are played (${audioReqs.length} mp3 requests so far)`);
 await page.locator('.stroke-guide').first().evaluate(() => 0);
 // draw half of the first stroke and show it
@@ -147,6 +147,9 @@ await page.click('[data-vowel=holam]');
 await page.click('[data-testid=letters-preset-first10]');
 await go('nikud');
 ok((await page.locator('[data-testid^=strip-]').count()) === 10, 'practice: letter selection limits the nikud screen to 10 letters');
+ok((await page.locator('[data-vowel=tsere]').count()) === 0 && (await page.locator('[data-vowel=segol]').count()) === 0, 'nikud: unselected vowels are not shown');
+await go('letters');
+ok((await page.locator('.letter-tile').count()) <= 15, 'letters: grid follows the selected practice letters');
 await go('practice');
 await passGate();
 await page.click('[data-testid=letters-preset-all]');
@@ -206,9 +209,9 @@ for (const g of ['picture', 'letter', 'nikud', 'sentence']) {
   await page.locator('[data-testid=option]').first().waitFor({ state: 'visible', timeout: 10000 });
   if (g === 'picture') {
     ok(await page.locator('[data-testid=prompt-speaker]').count() >= 1, 'picture: speaker button on the prompt (picture→word)');
-    ok(await page.locator('[data-testid=option-speaker]').count() >= 2, 'picture: speaker button on each word option');
   }
   ok(await page.locator('[data-testid=prompt-speaker]').count() >= 1, `${g}: prompt has a speaker button`);
+  ok((await page.locator('[data-testid=option-speaker]').count()) === 0, `${g}: no speaker on answer options (would reveal the answer)`);
   // one wrong answer first → gentle, no fail
   await page.locator('[data-testid=option][data-correct="0"]').first().click();
   await page.waitForTimeout(300);
@@ -285,6 +288,12 @@ await page.waitForTimeout(700);
 const st = await stars();
 ok(st >= 20, `rewards: ${st} stars collected`);
 ok((await page.locator('.sticker.have').count()) >= 2, 'rewards: stickers unlocked');
+ok(await page.locator('[data-testid=prize-progress]').isVisible(), 'rewards: progress toward the next prize is visible');
+ok(await page.locator('[data-testid=how-prizes]').isVisible(), 'rewards: how-to-earn is available');
+await page.click('[data-testid=how-prizes]');
+await page.waitForTimeout(300);
+ok(await page.locator('[data-testid=how-prizes-box]').isVisible(), 'rewards: prize explanation opens');
+ok((await page.locator('[data-testid=sticker-0] [class*=sticker-label]').count()) + (await page.locator('.sticker-label').count()) >= 1, 'rewards: locked stickers show a requirement');
 await shot('15-rewards');
 await go('map');
 await page.waitForTimeout(600);
@@ -299,6 +308,7 @@ await passGate();
 ok((await page.locator('[data-testid=profile-summary]').innerText()).includes('נוֹגָה'), 'parent: profile shown');
 ok(await page.locator('[data-testid=about]').isVisible(), 'parent: about section');
 ok((await page.locator('[data-testid=tts-status]').innerText()).includes('הקלטות'), 'parent: natural recordings reported');
+ok(await page.locator('[data-testid=prizes-help]').isVisible(), 'parent: prize system is explained');
 await shot('17-parent');
 await page.click('[data-testid=difficulty-3]');
 ok((await page.evaluate(() => JSON.parse(localStorage.getItem('hebrew-kids-app:v1')).settings.difficulty)) === 3, 'parent: difficulty saved');
@@ -332,6 +342,35 @@ for (const [hash, name] of [['stories', '19-stories-phone'], ['games', '20-games
   ok(!overflow, `${hash}: no horizontal overflow at 390px`);
   await shot(name);
 }
+
+// compact phone 360×640 + tablet 820×1180: no overflow, gear reachable, owl dock reserved
+for (const [w, h, label] of [[360, 640, 'small-phone'], [820, 1180, 'tablet']]) {
+  await page.setViewportSize({ width: w, height: h });
+  await go('');
+  await page.waitForTimeout(400);
+  ok(await page.locator('[data-testid=parent-btn]').isVisible(), `${label}: parent button visible`);
+  const pb = await page.locator('[data-testid=parent-btn]').boundingBox();
+  ok(pb && pb.width >= 48 && pb.height >= 48, `${label}: parent button is at least 48px`);
+  ok((await page.locator('[data-testid^=tile-]').count()) === 6, `${label}: 6 home tiles`);
+  const lastTile = await page.locator('[data-testid^=tile-]').last().boundingBox();
+  ok(lastTile && lastTile.y + lastTile.height <= h + 8, `${label}: home tiles fit in the viewport`);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  ok(!overflow, `${label}: home has no horizontal overflow`);
+  await shot(`home-${label}`);
+}
+
+await page.setViewportSize({ width: 390, height: 844 });
+await go('games/picture');
+await page.locator('[data-testid=option]').first().waitFor({ state: 'visible', timeout: 10000 });
+const covered = await page.evaluate(() => {
+  const opt = document.querySelector('[data-testid=option]');
+  const r = opt.getBoundingClientRect();
+  const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  return el?.closest('.owl-dock') ? true : el?.closest('[data-testid=option], .option-wrap, .quiz-options') ? false : 'unknown:' + (el?.className || el?.tagName);
+});
+ok(covered === false, 'owl dock does not cover quiz answers (' + covered + ')');
+const dock = await page.locator('[data-testid=owl-dock]').boundingBox();
+ok(dock && dock.y + 4 >= 844 - 160, 'owl dock sits in the reserved bottom area');
 
 const real = errors.filter((e) => !/speech|favicon/i.test(e));
 ok(real.length === 0, 'no console/page errors' + (real.length ? ': ' + real.join(' | ') : ''));

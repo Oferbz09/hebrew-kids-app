@@ -32,17 +32,12 @@ export const inactiveLetters = (w: WordEntry, letters: string[]) =>
   [...new Set([...w.plain].map(fromFinal))].filter((l) => !letters.includes(l)).length;
 
 /**
- * Words for the active practice set. Exact = only selected nikud AND only active letters.
- * If fewer than `min`, the closest words are added (fewest extra vowels, then fewest other letters).
+ * Words that use ONLY the selected nikud and ONLY the active practice letters.
+ * Never pads with words that have unselected sounds or letters.
  */
-export function wordsFor(selected: VowelId[], min = 8, letters: string[] = getState().settings.letters): WordEntry[] {
-  const score = (w: WordEntry) => extraVowels(w.vowels, selected) * 10 + inactiveLetters(w, letters);
-  const exact = WORD_ENTRIES.filter((w) => score(w) === 0);
-  if (exact.length >= min) return exact;
-  const rest = WORD_ENTRIES.filter((w) => !exact.includes(w))
-    .filter((w) => [...w.vowels].some((v) => selected.includes(v)))
-    .sort((a, b) => score(a) - score(b));
-  return [...exact, ...rest.slice(0, min - exact.length)];
+export function wordsFor(selected: VowelId[], _min = 8, letters: string[] = getState().settings.letters): WordEntry[] {
+  const letters_ = letters.length >= 2 ? letters : BASE_LETTERS.map((x) => x.id);
+  return WORD_ENTRIES.filter((w) => extraVowels(w.vowels, selected) === 0 && inactiveLetters(w, letters_) === 0);
 }
 
 /** Short (non-serial) stories, filtered/sorted by the selected nikud. */
@@ -97,9 +92,9 @@ export function sentencesFor(selected: VowelId[], min = 6): Sentence[] {
         .map((t) => ({ text: t, emoji: p.actors[0], vowels: textVowels(t) })),
     ),
   );
-  const sorted = all.sort((a, b) => extraVowels(a.vowels, selected) - extraVowels(b.vowels, selected));
-  const exact = sorted.filter((s) => extraVowels(s.vowels, selected) === 0);
-  return exact.length >= min ? exact : sorted.slice(0, Math.max(min, exact.length));
+  const exact = all.filter((s) => extraVowels(s.vowels, selected) === 0);
+  // only sentences that stay inside the selected nikud – never pad with others
+  return exact.slice(0, Math.max(min, exact.length));
 }
 
 export interface SeriesEntry extends Series {

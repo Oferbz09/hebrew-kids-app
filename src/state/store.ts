@@ -106,7 +106,7 @@ const rewardListeners = new Set<RewardListener>();
 
 export type RewardEvent =
   | { type: 'stars'; amount: number }
-  | { type: 'sticker'; sticker: string }
+  | { type: 'sticker'; sticker: string; name: string }
   | { type: 'level'; label: string; level: number };
 
 function set(next: AppState) {
@@ -156,7 +156,7 @@ export const actions = {
     const prevStickers = state.progress.stickers;
     set({ ...state, progress: { ...state.progress, stars, stickers: Math.max(prevStickers, unlockedShould) } });
     emit({ type: 'stars', amount });
-    for (let i = prevStickers; i < unlockedShould; i++) emit({ type: 'sticker', sticker: STICKERS[i] });
+    for (let i = prevStickers; i < unlockedShould; i++) emit({ type: 'sticker', sticker: STICKERS[i].emoji, name: STICKERS[i].name });
   },
   recordLetter(letter: string, stars: number) {
     const prev = state.progress.letters[letter] ?? 0;

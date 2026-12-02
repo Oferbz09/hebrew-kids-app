@@ -51,6 +51,7 @@ export function RewardLayer() {
               <>
                 <div className="sticker-big">{popup.sticker}</div>
                 <div className="modal-title nikud">מַדְבֵּקָה חֲדָשָׁה!</div>
+                {popup.name && <div className="sticker-name nikud">{popup.name}</div>}
               </>
             ) : popup.type === 'level' ? (
               <>

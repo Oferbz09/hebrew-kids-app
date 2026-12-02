@@ -44,6 +44,7 @@ export const PHRASES = {
   sticker: [g('קִבַּלְתְּ מַדְבֵּקָה חֲדָשָׁה!', 'קִבַּלְתָּ מַדְבֵּקָה חֲדָשָׁה!', 'מַדְבֵּקָה חֲדָשָׁה!')],
   levelUp: [g('עָלִית שָׁלָב!', 'עָלִיתָ שָׁלָב!', 'שָׁלָב חָדָשׁ!')],
   findIt: ['אֵיפֹה זֶה?'],
+  howPrizes: ['כָּל כּוֹכָב מְקָרֵב מַדְבֵּקָה!'],
 } satisfies Record<string, Gendered[]>;
 
 export type PhraseKey = keyof typeof PHRASES;

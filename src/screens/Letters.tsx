@@ -1,16 +1,22 @@
 import { TopBar } from '../components/TopBar';
+import { PracticeBadge } from '../components/PracticeBadge';
 import { LETTERS } from '../data/letters';
+import { activeLetters } from '../lib/content';
+import { fromFinal } from '../lib/hebrew';
 import { navigate } from '../lib/router';
 import { useAppState } from '../state/store';
 import { sfx } from '../audio/sfx';
 
 export function Letters() {
   const { progress } = useAppState();
+  const act = activeLetters();
+  const shown = LETTERS.filter((l) => act.includes(l.id) || act.includes(fromFinal(l.id)));
   return (
     <div className="screen">
       <TopBar title={<span className="nikud">אוֹתִיּוֹת</span>} />
+      <PracticeBadge />
       <div className="letter-grid">
-        {LETTERS.map((l, i) => {
+        {shown.map((l, i) => {
           const s = progress.letters[l.id] ?? 0;
           return (
             <button

@@ -1,16 +1,17 @@
+import React from 'react';
 /** Question generators for the quiz-style games. All respect the selected nikud. */
 import type { Question } from './Quiz';
 import type { VowelId } from '../data/nikud';
-import { VOWELS, VOWEL_BY_ID } from '../data/nikud';
+import { VOWEL_BY_ID } from '../data/nikud';
 import { BASE_LETTERS, LETTER_BY_ID } from '../data/letters';
-import { WORD_ENTRIES, wordsFor, sentencesFor, type WordEntry } from '../lib/content';
+import { wordsFor, sentencesFor, type WordEntry } from '../lib/content';
 import { DIFFICULTY } from '../config';
 import { childLevel } from '../state/store';
 import { activeLetters } from '../lib/content';
 
 const roundLength = () => DIFFICULTY[childLevel()].quizLength;
 import {
-  clusters, fromFinal, isHebLetter, syllableSpeech, pick, sample, shuffle, stripNikud, toFinal, unitText, unitWithVowel, units, wordVowels,
+  clusters, fromFinal, isHebLetter, pick, sample, shuffle, stripNikud, toFinal, unitText, unitWithVowel, units, wordVowels,
   type Unit,
 } from '../lib/hebrew';
 
@@ -37,16 +38,16 @@ function WordWithGap({ word, u, gap }: { word: string; u: Unit; gap: React.React
 }
 
 function pickWords(vowels: VowelId[], n: number, filter: (w: WordEntry) => boolean = () => true): WordEntry[] {
-  let pool = wordsFor(vowels, n).filter(filter);
-  if (pool.length < n) pool = [...pool, ...WORD_ENTRIES.filter((w) => filter(w) && !pool.includes(w))];
-  const chosen = shuffle(pool).slice(0, n);
-  while (chosen.length < n) chosen.push(pick(pool));
+  const pool = wordsFor(vowels).filter(filter);
+  if (!pool.length) return [];
+  const chosen = shuffle(pool).slice(0, Math.min(n, pool.length));
   return chosen;
 }
 
 // ---------------------------------------------------------------- missing letter
 export function fillLetterQuestions(vowels: VowelId[]): Question[] {
-  return pickWords(vowels, roundLength(), (w) => stripNikud(w.word).length >= 2).map((w, qi) => {
+  return pickWords(vowels, roundLength(), (w) => stripNikud(w.word).length >= 2).flatMap((w, qi) => {
+    const q = (() => {
     const us = units(w.word);
     const cands = us.filter((u, k) => u.vowel !== null || (k === us.length - 1 && !MATRES.has(u.cluster.base)));
     const preferred = cands.filter((u) => u.vowel && vowels.includes(u.vowel));
@@ -54,9 +55,10 @@ export function fillLetterQuestions(vowels: VowelId[]): Question[] {
     const isLast = u === us[us.length - 1] && !u.mater;
     const correct = u.cluster.base;
     const act = activeLetters();
-    const base = act.length >= 6 ? act : BASE_LETTERS.map((l) => l.id);
+    const base = act.length ? act : BASE_LETTERS.map((l) => l.id);
     const pool = base.filter((l) => l !== correct && !soundsLike(l, correct) && toFinal(l) !== correct);
-    const letters = [correct, ...sample(pool, 3).map((l) => (isLast ? toFinal(l) : l))];
+    const letters = [correct, ...sample(pool, Math.min(3, pool.length)).map((l) => (isLast ? toFinal(l) : l))];
+    if (letters.length < 2) return null;
     const vowelMarks = [...u.cluster.marks].filter((m) => /[\u05B0-\u05BB\u05C7]/.test(m)).join('');
     return {
       key: `fl${qi}${w.word}`,
@@ -74,27 +76,33 @@ export function fillLetterQuestions(vowels: VowelId[]): Question[] {
         </>
       ),
       solvedSay: w.word,
-      options: shuffle(letters).map((l) => ({ id: l, content: <span className="opt-letter">{l}</span>, correct: l === correct, hear: { text: LETTER_BY_ID[l]?.name ?? l } })),
+      options: shuffle(letters).map((l) => ({ id: l, content: <span className="opt-letter">{l}</span>, correct: l === correct, say: LETTER_BY_ID[fromFinal(l)]?.name ?? l })),
       vowels: wordVowels(w.word),
       optionClass: 'letters',
     };
+    })();
+    return q ? [q] : [];
   });
 }
 
 // ---------------------------------------------------------------- choose the nikud
 export function chooseNikudQuestions(vowels: VowelId[]): Question[] {
   const ok = (u: Unit) => u.vowel !== null && !HATAF.test(u.cluster.marks) && isHebLetter(u.cluster.base) && !(u.vowel === 'shuruk' && !u.mater);
-  return pickWords(vowels, roundLength(), (w) => units(w.word).some((u, k, a) => ok(u) && !(u.vowel === 'shva' && k === a.length - 1))).map((w, qi) => {
+  return pickWords(vowels, roundLength(), (w) => units(w.word).some((u, k, a) => ok(u) && !(u.vowel === 'shva' && k === a.length - 1))).flatMap((w, qi) => {
+    const q = (() => {
     const us = units(w.word);
     const cands = us.filter((u, k) => ok(u) && !(u.vowel === 'shva' && k === us.length - 1));
     const preferred = cands.filter((u) => vowels.includes(u.vowel!));
     const u = pick(preferred.length ? preferred : cands);
     const right = u.vowel!;
     const sound = VOWEL_BY_ID[right].sound;
-    // distractors must SOUND different (kamatz vs patach would be unfair)
-    const others = (list: VowelId[]) => list.filter((v) => VOWEL_BY_ID[v].sound !== sound && v !== 'shva');
-    let distract = sample(others(vowels), 2);
-    if (distract.length < 2) distract = [...distract, ...sample(others(VOWELS.map((v) => v.id)).filter((v) => !distract.includes(v)), 2 - distract.length)];
+    // prefer distractors that SOUND different, but stay inside the selected nikud
+    // (if the child only practices kamatz+patach, those two are a visual pair)
+    const different = vowels.filter((v) => v !== right && v !== 'shva' && VOWEL_BY_ID[v].sound !== sound);
+    const sameSound = vowels.filter((v) => v !== right && v !== 'shva' && VOWEL_BY_ID[v].sound === sound);
+    const pool = different.length ? different : sameSound;
+    const distract = sample(pool, Math.min(2, pool.length));
+    if (!distract.length) return null;
     const opts = shuffle([
       { id: right, text: unitText(u), correct: true },
       ...distract.map((v) => ({ id: v, text: unitWithVowel(u, v), correct: false })),
@@ -115,18 +123,22 @@ export function chooseNikudQuestions(vowels: VowelId[]): Question[] {
         </>
       ),
       solvedSay: w.word,
-      options: opts.map((o) => ({ id: o.id, content: <span className="opt-syl nikud">{o.text}</span>, correct: o.correct, hear: { text: o.text, speech: syllableSpeech(fromFinal(u.cluster.base), o.id as VowelId) } })),
+      options: opts.map((o) => ({ id: o.id, content: <span className="opt-syl nikud">{o.text}</span>, correct: o.correct })),
       vowels: [right],
       optionClass: 'letters',
     };
+    })();
+    return q ? [q] : [];
   });
 }
 
 // ---------------------------------------------------------------- picture ↔ word
 export function pictureMatchQuestions(vowels: VowelId[]): Question[] {
-  return pickWords(vowels, roundLength()).map((w, qi) => {
-    const pool = wordsFor(vowels, 12).filter((x) => x.emoji !== w.emoji && x.plain !== w.plain);
-    const distract = sample(pool.length >= 2 ? pool : WORD_ENTRIES.filter((x) => x.emoji !== w.emoji), 2);
+  return pickWords(vowels, roundLength()).flatMap((w, qi) => {
+    const q = (() => {
+    const pool = wordsFor(vowels).filter((x) => x.emoji !== w.emoji && x.plain !== w.plain);
+    const distract = sample(pool, Math.min(2, pool.length));
+    if (!distract.length) return null;
     const opts = shuffle([w, ...distract]);
     const pictureToWord = qi % 2 === 0;
     return pictureToWord
@@ -141,7 +153,7 @@ export function pictureMatchQuestions(vowels: VowelId[]): Question[] {
             </>
           ),
           solvedSay: w.word,
-          options: opts.map((o) => ({ id: o.word, content: <span className="opt-word nikud">{o.word}</span>, correct: o === w, hear: { text: o.word } })),
+          options: opts.map((o) => ({ id: o.word, content: <span className="opt-word nikud">{o.word}</span>, correct: o === w })),
           vowels: w.vowels,
         }
       : {
@@ -153,13 +165,15 @@ export function pictureMatchQuestions(vowels: VowelId[]): Question[] {
           vowels: w.vowels,
           optionClass: 'emojis',
         };
+    })();
+    return q ? [q] : [];
   });
 }
 
 // ---------------------------------------------------------------- missing word in a sentence
 export function fillWordQuestions(vowels: VowelId[]): Question[] {
-  const sentences = shuffle(sentencesFor(vowels, roundLength())).slice(0, roundLength());
-  const wordPool = wordsFor(vowels, 20);
+  const sentences = shuffle(sentencesFor(vowels, 0)).slice(0, roundLength());
+  const wordPool = wordsFor(vowels);
   return sentences.map((s, qi) => {
     const tokens = s.text.split(/\s+/);
     const idxs = tokens.map((t, k) => ({ t, k })).filter(({ t }) => stripNikud(t).replace(/[^\u05D0-\u05EA]/g, '').length >= 2);
@@ -202,7 +216,7 @@ export function fillWordQuestions(vowels: VowelId[]): Question[] {
         </>
       ),
       solvedSay: s.text,
-      options: shuffle([answer, ...distract]).map((o) => ({ id: o, content: <span className="opt-word nikud">{o}</span>, correct: o === answer, hear: { text: o } })),
+      options: shuffle([answer, ...distract]).map((o) => ({ id: o, content: <span className="opt-word nikud">{o}</span>, correct: o === answer })),
       vowels: s.vowels,
     };
   });

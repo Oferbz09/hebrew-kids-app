@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
 import type { SceneId } from '../data/stories';
+import { Character, resolveActor } from './characters';
 
 /**
  * A simple illustrated scene for a story page: an SVG background (sky, ground, props)
- * with 1–3 emoji "actors" placed on top. Pure SVG/CSS – no image files, works offline.
+ * with 1–3 illustrated SVG characters placed on top. Pure SVG/CSS – no image files, works offline.
  */
 const SKY: Record<string, [string, string]> = {
   day: ['#9fdcff', '#e9f8ff'],
@@ -224,11 +225,15 @@ export function SceneView({ scene, actors, children }: { scene: SceneId; actors:
       <svg className="scene-bg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden>
         <Background scene={scene} />
       </svg>
-      {actors.slice(0, 3).map((a, i) => (
-        <span key={`${i}-${a}`} className={`actor actor-${i}`} aria-hidden>
-          {a}
-        </span>
-      ))}
+      {actors.slice(0, 3).map((a, i) => {
+        const id = resolveActor(a);
+        if (!id) return null; // drop leftover prop-emoji; characters are drawn as SVG
+        return (
+          <span key={`${i}-${a}`} className={`actor actor-${i}`} aria-hidden data-actor={id}>
+            <Character id={id} />
+          </span>
+        );
+      })}
       {children}
     </div>
   );

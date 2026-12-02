@@ -4,7 +4,8 @@ import { navigate } from '../lib/router';
 import { useAppState } from '../state/store';
 import { speak } from '../audio/speech';
 import { sfx } from '../audio/sfx';
-import { APP_TITLE } from '../config';
+import { APP_TITLE, STARS_PER_STICKER } from '../config';
+import { STICKERS } from '../data/stickers';
 import { PracticeBadge } from '../components/PracticeBadge';
 import { phraseFirst } from '../state/owl';
 import { PHRASES } from '../data/phrases';
@@ -41,22 +42,30 @@ export function Home() {
   return (
     <div className="screen home">
       <div className="home-top">
+        <button
+          className="parent-access"
+          aria-label="הגדרות הורים"
+          data-testid="parent-btn"
+          onClick={() => navigate('parent')}
+        >
+          ⚙️ <span className="parent-access-label">הוֹרִים</span>
+        </button>
         <h1 className="app-title nikud">{APP_TITLE}</h1>
-        <div className="row">
-          <button className="star-pill big" onClick={() => navigate('rewards')}>
-            ⭐ <span data-testid="star-count">{progress.stars}</span>
-          </button>
-          <button className="icon-btn gear" aria-label="הגדרות הורים" data-testid="parent-btn" onClick={() => navigate('parent')}>
-            ⚙️
-          </button>
-        </div>
+        <button className="star-pill prize-pill" onClick={() => navigate('rewards')} aria-label="פרסים">
+          ⭐ <span data-testid="star-count">{progress.stars}</span>
+          {progress.stickers < STICKERS.length && (
+            <span className="to-prize nikud" data-testid="stars-to-prize">
+              עוֹד {STARS_PER_STICKER - (progress.stars % STARS_PER_STICKER)}
+            </span>
+          )}
+        </button>
       </div>
       <div className="home-hero">
         <Mascot
           mood={mood}
           text={greetText}
           animKey={k}
-          size={210}
+          size={180}
           bubbleSide="top"
           onClick={() => {
             // a short wiggle and repeat the greeting – never random sentences

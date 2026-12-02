@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "check-content": "tsx scripts/check-content.ts",
+    "check-content": "tsx scripts/check-content.ts && tsx scripts/check-practice.ts",
     "e2e": "node scripts/e2e.mjs",
     "build:single": "tsc -b && vite build --mode single && node scripts/finish-single.mjs",
     "e2e:single": "node scripts/e2e-single.mjs",

@@ -7,6 +7,17 @@ import { navigate } from '../lib/router';
 import { VOWEL_BY_ID, VOWELS, type VowelId } from '../data/nikud';
 import { syllable } from '../lib/hebrew';
 import { sfx } from '../audio/sfx';
+import { Character, resolveActor } from '../components/characters';
+
+function CoverArt({ cover, actors }: { cover: string; actors?: string[] }) {
+  const id = resolveActor(cover) ?? (actors ?? []).map(resolveActor).find(Boolean) ?? null;
+  if (!id) return <span className="story-cover-art" aria-hidden />;
+  return (
+    <span className="story-cover-art" aria-hidden>
+      <Character id={id} />
+    </span>
+  );
+}
 
 const VowelDots = ({ vowels }: { vowels: Set<VowelId> }) => (
   <span className="story-vowels">
@@ -21,7 +32,7 @@ const VowelDots = ({ vowels }: { vowels: Set<VowelId> }) => (
 function StoryCard({ s, read, extra }: { s: StoryEntry; read: boolean; extra?: boolean }) {
   return (
     <button className={`story-card pop-in ${extra ? 'extra' : ''}`} onClick={() => { sfx.tap(); navigate(`stories/${s.id}`); }} data-testid={`story-${s.id}`}>
-      <span className="story-cover">{s.cover}</span>
+      <CoverArt cover={s.cover} actors={s.pages[0]?.actors} />
       <span className="story-title nikud">{s.title}</span>
       <VowelDots vowels={s.vowels} />
       {read && <span className="read-badge">⭐</span>}
@@ -33,7 +44,7 @@ function SeriesCard({ se, fits, read }: { se: SeriesEntry; fits: boolean; read: 
   const done = se.chapters.filter((c) => read.includes(c.id)).length;
   return (
     <button className={`series-card pop-in ${fits ? '' : 'extra'}`} onClick={() => { sfx.tap(); navigate(`stories/series-${se.id}`); }} data-testid={`series-${se.id}`}>
-      <span className="series-cover">{se.cover}</span>
+      <CoverArt cover={se.cover} actors={se.chapters[0]?.pages[0]?.actors} />
       <span className="series-body">
         <span className="story-title nikud">{se.title}</span>
         <span className="chapter-progress" aria-label={`${done}/${se.chapters.length}`}>
@@ -73,7 +84,9 @@ export function Stories() {
         {shownSeries.map(({ entry, fits }) => (
           <SeriesCard key={entry.group} se={entry} fits={fits} read={progress.storiesRead} />
         ))}
-        {shownSeries.length === 0 && series[0] && <SeriesCard se={series[0].entry} fits={false} read={progress.storiesRead} />}
+        {shownSeries.length === 0 && (
+          <p className="hint nikud" data-testid="stories-empty">אֵין סִדְרָה שֶׁמַּתְאִימָה לַנִּקּוּד שֶׁנִּבְחַר.</p>
+        )}
       </div>
       <h2 className="section-title nikud">📖 סִפּוּרִים קְצָרִים</h2>
       <div className="story-grid" data-testid="story-grid">

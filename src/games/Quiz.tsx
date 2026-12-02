@@ -8,6 +8,7 @@ import { owlEncourage, owlPraise } from '../state/owl';
 import { sfx } from '../audio/sfx';
 import { speak } from '../audio/speech';
 import { burst } from '../lib/confetti';
+import { navigate } from '../lib/router';
 import { STARS_PER_ROUND } from '../config';
 
 export interface QOption {
@@ -81,7 +82,16 @@ export function Quiz({ gameId, title, generate }: Props) {
         <RoundComplete stars={STARS_PER_ROUND} onAgain={restart} />
       </div>
     );
-  if (!q) return null;
+  if (!q)
+    return (
+      <div className="screen quiz">
+        <TopBar title={title} back="games" />
+        <p className="hint nikud" data-testid="quiz-empty">
+          אֵין עֲדַיִן מַסְפִּיק מִלִּים עִם הַנִּקּוּד וְהָאוֹתִיּוֹת שֶׁנִּבְחֲרוּ.
+        </p>
+        <button className="big-btn" onClick={() => navigate('practice')}>🎯 מַה מִתְרַגְּלִים</button>
+      </div>
+    );
 
   const choose = (o: QOption, el: HTMLElement) => {
     if (solved || wrong.has(o.id)) return;
