@@ -52,7 +52,9 @@ for (const w of WORDS) {
 console.log(`\n=== Stories (${STORIES.length}) ===`);
 for (const s of STORIES) {
   const all = [s.title, ...s.pages.map((p) => p.text)].join(' ');
-  console.log(`${s.cover} ${s.series ? `[${s.series} ${s.chapter}] ` : ''}${s.title} (L${s.level}) [${fmt(textVowels(all))}]`);
+  console.log(`${s.cover} ${s.series ? `[${s.series} ${s.chapter}] ` : ''}${s.title} (L${s.level}, ${s.pages.length}p) [${fmt(textVowels(all))}]`);
+  if (s.pages.length < 6) warn(`story ${s.id}`, `only ${s.pages.length} pages (want 6–10)`);
+  if (s.pages.length > 10) warn(`story ${s.id}`, `${s.pages.length} pages (want at most 10)`);
   for (const t of all.split(/\s+/)) checkWord(t, `story ${s.id}`);
 }
 

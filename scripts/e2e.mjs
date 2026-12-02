@@ -201,6 +201,11 @@ ok(await page.locator('[data-testid=story-text]').isVisible(), 'story: chapter 2
 ok((await page.locator('[data-testid=story-done]').count()) === 0, 'story: celebration is cleared on the next chapter');
 
 
+// add חיריק so option-filter tests use a 3-vowel set (still a subset of all nikud)
+await go('practice');
+await passGate();
+await page.click('[data-vowel=hirik]');
+
 // ---- quiz games
 await go('games');
 await shot('09-games');
@@ -212,10 +217,29 @@ for (const g of ['picture', 'letter', 'nikud', 'sentence']) {
   }
   ok(await page.locator('[data-testid=prompt-speaker]').count() >= 1, `${g}: prompt has a speaker button`);
   ok((await page.locator('[data-testid=option-speaker]').count()) === 0, `${g}: no speaker on answer options (would reveal the answer)`);
+  // options may only use the selected nikud (kamatz, patach, hirik) – never pad with others
+  const optTexts = await page.locator('[data-testid=option]').allInnerTexts();
+  const forbidden = /[\u05B0\u05B1\u05B5\u05B6\u05B9\u05BA\u05BB]/; // shva, hataf-segol, tsere, segol, holam, kubutz (hataf patach/kamatz allowed)
+  ok(optTexts.every((t) => !forbidden.test(t)), `${g}: option nikud stays in the selected set (${optTexts.join(' / ')})`);
+  if (g === 'picture' && (await page.locator('[data-testid=picture-prompt]').count()) >= 1) {
+    const correct = (await page.locator('[data-testid=option][data-correct="1"]').innerText()).trim();
+    const prompt = (await page.locator('[data-testid=quiz-prompt]').innerText()).replace('🔊', '').trim();
+    ok(!prompt.includes(correct) && (await page.locator('[data-testid=quiz-prompt] .quiz-word').count()) === 0,
+      'picture: the answer word is not written next to the picture');
+  }
+  if (g === 'nikud') {
+    const gap = (await page.locator('[data-testid=quiz-gap]').innerText()).trim();
+    const correct = (await page.locator('[data-testid=option][data-correct="1"]').innerText()).trim();
+    ok(gap.length > 0 && gap !== correct, 'nikud: the highlighted letter does not already show the correct nikud');
+    ok(optTexts.length >= 2 && optTexts.length <= 3, `nikud: ${optTexts.length} options from the 3 selected vowels (no padding)`);
+  }
   // one wrong answer first → gentle, no fail
   await page.locator('[data-testid=option][data-correct="0"]').first().click();
   await page.waitForTimeout(300);
   ok((await page.locator('.option.wrong').count()) === 1, `${g}: wrong answer is gently marked, game continues`);
+  if (g === 'picture' && (await page.locator('[data-testid=picture-prompt]').count()) >= 1) {
+    ok((await page.locator('[data-testid=quiz-prompt] .quiz-word').count()) === 0, 'picture: the word stays hidden after a wrong try');
+  }
   await shot(`10-game-${g}`);
   for (let q = 0; q < 12 && !(await page.locator('[data-testid=round-complete]').count()); q++) {
     await page.locator('[data-testid=option][data-correct="1"]').click();

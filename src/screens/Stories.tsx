@@ -7,14 +7,14 @@ import { navigate } from '../lib/router';
 import { VOWEL_BY_ID, VOWELS, type VowelId } from '../data/nikud';
 import { syllable } from '../lib/hebrew';
 import { sfx } from '../audio/sfx';
-import { Character, resolveActor } from '../components/characters';
+import { Character, Prop, resolveVisual } from '../components/characters';
 
-function CoverArt({ cover, actors }: { cover: string; actors?: string[] }) {
-  const id = resolveActor(cover) ?? (actors ?? []).map(resolveActor).find(Boolean) ?? null;
-  if (!id) return <span className="story-cover-art" aria-hidden />;
+function CoverArt({ cover, actors, small }: { cover: string; actors?: string[]; small?: boolean }) {
+  const v = resolveVisual(cover) ?? (actors ?? []).map(resolveVisual).find(Boolean) ?? null;
+  if (!v) return <span className={`story-cover-art${small ? ' small' : ''}`} aria-hidden />;
   return (
-    <span className="story-cover-art" aria-hidden>
-      <Character id={id} />
+    <span className={`story-cover-art${small ? ' small' : ''}`} aria-hidden>
+      {v.kind === 'character' ? <Character id={v.id} /> : <Prop id={v.id} />}
     </span>
   );
 }
@@ -117,7 +117,7 @@ export function SeriesScreen({ id }: { id: string }) {
   const firstUnread = se.chapters.find((c) => !progress.storiesRead.includes(c.id)) ?? se.chapters[0];
   return (
     <div className="screen">
-      <TopBar title={<span className="nikud">{se.cover} {se.title}</span>} back="stories" />
+      <TopBar title={<span className="nikud">{se.title}</span>} back="stories" />
       {variants.length > 1 && (
         <div className="variant-switch" data-testid="variant-switch">
           {variants.map((v) => (
@@ -134,7 +134,7 @@ export function SeriesScreen({ id }: { id: string }) {
           return (
             <button key={c.id} className={`chapter-card pop-in ${c.id === firstUnread.id ? 'next' : ''}`} onClick={() => { sfx.tap(); navigate(`stories/${c.id}`); }} data-testid={`chapter-${c.chapter}`}>
               <span className="chapter-num">{c.chapter}</span>
-              <span className="story-cover small">{c.cover}</span>
+              <CoverArt cover={c.cover} actors={c.pages[0]?.actors} small />
               <span className="story-title nikud">{c.title}</span>
               {read ? <span className="read-badge">⭐</span> : c.id === firstUnread.id && <span className="next-badge">▶</span>}
             </button>

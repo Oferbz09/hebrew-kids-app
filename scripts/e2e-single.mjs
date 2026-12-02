@@ -80,6 +80,13 @@ await go('games/picture');
 await page.locator('[data-testid=option]').first().waitFor({ state: 'visible', timeout: 10000 });
 ok(await page.locator('[data-testid=prompt-speaker]').count() >= 1, 'picture: speaker button present');
 ok((await page.locator('[data-testid=option-speaker]').count()) === 0, 'picture: no option speakers that could reveal the answer');
+if ((await page.locator('[data-testid=picture-prompt]').count()) >= 1) {
+  const correct = (await page.locator('[data-testid=option][data-correct="1"]').innerText()).trim();
+  const prompt = (await page.locator('[data-testid=quiz-prompt]').innerText()).replace('🔊', '').trim();
+  ok(!prompt.includes(correct) && (await page.locator('[data-testid=quiz-prompt] .quiz-word').count()) === 0,
+    'picture: the answer word is not written next to the picture');
+}
+
 await page.locator('[data-testid=option][data-correct="0"]').first().click();
 await page.waitForTimeout(250);
 ok((await page.locator('.option.wrong').count()) === 1, 'picture game: gentle wrong answer');

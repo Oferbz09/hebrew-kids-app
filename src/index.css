@@ -416,8 +416,10 @@ button:disabled { cursor: default; }
 .actor-0 { width: min(38%, 140px); height: min(52%, 160px); right: 8%; bottom: 4%; animation: actor-bob 2.6s ease-in-out infinite; }
 .actor-1 { width: min(28%, 110px); height: min(40%, 120px); left: 8%; bottom: 6%; animation: actor-bob 3.1s ease-in-out .4s infinite; }
 .actor-2 { width: min(22%, 88px); height: min(30%, 90px); left: 42%; top: 10%; animation: actor-float 3.6s ease-in-out infinite; }
-@keyframes actor-bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(-3deg); } }
-@keyframes actor-float { 0%,100% { transform: translate(0,0); } 50% { transform: translate(6px,-6px); } }
+.actor.prop { width: min(22%, 90px); height: min(32%, 100px); }
+.actor.prop.actor-2 { width: min(18%, 72px); height: min(26%, 80px); }
+@keyframes actor-bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(-2deg); } }
+@keyframes actor-float { 0%,100% { transform: translate(0,0); } 50% { transform: translate(6px,-8px); } }
 .sc-cloud { animation: cloud-drift 14s ease-in-out infinite alternate; }
 @keyframes cloud-drift { to { transform: translateX(26px); } }
 .sc-star { animation: twinkle 2.4s ease-in-out infinite; }
@@ -428,7 +430,13 @@ button:disabled { cursor: default; }
 .sc-rain { animation: rain 0.8s linear infinite; }
 @keyframes rain { from { transform: translateY(-14px); } to { transform: translateY(14px); } }
 .sc-balloon { animation: actor-float 3s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .actor, .sc-cloud, .sc-star, .sc-wave, .sc-rain, .sc-balloon { animation: none !important; } }
+.sc-sun { transform-origin: 340px 46px; animation: sun-pulse 6s ease-in-out infinite; }
+@keyframes sun-pulse { 50% { transform: scale(1.06); } }
+.sc-fish { animation: fish-swim 7s ease-in-out infinite alternate; }
+@keyframes fish-swim { from { transform: translate(80px, 168px); } to { transform: translate(240px, 160px); } }
+.sc-blink { transform-box: fill-box; transform-origin: center; animation: blink 5.5s ease-in-out infinite; }
+@keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 93%, 96% { transform: scaleY(0.12); } }
+@media (prefers-reduced-motion: reduce) { .actor, .sc-cloud, .sc-star, .sc-wave, .sc-rain, .sc-balloon, .sc-sun, .sc-fish, .sc-blink { animation: none !important; } }
 
 /* ---------- series / chapters ---------- */
 .section-title { font-size: 26px; margin: 10px 4px 0; }
@@ -515,4 +523,6 @@ button:disabled { cursor: default; }
 
 .story-cover-art, .series-cover .story-cover-art { width: 88px; height: 100px; display: grid; place-items: center; }
 .story-cover-art svg { width: 88px; height: 100px; overflow: visible; }
+.story-cover-art.small { width: 56px; height: 64px; }
+.story-cover-art.small svg { width: 56px; height: 64px; }
 .series-card { display: flex; align-items: center; gap: 12px; }

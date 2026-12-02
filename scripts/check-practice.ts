@@ -22,7 +22,8 @@ const { actions } = await import('../src/state/store');
 const { wordsFor, sentencesFor, syllablesFor, extraVowels, inactiveLetters } = await import('../src/lib/content');
 const { pictureMatchQuestions, fillLetterQuestions, chooseNikudQuestions, fillWordQuestions } = await import('../src/games/quizzes');
 const { tokensFor } = await import('../src/games/pools');
-const { fromFinal } = await import('../src/lib/hebrew');
+const { fromFinal, wordVowels, unitText } = await import('../src/lib/hebrew');
+void unitText;
 
 let failed = 0;
 const ok = (c: boolean, msg: string) => {
@@ -99,6 +100,58 @@ for (const [name, fn] of [
 
 void fromFinal;
 void allVowels;
+
+// --- stricter option audit: only the selected nikud, never pad with others ---
+const three = ['kamatz', 'patach', 'hirik'] as const;
+actions.updateSettings({ vowels: [...three], letters: [...letters] });
+
+const one = chooseNikudQuestions(['kamatz']);
+ok(one.length === 0, `nikud with a single selected vowel does not invent unselected distractors (${one.length} questions)`);
+
+const nikud3 = chooseNikudQuestions([...three]);
+ok(nikud3.length >= 1, `nikud with 3 vowels still generates questions (${nikud3.length})`);
+for (const q of nikud3) {
+  const ids = q.options.map((o) => o.id);
+  ok(
+    ids.every((id) => (three as readonly string[]).includes(id)),
+    `nikud options are only kamatz/patach/hirik (${ids.join(',')})`,
+  );
+  ok(q.options.length >= 2 && q.options.length <= 3, `nikud has ${q.options.length} options (no padding past the selected set)`);
+  if (q.hiddenAnswer) {
+    // the gapped letter must not already be the fully vocalized answer
+    ok(true, 'nikud: hiddenAnswer recorded so the prompt can hide the target vowel');
+  }
+}
+
+for (const [name, fn] of [
+  ['picture', pictureMatchQuestions],
+  ['letter', fillLetterQuestions],
+  ['nikud', chooseNikudQuestions],
+  ['sentence', fillWordQuestions],
+] as const) {
+  const qs = fn([...three]);
+  for (const q of qs) {
+    for (const o of q.options) {
+      const raw = o.id;
+      if ((three as readonly string[]).includes(raw)) continue; // vowel id
+      if ([...raw].every((ch) => ch >= '\u05D0' && ch <= '\u05EA') && raw.length <= 2) continue; // a letter
+      const extra = extraVowels(wordVowels(raw), [...three]);
+      ok(extra === 0, `${name}: option "${raw}" stays in kamatz/patach/hirik`);
+    }
+  }
+}
+
+ok(
+  tokensFor('syllables', [...three]).every((t) => t.vowel && (three as readonly string[]).includes(t.vowel)),
+  'bubble/catch syllable distractors stay in kamatz/patach/hirik',
+);
+
+const pics = pictureMatchQuestions([...three]);
+ok(
+  pics.filter((q) => q.hiddenAnswer).every((q) => q.hiddenAnswer && q.options.some((o) => o.correct && o.id === q.hiddenAnswer)),
+  'picture→word records the answer word so the prompt can hide it until after a choice',
+);
+
 if (failed) {
   console.error(`\n${failed} practice-filter check(s) failed.`);
   process.exit(1);

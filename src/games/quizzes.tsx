@@ -112,7 +112,7 @@ export function chooseNikudQuestions(vowels: VowelId[]): Question[] {
       prompt: (
         <>
           <span className="quiz-emoji">{w.emoji}</span>
-          <WordWithGap word={w.word} u={u} gap={<span className="gap-box">{unitWithVowel(u, null)}</span>} />
+          <WordWithGap word={w.word} u={u} gap={<span className="gap-box" data-testid="quiz-gap">{unitWithVowel(u, null)}</span>} />
         </>
       ),
       promptSay: w.word,
@@ -126,6 +126,7 @@ export function chooseNikudQuestions(vowels: VowelId[]): Question[] {
       options: opts.map((o) => ({ id: o.id, content: <span className="opt-syl nikud">{o.text}</span>, correct: o.correct })),
       vowels: [right],
       optionClass: 'letters',
+      hiddenAnswer: unitText(u),
     };
     })();
     return q ? [q] : [];
@@ -144,7 +145,7 @@ export function pictureMatchQuestions(vowels: VowelId[]): Question[] {
     return pictureToWord
       ? {
           key: `pm${qi}`,
-          prompt: <span className="quiz-emoji huge">{w.emoji}</span>,
+          prompt: <span className="quiz-emoji huge" data-testid="picture-prompt">{w.emoji}</span>,
           hearSay: w.word,
           solved: (
             <>
@@ -155,6 +156,7 @@ export function pictureMatchQuestions(vowels: VowelId[]): Question[] {
           solvedSay: w.word,
           options: opts.map((o) => ({ id: o.word, content: <span className="opt-word nikud">{o.word}</span>, correct: o === w })),
           vowels: w.vowels,
+          hiddenAnswer: w.word,
         }
       : {
           key: `pm${qi}`,

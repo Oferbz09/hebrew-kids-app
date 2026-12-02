@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { SceneId } from '../data/stories';
-import { Character, resolveActor } from './characters';
+import { Character, Prop, resolveVisual } from './characters';
 
 /**
  * A simple illustrated scene for a story page: an SVG background (sky, ground, props)
@@ -29,8 +29,9 @@ const Sky = ({ k }: { k: keyof typeof SKY }) => (
 );
 const Sun = ({ x = 340, y = 46 }) => (
   <g className="sc-sun">
-    <circle cx={x} cy={y} r="34" fill="#ffe066" opacity=".35" />
-    <circle cx={x} cy={y} r="24" fill="#ffd43b" />
+    <circle cx={x} cy={y} r="38" fill="#ffe066" opacity=".28" />
+    <circle cx={x} cy={y} r="26" fill="#ffd43b" />
+    <circle cx={x - 6} cy={y - 6} r="6" fill="#fff6c2" opacity=".7" />
   </g>
 );
 const Cloud = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
@@ -59,18 +60,23 @@ const Flowers = () => (
   <g>
     {[30, 95, 170, 260, 330, 375].map((x, i) => (
       <g key={x} transform={`translate(${x} ${214 + (i % 2) * 10})`}>
-        <circle r="5" fill={['#ff8fab', '#ffd43b', '#b197fc'][i % 3]} />
-        <circle r="2" fill="#fff" />
+        <line x1="0" y1="0" x2="0" y2="10" stroke="#2f9e44" strokeWidth="2" />
+        {[0, 72, 144, 216, 288].map((a) => (
+          <circle key={a} cx={Math.cos((a * Math.PI) / 180) * 5} cy={Math.sin((a * Math.PI) / 180) * 5 - 2} r="3.2" fill={['#ff8fab', '#ffd43b', '#b197fc'][i % 3]} />
+        ))}
+        <circle cy="-2" r="2.2" fill="#fff8c4" />
       </g>
     ))}
   </g>
 );
 const Tree = ({ x, y = 170, s = 1, c = '#4caf50' }: { x: number; y?: number; s?: number; c?: string }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <rect x="-5" y="0" width="10" height="34" rx="3" fill="#9c6b3f" />
-    <circle cx="0" cy="-10" r="26" fill={c} />
-    <circle cx="-16" cy="2" r="16" fill={c} />
-    <circle cx="16" cy="2" r="16" fill={c} />
+    <rect x="-7" y="0" width="14" height="40" rx="4" fill="#8d5b2e" />
+    <rect x="-3" y="6" width="4" height="16" rx="1" fill="#6f4e37" opacity=".45" />
+    <circle cx="0" cy="-16" r="28" fill={c} />
+    <circle cx="-18" cy="0" r="18" fill={c} />
+    <circle cx="18" cy="0" r="18" fill={c} />
+    <circle cx="-8" cy="-28" r="12" fill="#8ce99a" opacity=".45" />
   </g>
 );
 const Room = ({ wall = 'room' as const }: { wall?: 'room' | 'class' }) => (
@@ -90,6 +96,13 @@ function Background({ scene }: { scene: SceneId }) {
           <path className="sc-wave" d="M0 150 Q 25 140 50 150 T 100 150 T 150 150 T 200 150 T 250 150 T 300 150 T 350 150 T 400 150 V200 H0 Z" fill="#4dabf7" />
           <path className="sc-wave sc-wave2" d="M0 165 Q 25 156 50 165 T 100 165 T 150 165 T 200 165 T 250 165 T 300 165 T 350 165 T 400 165 V205 H0 Z" fill="#339af0" />
           <path d="M0 200 Q 200 185 400 200 V240 H0 Z" fill="#f8dd8f" />
+          <g className="sc-fish" transform="translate(80 168)">
+            <ellipse cx="0" cy="0" rx="14" ry="7" fill="#74c0fc" />
+            <path d="M12 0 L 22 -6 L 22 6 Z" fill="#4dabf7" />
+            <circle cx="-6" cy="-1" r="1.4" fill="#1c2a4a" />
+          </g>
+          <circle cx="70" cy="214" r="4" fill="#fff" opacity=".5" />
+          <circle cx="130" cy="222" r="3" fill="#fff" opacity=".4" />
         </>
       );
     case 'night':
@@ -108,6 +121,12 @@ function Background({ scene }: { scene: SceneId }) {
           <line x1="305" y1="40" x2="305" y2="126" stroke="#fff" strokeWidth="5" />
           <rect x="40" y="56" width="56" height="44" rx="4" fill="#ffd6a5" stroke="#c99a6b" strokeWidth="4" />
           <circle cx="68" cy="78" r="10" fill="#ffadad" />
+          <path d="M250 40 L 250 126" stroke="#ffc9c9" strokeWidth="10" opacity=".55" />
+          <path d="M360 40 L 360 126" stroke="#ffc9c9" strokeWidth="10" opacity=".55" />
+          <rect x="30" y="168" width="90" height="12" rx="3" fill="#c98a5e" />
+          <rect x="38" y="180" width="8" height="22" fill="#a56a3e" />
+          <rect x="104" y="180" width="8" height="22" fill="#a56a3e" />
+          <ellipse cx="200" cy="226" rx="70" ry="10" fill="#f783ac" opacity=".35" />
         </>
       );
     case 'party':
@@ -131,7 +150,13 @@ function Background({ scene }: { scene: SceneId }) {
         <>
           <Room wall="class" />
           <rect x="90" y="28" width="220" height="112" rx="8" fill="#2f6b4f" stroke="#a0785a" strokeWidth="8" />
-          <text x="200" y="100" fill="#fff" fontSize="46" textAnchor="middle" fontFamily="Varela Round, sans-serif" opacity=".85">א ב ג</text>
+          <text x="200" y="96" fill="#fff" fontSize="46" textAnchor="middle" fontFamily="Varela Round, sans-serif" opacity=".85">א ב ג</text>
+          <rect x="40" y="168" width="70" height="10" rx="2" fill="#a0785a" />
+          <rect x="48" y="178" width="8" height="18" fill="#7a5a43" />
+          <rect x="94" y="178" width="8" height="18" fill="#7a5a43" />
+          <rect x="290" y="168" width="70" height="10" rx="2" fill="#a0785a" />
+          <rect x="298" y="178" width="8" height="18" fill="#7a5a43" />
+          <rect x="344" y="178" width="8" height="18" fill="#7a5a43" />
         </>
       );
     case 'farm':
@@ -226,11 +251,11 @@ export function SceneView({ scene, actors, children }: { scene: SceneId; actors:
         <Background scene={scene} />
       </svg>
       {actors.slice(0, 3).map((a, i) => {
-        const id = resolveActor(a);
-        if (!id) return null; // drop leftover prop-emoji; characters are drawn as SVG
+        const v = resolveVisual(a);
+        if (!v) return null;
         return (
-          <span key={`${i}-${a}`} className={`actor actor-${i}`} aria-hidden data-actor={id}>
-            <Character id={id} />
+          <span key={`${i}-${a}`} className={`actor actor-${i}${v.kind === 'prop' ? ' prop' : ''}`} aria-hidden data-actor={v.id} data-kind={v.kind}>
+            {v.kind === 'character' ? <Character id={v.id} /> : <Prop id={v.id} />}
           </span>
         );
       })}

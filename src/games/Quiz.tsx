@@ -34,6 +34,8 @@ export interface Question {
   options: QOption[];
   vowels: Iterable<VowelId>;
   optionClass?: string;
+  /** written form of the tested answer; must not appear in the prompt until solved */
+  hiddenAnswer?: string;
 }
 
 interface Props {
@@ -138,7 +140,7 @@ export function Quiz({ gameId, title, generate }: Props) {
           <span key={k} className={`pb-dot ${k < i || (k === i && solved) ? 'on' : ''} ${k === i ? 'cur' : ''}`} />
         ))}
       </div>
-      <div className="quiz-prompt pop-in" key={q.key} data-testid="quiz-prompt">
+      <div className="quiz-prompt pop-in" key={q.key} data-testid="quiz-prompt" data-solved={solved ? "1" : "0"}>
         {solved && q.solved ? q.solved : q.prompt}
         {(q.promptSay || q.hearSay) && (
           <button
