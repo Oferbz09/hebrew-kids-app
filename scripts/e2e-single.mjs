@@ -65,6 +65,14 @@ await page.waitForTimeout(400);
 ok((await page.locator('[data-testid=tracer]').getAttribute('data-finished')) === '1', 'tracing letter ג completed');
 ok((await stars()) >= 1, 'stars awarded for tracing');
 
+// nikud: tiles play audio only — no unexplained stars, no owl comment
+await go('nikud');
+ok((await page.locator('.mini-stars').count()) === 0, 'nikud: no unexplained per-vowel stars');
+ok((await page.locator('[data-testid=nikud-hint]').count()) === 1, 'nikud: hint explains that tiles play the sound');
+await page.click('[data-testid=syl-kamatz]');
+await page.waitForTimeout(400);
+ok((await page.locator('[data-testid=owl-speech]').count()) === 0, 'nikud: tapping a sound does not make the owl comment');
+
 // story
 await go('stories');
 await page.locator('[data-testid=story-grid] .story-card').first().click();

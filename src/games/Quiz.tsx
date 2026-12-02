@@ -4,7 +4,7 @@ import { NikudChips } from '../components/NikudChips';
 import { RoundComplete } from '../components/RoundComplete';
 import { actions, useAppState } from '../state/store';
 import type { VowelId } from '../data/nikud';
-import { owlEncourage, owlPraise } from '../state/owl';
+import { owlEncourage, owlSay } from '../state/owl';
 import { sfx } from '../audio/sfx';
 import { speak } from '../audio/speech';
 import { burst } from '../lib/confetti';
@@ -36,7 +36,16 @@ export interface Question {
   optionClass?: string;
   /** written form of the tested answer; must not appear in the prompt until solved */
   hiddenAnswer?: string;
+  /** owl line after a correct answer (overrides the default for this game) */
+  successSay?: string;
 }
+
+const QUIZ_SUCCESS: Record<string, string> = {
+  picture: 'מָצָאת אֶת הַמִּלָּה!',
+  letter: 'מָצָאת אֶת הָאוֹת!',
+  nikud: 'מָצָאת אֶת הַנִּקּוּד!',
+  sentence: 'מִלֵּאת אֶת הַמִּשְׁפָּט!',
+};
 
 interface Props {
   gameId: string;
@@ -103,8 +112,9 @@ export function Quiz({ gameId, title, generate }: Props) {
       const r = el.getBoundingClientRect();
       burst((r.left + r.width / 2) / window.innerWidth, (r.top + r.height / 2) / window.innerHeight);
       actions.addNikudXp(q.vowels, 1);
-      if (q.solvedSay) void speak(q.solvedSay).then(owlPraise);
-      else owlPraise();
+      const praise = q.successSay ?? QUIZ_SUCCESS[gameId] ?? 'נָכוֹן!';
+      if (q.solvedSay) void speak(q.solvedSay).then(() => owlSay(praise, 'happy'));
+      else owlSay(praise, 'happy');
       setTimeout(() => {
         if (i + 1 >= questions.length) {
           actions.addStars(STARS_PER_ROUND);

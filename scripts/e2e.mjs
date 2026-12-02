@@ -139,6 +139,9 @@ await page.waitForTimeout(400);
 await shot('06-nikud');
 const syls = await page.locator('.syl').allInnerTexts();
 ok(syls.join(' ') === 'לָ לַ לִ לוֹ', 'nikud: syllables for ל = ' + syls.join(' '));
+ok((await page.locator('.mini-stars').count()) === 0, 'nikud: no unexplained per-vowel stars');
+ok((await page.locator('[data-testid=nikud-hint]').count()) === 1, 'nikud: a short hint explains that tiles play the sound');
+ok((await page.locator('[data-testid=owl-speech]').count()) === 0, 'nikud: tapping a sound does not make the owl comment');
 // back to kamatz+patach for the filter test; only the first 10 letters
 await go('practice');
 await passGate();
@@ -364,6 +367,12 @@ for (const [hash, name] of [['stories', '19-stories-phone'], ['games', '20-games
   ok(bar.y >= -1 && hit && bg !== 'rgba(0, 0, 0, 0)', `${hash}: top bar stays on top while scrolling (phone)`);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   ok(!overflow, `${hash}: no horizontal overflow at 390px`);
+  if (hash === 'nikud') {
+    ok((await page.locator('.mini-stars').count()) === 0, 'nikud phone: no unexplained stars');
+    const last = await page.locator('.syllable-card').last().boundingBox();
+    const dock = await page.locator('[data-testid=owl-dock]').boundingBox();
+    ok(last && dock && last.y + last.height <= dock.y + 2, 'nikud: owl dock does not cover the last syllable card');
+  }
   await shot(name);
 }
 
@@ -381,6 +390,19 @@ for (const [w, h, label] of [[360, 640, 'small-phone'], [820, 1180, 'tablet']]) 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   ok(!overflow, `${label}: home has no horizontal overflow`);
   await shot(`home-${label}`);
+  if (label === 'small-phone') {
+    await go('nikud');
+    await page.waitForTimeout(300);
+    await page.locator('.syllable-card').last().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(200);
+    const last = await page.locator('.syllable-card').last().boundingBox();
+    const dock = await page.locator('[data-testid=owl-dock]').boundingBox();
+    ok(last && dock && last.y + last.height <= dock.y + 2, 'nikud small-phone: owl dock does not cover the last syllable card');
+    await page.click('[data-testid=syl-kamatz]');
+    await page.waitForTimeout(400);
+    ok((await page.locator('[data-testid=owl-speech]').count()) === 0, 'nikud small-phone: tapping a sound does not make the owl comment');
+    await shot('nikud-small-phone');
+  }
 }
 
 await page.setViewportSize({ width: 390, height: 844 });

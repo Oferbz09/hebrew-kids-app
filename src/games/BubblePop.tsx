@@ -8,7 +8,7 @@ import { pick } from '../lib/hebrew';
 import { speak } from '../audio/speech';
 import { sfx } from '../audio/sfx';
 import { burst } from '../lib/confetti';
-import { owlEncourage, owlPraise, owlSay, phraseFirst } from '../state/owl';
+import { owlEncourage, owlPraise } from '../state/owl';
 import { DIFFICULTY, STARS_PER_ROUND } from '../config';
 import { childLevel } from '../state/store';
 import { ModeToggle } from './ModeToggle';
@@ -140,7 +140,6 @@ export function BubblePop() {
           className="target-card nikud"
           onClick={() => {
             sayTarget(target);
-            owlSay(phraseFirst('findIt'), 'think', { speak: false });
           }}
           data-testid="bubble-target"
         >

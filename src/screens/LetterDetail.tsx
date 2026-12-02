@@ -5,7 +5,7 @@ import { LETTERS, LETTER_BY_ID } from '../data/letters';
 import { navigate } from '../lib/router';
 import { actions } from '../state/store';
 import { speak } from '../audio/speech';
-import { owlSay, phraseFirst } from '../state/owl';
+import { phraseFirst } from '../state/owl';
 import { burst } from '../lib/confetti';
 import { sfx } from '../audio/sfx';
 
@@ -39,7 +39,6 @@ export function LetterDetail({ id }: { id: string }) {
             className={`tab ${mode === 'trace' ? 'on' : ''}`}
             onClick={() => {
               setMode('trace');
-              owlSay(phraseFirst('traceStart'), 'think');
             }}
             data-testid="tab-trace"
           >

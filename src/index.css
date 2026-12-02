@@ -222,6 +222,9 @@ button:disabled { cursor: default; }
   border-bottom: 8px solid var(--c);
 }
 .syllable-card:active { transform: scale(.95); }
+.syllable-card.heard { outline: 4px solid var(--c); outline-offset: 2px; }
+.nikud-screen { padding-bottom: calc(var(--dock-h) + 28px + var(--safe-bottom)); }
+.nikud-screen .syllable-grid { padding-bottom: 12px; }
 .syl { font-size: 80px; line-height: 1.25; font-weight: 500; }
 .syl-alt { font-size: 40px; opacity: .7; }
 .syl-name { font-size: 20px; color: var(--c); font-weight: 700; }
@@ -508,6 +511,9 @@ button:disabled { cursor: default; }
   .topbar .icon-btn { width: 48px; height: 48px; font-size: 22px; }
   .quiz-options { gap: 8px; }
   .story-text { font-size: clamp(26px, 7vw, 40px); }
+  .nikud-screen .syl { font-size: 64px; }
+  .nikud-screen .syllable-card { padding: 8px; }
+  .nikud-screen .syllable-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
 }
 @media (min-width: 820px) {
   .home .tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
