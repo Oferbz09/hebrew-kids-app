@@ -20,7 +20,7 @@ export interface StoryEntry extends Story {
 }
 export const STORY_ENTRIES: StoryEntry[] = STORIES.map((s) => ({
   ...s,
-  vowels: textVowels([s.title, ...s.pages.map((p) => p.text)].join(' ')),
+  vowels: textVowels([s.title, ...s.pages.map((p) => p.text), s.quiz.question, ...s.quiz.options.map((o) => o.text)].join(' ')),
 }));
 
 /** How many of the item's vowels are NOT in the selection (0 = perfect match). */

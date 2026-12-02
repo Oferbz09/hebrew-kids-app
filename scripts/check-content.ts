@@ -5,6 +5,7 @@
  */
 import { WORDS } from '../src/data/words';
 import { SERIES, STORIES } from '../src/data/stories';
+import { extraVowels, STORY_ENTRIES } from '../src/lib/content';
 import { LETTERS } from '../src/data/letters';
 import { allPhraseTexts } from '../src/data/phrases';
 import { units, wordVowels, textVowels, clusters, isHebLetter, stripNikud } from '../src/lib/hebrew';
@@ -51,11 +52,30 @@ for (const w of WORDS) {
 
 console.log(`\n=== Stories (${STORIES.length}) ===`);
 for (const s of STORIES) {
-  const all = [s.title, ...s.pages.map((p) => p.text)].join(' ');
+  const all = [s.title, ...s.pages.map((p) => p.text), s.quiz.question, ...s.quiz.options.map((o) => o.text)].join(' ');
   console.log(`${s.cover} ${s.series ? `[${s.series} ${s.chapter}] ` : ''}${s.title} (L${s.level}, ${s.pages.length}p) [${fmt(textVowels(all))}]`);
   if (s.pages.length < 6) warn(`story ${s.id}`, `only ${s.pages.length} pages (want 6–10)`);
   if (s.pages.length > 10) warn(`story ${s.id}`, `${s.pages.length} pages (want at most 10)`);
+  if (!s.quiz || s.quiz.options.filter((o) => o.correct).length !== 1) warn(`story ${s.id}`, 'need a quiz with exactly one correct option');
   for (const t of all.split(/\s+/)) checkWord(t, `story ${s.id}`);
+  // scene vs text: a sea story should look like the sea, an elephant should appear as an elephant, etc.
+  const joined = s.pages.map((p) => p.text).join(' ');
+  for (const [i, page] of s.pages.entries()) {
+    const t = page.text;
+    const sc = page.scene ?? s.scene;
+    const act = page.actors.join(' ');
+    const seaWord = t.split(/\s+/).some((raw) => {
+      const plain = stripNikud(raw.replace(/[^\u05D0-\u05EA\u0591-\u05C7]/g, ''));
+      return plain === 'ים' || plain === 'הים' || plain === 'לים' || plain === 'בים';
+    });
+    if (seaWord && !['sea', 'sky'].includes(sc))
+      warn(`story ${s.id} p${i + 1}`, `mentions the sea but scene is ${sc}`);
+    if (/פִּיל/.test(t) && !act.includes('🐘')) warn(`story ${s.id} p${i + 1}`, 'mentions an elephant but the scene has no elephant');
+    if (/(^|\s)צָב/.test(t) && !act.includes('🐢') && !/קָרָא|אָמַר|קוֹרֵא|אֵיפֹה|חוֹשֵׁב/.test(t)) warn(`story ${s.id} p${i + 1}`, 'mentions a turtle but the scene has no turtle');
+  }
+  if (/(דָּנָה|מִיכַל|אִמָּא|רִינָה|תָּמָר|אֵלָה|נוֹעָה)\s+שָׂמַח(?!ָ)/.test(joined) ||
+      /(דָּנָה|מִיכַל|אִמָּא|רִינָה|אֵלָה|נוֹעָה)\s+אָכַל(?!ָ)/.test(joined))
+    warn(`story ${s.id}`, 'feminine character with a masculine verb (שָׂמַח/אָכַל)');
 }
 
 console.log(`\n=== Letters (${LETTERS.length}) / phrases ===`);
@@ -72,8 +92,9 @@ for (const ser of SERIES) {
   const ch = STORIES.filter((s) => s.series === ser.id).sort((a, b) => (a.chapter ?? 0) - (b.chapter ?? 0));
   const nums = ch.map((c) => c.chapter ?? 0);
   console.log(`${ser.cover} ${ser.title} — ${ch.length} chapters [${nums.join(', ')}]`);
-  if (ch.length !== 3) warn(`series ${ser.id}`, `expected 3 chapters, found ${ch.length}`);
-  if (nums.join() !== '1,2,3') warn(`series ${ser.id}`, `chapters not in order 1,2,3: ${nums.join(',')}`);
+  if (ch.length < 3 || ch.length > 5) warn(`series ${ser.id}`, `expected 3–5 chapters, found ${ch.length}`);
+  const want = Array.from({ length: ch.length }, (_, i) => i + 1).join();
+  if (nums.join() !== want) warn(`series ${ser.id}`, `chapters not in order: ${nums.join(',')}`);
   for (const c of ch) {
     for (const [i, page] of c.pages.entries()) {
       const sentences = page.text.split(/(?<=[.!?])\s+/).filter(Boolean);
@@ -105,4 +126,17 @@ for (const s of STORIES) {
 }
 
 void isHebLetter;
+
+console.log('\n=== Nikud-set coverage ===');
+const sets: { name: string; sel: string[]; min: number }[] = [
+  { name: 'kamatz+patach', sel: ['kamatz', 'patach'], min: 12 },
+  { name: 'kamatz+patach+hirik', sel: ['kamatz', 'patach', 'hirik'], min: 20 },
+];
+for (const { name, sel, min } of sets) {
+  const n = STORY_ENTRIES.filter((st) => extraVowels(st.vowels, sel as any) === 0).length;
+  console.log(`  ${name}: ${n} stories/chapters`);
+  if (n < min) warn('coverage', `${name} has only ${n} (want at least ${min})`);
+}
+if (STORIES.length < 50) warn('coverage', `only ${STORIES.length} stories/chapters (want at least 50)`);
+
 console.log(`\n${warnings} warning(s).`);

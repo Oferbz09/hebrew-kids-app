@@ -183,19 +183,34 @@ await shot('07b-series');
 await page.click('[data-testid=chapter-1]');
 await page.waitForTimeout(500);
 ok(await page.locator('[data-testid=scene]').isVisible(), 'story: illustrated scene');
+ok(await page.locator('[data-testid=story-next]').isDisabled(), 'story: next is disabled until the page is read');
 await page.locator('[data-testid=story-word]').nth(1).click();
 await page.waitForTimeout(150);
 ok((await page.locator('.word.hl').count()) === 1, 'story: tapped word is highlighted');
-await page.click('[data-testid=read-along]');
-await page.waitForTimeout(300);
 await shot('08-story-reader');
+ok((await page.locator('[data-testid=story-done]').count()) === 0, 'story: skipping ahead does not award a reward');
+const readPage = async () => {
+  const words = page.locator('[data-testid=story-word]');
+  const n = await words.count();
+  for (let i = 0; i < n; i++) { await words.nth(i).click(); await page.waitForTimeout(35); }
+};
 let guard = 0;
-while (!(await page.locator('[data-testid=story-done]').count()) && guard++ < 15) {
+while (!(await page.locator('[data-testid=story-quiz]').count()) && guard++ < 20) {
+  await readPage();
+  ok(!(await page.locator('[data-testid=story-next]').isDisabled()), 'story: next enables after every word is tapped');
   await page.click('[data-testid=story-next]');
   await page.waitForTimeout(250);
 }
+ok(await page.locator('[data-testid=story-quiz]').isVisible(), 'story: a comprehension question follows the last page');
+if (await page.locator('[data-testid=story-quiz-option]').count()) {
+  await page.locator('[data-testid=story-quiz-option]').first().click();
+  await page.waitForTimeout(300);
+  ok((await page.locator('[data-testid=story-done]').count()) === 0, 'story: a wrong quiz answer does not complete the chapter');
+}
+await page.click('[data-testid=story-quiz-correct]');
 await page.waitForTimeout(500);
 ok(await page.locator('[data-testid=story-done]').isVisible(), 'story: finished → celebration');
+await shot('08b-story-done');
 ok(await page.locator('[data-testid=next-chapter]').isVisible(), 'story: next chapter offered');
 await page.click('[data-testid=next-chapter]');
 await page.waitForTimeout(500);
@@ -375,6 +390,13 @@ for (const [hash, name] of [['stories', '19-stories-phone'], ['games', '20-games
   }
   await shot(name);
 }
+await go('stories/tsav-1');
+await page.waitForTimeout(400);
+await shot('21b-story-reader-phone');
+const sceneBox = await page.locator('[data-testid=scene]').boundingBox();
+const storyDock = await page.locator('[data-testid=owl-dock]').boundingBox();
+ok(sceneBox && sceneBox.height >= 180, 'story phone: illustration uses a large share of the screen');
+ok(sceneBox && storyDock && sceneBox.y + sceneBox.height <= storyDock.y + 2, 'story phone: owl dock does not cover the illustration');
 
 // compact phone 360×640 + tablet 820×1180: no overflow, gear reachable, owl dock reserved
 for (const [w, h, label] of [[360, 640, 'small-phone'], [820, 1180, 'tablet']]) {

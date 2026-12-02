@@ -77,10 +77,24 @@ ok((await page.locator('[data-testid=owl-speech]').count()) === 0, 'nikud: tappi
 await go('stories');
 await page.locator('[data-testid=story-grid] .story-card').first().click();
 await page.waitForTimeout(400);
+ok(await page.locator('[data-testid=story-next]').isDisabled(), 'story: next disabled until the page is read');
 await page.locator('[data-testid=story-word]').first().click();
 await page.waitForTimeout(150);
 ok((await page.locator('.word.hl').count()) === 1, 'story word tap highlights');
-for (let g = 0; g < 15 && !(await page.locator('[data-testid=story-done]').count()); g++) { await page.click('[data-testid=story-next]'); await page.waitForTimeout(200); }
+ok((await page.locator('[data-testid=story-done]').count()) === 0, 'story: cannot skip to a reward');
+const readPage = async () => {
+  const words = page.locator('[data-testid=story-word]');
+  const n = await words.count();
+  for (let i = 0; i < n; i++) { await words.nth(i).click(); await page.waitForTimeout(30); }
+};
+for (let g = 0; g < 20 && !(await page.locator('[data-testid=story-quiz]').count()); g++) {
+  await readPage();
+  await page.click('[data-testid=story-next]');
+  await page.waitForTimeout(200);
+}
+ok(await page.locator('[data-testid=story-quiz]').isVisible(), 'story: comprehension question before the reward');
+await page.click('[data-testid=story-quiz-correct]');
+await page.waitForTimeout(400);
 ok(await page.locator('[data-testid=story-done]').isVisible(), 'story finished');
 
 // game 1: picture ↔ word
