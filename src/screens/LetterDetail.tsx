@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { TopBar } from '../components/TopBar';
+import { ArrowIcon } from '../components/ArrowIcon';
 import { Tracer } from '../components/Tracer';
 import { LETTERS, LETTER_BY_ID } from '../data/letters';
 import { activeLetters } from '../lib/content';
@@ -99,7 +100,7 @@ export function LetterDetail({ id }: { id: string }) {
               <div className="trace-done pop-in" data-testid="trace-done">
                 <div className="big-stars">{'⭐'.repeat(done)}</div>
                 <button className="big-btn green" onClick={() => go(1)}>
-                  ⬅ <span className="nikud">הָאוֹת הַבָּאָה</span>
+                  <ArrowIcon flip /> <span className="nikud">הָאוֹת הַבָּאָה</span>
                 </button>
               </div>
             )}
@@ -108,10 +109,10 @@ export function LetterDetail({ id }: { id: string }) {
 
         <div className="row nav-row" data-testid="letter-nav">
           <button className="icon-btn" onClick={() => go(-1)} aria-label="הקודמת" data-testid="prev-letter">
-            ➜
+            <ArrowIcon />
           </button>
           <button className="icon-btn" onClick={() => go(1)} aria-label="הבאה" data-testid="next-letter">
-            ⬅
+            <ArrowIcon flip />
           </button>
         </div>
       </div>

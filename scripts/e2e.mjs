@@ -458,6 +458,12 @@ ok(sceneBox && sceneBox.height >= 150, 'story phone: illustration uses a healthy
 ok(sceneBox && storyDock && sceneBox.y + sceneBox.height <= storyDock.y + 2, 'story phone: owl dock does not cover the illustration');
 ok(navBox && storyDock && navBox.y + navBox.height <= storyDock.y + 2, 'story phone: owl dock does not cover the nav');
 ok(prevBox && nextBox && Math.abs(prevBox.width - nextBox.width) <= 2 && Math.abs(prevBox.height - nextBox.height) <= 2 && Math.abs(prevBox.y - nextBox.y) <= 2, 'story phone: back and next are the same size and aligned');
+const storyGlyphs = await page.evaluate(() => {
+  const a = document.querySelector('[data-testid=story-prev] .arrow-icon')?.getBoundingClientRect();
+  const b = document.querySelector('[data-testid=story-next] .arrow-icon')?.getBoundingClientRect();
+  return a && b ? { aw: a.width, ah: a.height, bw: b.width, bh: b.height } : null;
+});
+ok(storyGlyphs && Math.abs(storyGlyphs.aw - storyGlyphs.bw) < 0.5 && Math.abs(storyGlyphs.ah - storyGlyphs.bh) < 0.5, 'story phone: back and next arrow glyphs are the same size');
 
 const checkLetterLayout = async (label) => {
   const mid = (await page.evaluate(() => document.documentElement.clientWidth)) / 2;
@@ -472,10 +478,16 @@ const checkLetterLayout = async (label) => {
   ok(write && dock && write.y + write.height <= dock.y + 2, `${label}: owl does not cover the write button`);
   ok(example && dock && example.y + example.height <= dock.y + 2, `${label}: owl does not cover the example word`);
   ok(nav && dock && nav.y + nav.height <= dock.y + 2, `${label}: owl does not cover letter prev/next`);
-  ok(prev && next && Math.abs(prev.width - next.width) <= 2 && Math.abs(prev.y - next.y) <= 2, `${label}: prev/next are the same size and aligned`);
+  ok(prev && next && Math.abs(prev.width - next.width) <= 2 && Math.abs(prev.height - next.height) <= 2 && Math.abs(prev.y - next.y) <= 2, `${label}: prev/next are the same size and aligned`);
   ok(prev && next && Math.min(prev.x, next.x) > 40, `${label}: prev/next are inset, not at the screen edges`);
   const navMid = (prev.x + prev.width / 2 + next.x + next.width / 2) / 2;
   ok(Math.abs(navMid - mid) < 16, `${label}: prev/next are centered`);
+  const glyphs = await page.evaluate(() => {
+    const a = document.querySelector('[data-testid=prev-letter] .arrow-icon')?.getBoundingClientRect();
+    const b = document.querySelector('[data-testid=next-letter] .arrow-icon')?.getBoundingClientRect();
+    return a && b ? { aw: a.width, ah: a.height, bw: b.width, bh: b.height } : null;
+  });
+  ok(glyphs && Math.abs(glyphs.aw - glyphs.bw) < 0.5 && Math.abs(glyphs.ah - glyphs.bh) < 0.5, `${label}: prev/next arrow glyphs are the same size`);
 };
 
 ok(await page.locator('[data-testid=story-listen]').isVisible(), 'story phone: labelled listen button is visible with the text');

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { TopBar } from '../components/TopBar';
+import { ArrowIcon } from '../components/ArrowIcon';
 import { SceneView } from '../components/SceneView';
 import { STORY_ENTRIES, seriesOf } from '../lib/content';
 import { inferPageCheck, promptOf, sameWord, type PageCheck } from '../lib/pageCheck';
@@ -224,7 +225,7 @@ export function StoryReader({ id }: { id: string }) {
             </button>
             {nextChapter ? (
               <button className="story-nav-btn primary next-chapter" onClick={() => navigate(`stories/${nextChapter.id}`)} data-testid="next-chapter">
-                <span className="nikud">פֶּרֶק {nextChapter.chapter}</span> ⬅
+                <span className="nikud">פֶּרֶק {nextChapter.chapter}</span> <ArrowIcon flip />
               </button>
             ) : (
               <button className="story-nav-btn primary" onClick={() => navigate(back)} aria-label="לסיפורים">
@@ -395,7 +396,7 @@ export function StoryReader({ id }: { id: string }) {
       </div>
       <div className="story-controls" data-testid="story-controls">
         <button className="story-nav-btn" disabled={page === 0} onClick={() => go(page - 1)} aria-label="הקודם" data-testid="story-prev">
-          ➜
+          <ArrowIcon />
         </button>
         <span className="page-dots" aria-label={`עמוד ${page + 1} מתוך ${story.pages.length}`}>
           {story.pages.map((_, i) => (
@@ -409,7 +410,7 @@ export function StoryReader({ id }: { id: string }) {
           aria-label="הבא"
           data-testid="story-next"
         >
-          ⬅
+          <ArrowIcon flip />
         </button>
       </div>
     </div>

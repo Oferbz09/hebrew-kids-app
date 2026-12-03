@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ArrowIcon } from './ArrowIcon';
 import { goBack, navigate } from '../lib/router';
 import { useAppState } from '../state/store';
 import { sfx } from '../audio/sfx';
@@ -18,7 +19,7 @@ export function TopBar({ title, back = '', right }: { title?: ReactNode; back?: 
             else navigate(back);
           }}
         >
-          ➜
+          <ArrowIcon />
         </button>
       </div>
       <div className="topbar-title">{title}</div>
