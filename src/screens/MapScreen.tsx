@@ -1,9 +1,10 @@
 import { TopBar } from '../components/TopBar';
 import { LETTERS } from '../data/letters';
 import { VOWELS } from '../data/nikud';
+import { activeLetters } from '../lib/content';
 import { nikudLevel, useAppState } from '../state/store';
 import { navigate } from '../lib/router';
-import { syllable } from '../lib/hebrew';
+import { fromFinal, syllable } from '../lib/hebrew';
 import owlImg from '../assets/mascot-owl.webp';
 
 interface Node {
@@ -17,10 +18,12 @@ interface Node {
 
 /** A winding path: letters interleaved with nikud stations. */
 export function MapScreen() {
-  const { progress } = useAppState();
+  const { progress, settings } = useAppState();
   const nodes: Node[] = [];
-  const vs = [...VOWELS];
-  LETTERS.forEach((l, i) => {
+  const act = activeLetters();
+  const shown = LETTERS.filter((l) => act.includes(l.id) || act.includes(fromFinal(l.id)));
+  const vs = VOWELS.filter((v) => settings.vowels.includes(v.id));
+  shown.forEach((l, i) => {
     nodes.push({ key: l.id, label: l.id, stars: progress.letters[l.id] ?? 0, to: `letters/${encodeURIComponent(l.id)}`, kind: 'letter' });
     if (i % 3 === 2 && vs.length) {
       const v = vs.shift()!;

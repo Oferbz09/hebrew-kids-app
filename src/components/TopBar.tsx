@@ -7,22 +7,27 @@ export function TopBar({ title, back = '', right }: { title?: ReactNode; back?: 
   const { progress } = useAppState();
   return (
     <header className="topbar">
-      <button
-        className="icon-btn"
-        aria-label="חזרה"
-        onClick={() => {
-          sfx.tap();
-          if (back === '__history') goBack();
-          else navigate(back);
-        }}
-      >
-        ➜
-      </button>
+      <div className="topbar-side topbar-back">
+        <button
+          className="icon-btn"
+          aria-label="חזרה"
+          data-testid="topbar-back"
+          onClick={() => {
+            sfx.tap();
+            if (back === '__history') goBack();
+            else navigate(back);
+          }}
+        >
+          ➜
+        </button>
+      </div>
       <div className="topbar-title">{title}</div>
-      {right}
-      <button className="star-pill" onClick={() => navigate('rewards')} aria-label="כוכבים">
-        ⭐ <span data-testid="star-count">{progress.stars}</span>
-      </button>
+      <div className="topbar-side topbar-actions">
+        {right}
+        <button className="star-pill" onClick={() => navigate('rewards')} aria-label="כוכבים">
+          ⭐ <span data-testid="star-count">{progress.stars}</span>
+        </button>
+      </div>
     </header>
   );
 }

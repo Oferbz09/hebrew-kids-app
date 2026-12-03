@@ -65,6 +65,10 @@ await shot('02-letters');
 await page.click('[data-testid="letter-ב"]');
 await page.waitForTimeout(600);
 await shot('03-letter-learn');
+ok(await page.locator('[data-testid=letter-detail]').isVisible(), 'letter: detail screen opened');
+ok(await page.locator('[data-testid=tab-trace]').isVisible(), 'letter: a single write button is shown');
+ok((await page.locator('.tabs .tab').count()) === 0, 'letter: no duplicate write tab at the top');
+ok((await page.locator('[data-testid=tab-trace]').count()) === 1, 'letter: write appears only once');
 await page.click('[data-testid=tab-trace]');
 await page.waitForTimeout(500);
 
@@ -384,8 +388,15 @@ ok((await page.locator('[data-testid=sticker-0] [class*=sticker-label]').count()
 await shot('15-rewards');
 await go('map');
 await page.waitForTimeout(600);
-ok((await page.locator('[data-testid=map-node]').count()) > 30, 'map: progress path rendered');
+ok((await page.locator('[data-testid=map-node]').count()) >= 27, 'map: progress path rendered');
 await shot('16-map');
+await page.locator('[data-testid=map-node]').first().click();
+await page.waitForTimeout(400);
+ok(await page.locator('[data-testid=letter-detail]').isVisible(), 'map: tapping a letter node opens the letter screen');
+ok(await page.locator('[data-testid=tab-trace]').isVisible(), 'map: the letter screen has one write button');
+await page.click('[data-testid=topbar-back]');
+await page.waitForTimeout(400);
+ok((await page.locator('[data-testid=map-node]').count()) >= 27, 'map: back from a letter returns to the map');
 await go('');
 await page.waitForTimeout(400);
 await page.click('[data-testid=parent-btn]');
@@ -447,7 +458,33 @@ ok(sceneBox && sceneBox.height >= 150, 'story phone: illustration uses a healthy
 ok(sceneBox && storyDock && sceneBox.y + sceneBox.height <= storyDock.y + 2, 'story phone: owl dock does not cover the illustration');
 ok(navBox && storyDock && navBox.y + navBox.height <= storyDock.y + 2, 'story phone: owl dock does not cover the nav');
 ok(prevBox && nextBox && Math.abs(prevBox.width - nextBox.width) <= 2 && Math.abs(prevBox.height - nextBox.height) <= 2 && Math.abs(prevBox.y - nextBox.y) <= 2, 'story phone: back and next are the same size and aligned');
+
+const checkLetterLayout = async (label) => {
+  const mid = (await page.evaluate(() => document.documentElement.clientWidth)) / 2;
+  const title = await page.locator('.topbar-title').boundingBox();
+  const write = await page.locator('[data-testid=tab-trace]').boundingBox();
+  const example = await page.locator('.example-card').boundingBox();
+  const nav = await page.locator('[data-testid=letter-nav]').boundingBox();
+  const prev = await page.locator('[data-testid=prev-letter]').boundingBox();
+  const next = await page.locator('[data-testid=next-letter]').boundingBox();
+  const dock = await page.locator('[data-testid=owl-dock]').boundingBox();
+  ok(title && Math.abs(title.x + title.width / 2 - mid) < 8, `${label}: header title is centered`);
+  ok(write && dock && write.y + write.height <= dock.y + 2, `${label}: owl does not cover the write button`);
+  ok(example && dock && example.y + example.height <= dock.y + 2, `${label}: owl does not cover the example word`);
+  ok(nav && dock && nav.y + nav.height <= dock.y + 2, `${label}: owl does not cover letter prev/next`);
+  ok(prev && next && Math.abs(prev.width - next.width) <= 2 && Math.abs(prev.y - next.y) <= 2, `${label}: prev/next are the same size and aligned`);
+  ok(prev && next && Math.min(prev.x, next.x) > 40, `${label}: prev/next are inset, not at the screen edges`);
+  const navMid = (prev.x + prev.width / 2 + next.x + next.width / 2) / 2;
+  ok(Math.abs(navMid - mid) < 16, `${label}: prev/next are centered`);
+};
+
 ok(await page.locator('[data-testid=story-listen]').isVisible(), 'story phone: labelled listen button is visible with the text');
+
+await go('letters/' + encodeURIComponent('א'));
+await page.waitForTimeout(400);
+ok((await page.locator('.tabs .tab').count()) === 0, 'letter phone: no top write tab');
+await checkLetterLayout('letter phone');
+await shot('letter-detail-phone-390');
 
 // compact phone 360×640 + tablet 820×1180: no overflow, gear reachable, owl dock reserved
 for (const [w, h, label] of [[360, 640, 'small-phone'], [820, 1180, 'tablet']]) {
@@ -487,7 +524,15 @@ for (const [w, h, label] of [[360, 640, 'small-phone'], [820, 1180, 'tablet']]) 
     ok((await page.locator('[data-testid=owl-speech]').count()) === 0, 'nikud small-phone: tapping a sound does not make the owl comment');
     await shot('nikud-small-phone');
   }
+
+  await go('letters/' + encodeURIComponent('א'));
+  await page.waitForTimeout(300);
+  const overflowLetter = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  ok(!overflowLetter, `${label}: letter detail has no horizontal overflow`);
+  await checkLetterLayout(`letter ${label}`);
+  await shot(`letter-detail-${label}`);
 }
+
 
 await page.setViewportSize({ width: 390, height: 844 });
 await go('games/picture');
