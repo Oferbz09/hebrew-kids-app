@@ -25,3 +25,7 @@ dist-ssr
 audio-src/tmp
 audio-src/batches.json
 audio-src/sessions.txt
+
+# Generated-from source paintings (processed webps live in src/assets/art)
+art-src/raw/
+art-src/refs/

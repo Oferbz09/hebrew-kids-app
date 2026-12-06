@@ -1,4 +1,6 @@
-/** Consistent SVG story characters (no emoji). viewBox 0 0 80 100, standing on the baseline. */
+import { ART_CHARS } from '../assets/art';
+
+/** Consistent story characters (watercolor cutouts, SVG fallback). */
 export type ActorId =
   | 'boy' | 'girl' | 'dad' | 'mom' | 'grandpa' | 'grandma' | 'teacher'
   | 'turtle' | 'elephant' | 'monkey' | 'dog' | 'cat' | 'owl' | 'hedgehog' | 'rabbit'
@@ -214,6 +216,10 @@ function Hand({ x, y, skin, flip = false }: { x: number; y: number; skin: string
 
 
 export function Character({ id }: { id: ActorId }) {
+  const src = ART_CHARS[id];
+  if (src) {
+    return <img src={src} alt="" draggable={false} className="actor-img" />;
+  }
   switch (id) {
     case 'boy':
       return (

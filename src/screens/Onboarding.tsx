@@ -5,6 +5,7 @@ import { actions, getState, type Gender } from '../state/store';
 import { sfx } from '../audio/sfx';
 import { speak } from '../audio/speech';
 import { navigate } from '../lib/router';
+import { charGirl, charBoy } from '../assets/art';
 
 const GENDERS: { id: Gender; icon: string; label: string }[] = [
   { id: 'girl', icon: '👧', label: 'בַּת' },
@@ -68,7 +69,7 @@ export function Onboarding({ edit = false, onDone }: { edit?: boolean; onDone?: 
               aria-pressed={gender === x.id}
               data-testid={`gender-${x.id}`}
             >
-              <span className="choice-icon">{x.icon}</span>
+              {x.id === 'girl' ? <img src={charGirl} className="choice-art" alt="" /> : x.id === 'boy' ? <img src={charBoy} className="choice-art" alt="" /> : <span className="choice-icon">{x.icon}</span>}
               <span className="nikud">{x.label}</span>
             </button>
           ))}

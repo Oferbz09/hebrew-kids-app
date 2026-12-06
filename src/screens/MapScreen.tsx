@@ -6,6 +6,7 @@ import { useAppState } from '../state/store';
 import { navigate } from '../lib/router';
 import { fromFinal, syllable } from '../lib/hebrew';
 import owlImg from '../assets/mascot-owl.webp';
+import { bgHome } from '../assets/art';
 
 interface Node {
   key: string;
@@ -38,7 +39,8 @@ export function MapScreen() {
   const pathD = nodes.map((_, i) => `${i ? 'L' : 'M'}${pos(i).x} ${pos(i).y}`).join(' ');
 
   return (
-    <div className="screen">
+    <div className="screen map-screen">
+      <img className="page-bg" src={bgHome} alt="" draggable={false} />
       <TopBar title={<span className="nikud">הַמַּפָּה שֶׁלִּי</span>} />
       <div className="map-scroll">
         <div className="map" style={{ height: `${H * 4}px` }}>

@@ -7,6 +7,7 @@ import { Mascot } from '../components/Mascot';
 import { sfx } from '../audio/sfx';
 import { burst } from '../lib/confetti';
 import { owlSay } from '../state/owl';
+import { bgPrizes } from '../assets/art';
 
 const HOW = 'כָּל כּוֹכָב מְקָרֵב מַדְבֵּקָה! כּוֹתְבִים אוֹת, מְסַיְּמִים מִשְׂחָק אוֹ קוֹרְאִים סִפּוּר – וּמְקַבְּלִים כּוֹכָבִים. עֶשֶׂר כּוֹכָבִים – מַדְבֵּקָה חֲדָשָׁה!';
 
@@ -29,6 +30,7 @@ export function Rewards() {
 
   return (
     <div className="screen rewards-screen">
+      <img className="page-bg" src={bgPrizes} alt="" draggable={false} />
       <TopBar title={<span className="nikud">הַפְּרָסִים שֶׁלִּי</span>} />
       <div className="rewards-head">
         <Mascot mood="happy" size={96} animKey={3} />
