@@ -19,6 +19,7 @@ import { configureSpeech, loadAudioManifest, stopSpeaking } from './audio/speech
 import { setSfxEnabled } from './audio/sfx';
 import { owlClear } from './state/owl';
 import { resetConfetti } from './lib/confetti';
+import { UpdateBanner } from './components/UpdateBanner';
 
 export default function App() {
   const route = useRoute();
@@ -70,6 +71,7 @@ export default function App() {
   const showDock = profile.onboarded && section && !['parent', 'practice'].includes(section);
   return (
     <div className="app" dir="rtl">
+      <UpdateBanner />
       {screen}
       {showDock && <OwlDock />}
       <RewardLayer />

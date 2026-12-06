@@ -141,7 +141,7 @@ ok(!(await page.locator('[data-testid=story-next]').isDisabled()), 'story: leavi
 // game 1: picture ↔ word
 await go('games/picture');
 await page.locator('[data-testid=option]').first().waitFor({ state: 'visible', timeout: 10000 });
-ok(await page.locator('[data-testid=prompt-speaker]').count() >= 1, 'picture: speaker button present');
+ok((await page.locator('[data-testid=prompt-speaker]').count()) === 0, 'picture: no speaker that would read the word before a choice');
 ok((await page.locator('[data-testid=option-speaker]').count()) === 0, 'picture: no option speakers that could reveal the answer');
 if ((await page.locator('[data-testid=picture-prompt]').count()) >= 1) {
   const correct = (await page.locator('[data-testid=option][data-correct="1"]').innerText()).trim();

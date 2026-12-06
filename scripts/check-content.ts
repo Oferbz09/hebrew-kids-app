@@ -4,6 +4,7 @@
  * Run: npm run check-content
  */
 import { WORDS } from '../src/data/words';
+import { STICKERS } from '../src/data/stickers';
 import { SERIES, STORIES } from '../src/data/stories';
 import { extraVowels, STORY_ENTRIES } from '../src/lib/content';
 import { LETTERS } from '../src/data/letters';
@@ -138,7 +139,8 @@ for (const ser of SERIES) {
       const sentences = page.text.split(/(?<=[.!?])\s+/).filter(Boolean);
       if (sentences.length < 1 || sentences.length > 2) warn(`story ${c.id} p${i + 1}`, `${sentences.length} sentences (want 1–2)`);
       const wc = page.text.split(/\s+/).filter(Boolean).length;
-      if (wc > 16) warn(`story ${c.id} p${i + 1}`, `long page (${wc} words)`);
+      const maxw = c.level === 1 ? 10 : 22;
+      if (wc > maxw) warn(`story ${c.id} p${i + 1}`, `long page (${wc} words, level ${c.level} max ${maxw})`);
     }
   }
 }
@@ -164,6 +166,24 @@ for (const s of STORIES) {
 }
 
 void isHebLetter;
+
+console.log('\n=== Stickers (nikud) ===');
+const STICKER_EXPECT: Record<string, string> = {
+  'תמנון': 'תְּמָנוּן',
+  'עפיפון': 'עֲפִיפוֹן',
+  'דולפין': 'דּוֹלְפִין',
+  'פרתמשה': 'פָּרַת מֹשֶׁה',
+};
+const stripAll = (s: string) => stripNikud(s).replace(/[\s־\-]/g, '');
+for (const st of STICKERS) {
+  if (!st.name.includes(' ') && !st.name.includes('־')) checkWord(st.name, `sticker ${st.emoji}`);
+  const key = stripAll(st.name);
+  const expect = STICKER_EXPECT[key];
+  if (expect && st.name !== expect) warn('sticker', `${st.emoji} "${st.name}" should be "${expect}"`);
+  const bank = WORDS.find((w) => stripAll(w.word) === key);
+  if (bank && bank.word !== st.name && !st.name.includes(' ')) warn('sticker', `${st.emoji} "${st.name}" differs from word bank "${bank.word}"`);
+  console.log(`${st.emoji}  ${st.name}`);
+}
 
 console.log('\n=== Nikud-set coverage ===');
 const sets: { name: string; sel: string[]; min: number }[] = [

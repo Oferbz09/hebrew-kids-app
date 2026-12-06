@@ -135,6 +135,11 @@ export function Tracer({ strokes, onComplete }: Props) {
 
   return (
     <div className="tracer">
+      <div className="tracer-bar">
+        <button type="button" className="icon-btn soft" onClick={reset} aria-label="מחדש" data-testid="trace-reset">
+          🔄
+        </button>
+      </div>
       <svg
         ref={svgRef}
         viewBox="0 0 100 104"
@@ -173,9 +178,6 @@ export function Tracer({ strokes, onComplete }: Props) {
           </g>
         )}
       </svg>
-      <button className="icon-btn soft" onClick={reset} aria-label="מחדש" data-testid="trace-reset">
-        🔄
-      </button>
     </div>
   );
 }

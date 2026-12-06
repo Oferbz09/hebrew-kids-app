@@ -12,6 +12,10 @@ export const GAMES = [
   { id: 'letter', icon: '✏️', label: 'הָאוֹת הַחֲסֵרָה', color: '#ffd6e0' },
   { id: 'nikud', icon: '🎯', label: 'אֵיזֶה נִקּוּד?', color: '#c3b1e1' },
   { id: 'sentence', icon: '📝', label: 'הַמִּלָּה הַחֲסֵרָה', color: '#ffe5a5' },
+  { id: 'listen', icon: '👂', label: 'שׁוֹמְעִים וּבוֹחֲרִים', color: '#cde7ff' },
+  { id: 'spell', icon: '🧩', label: 'בּוֹנִים מִלָּה', color: '#f8d5ff' },
+  { id: 'odd', icon: '🔎', label: 'מִי הַשּׁוֹנֶה?', color: '#d4f0c3' },
+  { id: 'find', icon: '🔤', label: 'מְחַפְּשִׂים אוֹת', color: '#ffe0c2' },
 ];
 
 export function Games() {

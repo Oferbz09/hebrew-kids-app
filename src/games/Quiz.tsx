@@ -23,7 +23,10 @@ export interface QOption {
 export interface Question {
   key: string;
   prompt: ReactNode;
-  /** text read aloud when the question appears / speaker tapped */
+  /** Instruction or listening-game target, spoken automatically when the question appears. Never the hidden reading answer. */
+  autoSay?: string;
+  autoSpeech?: string;
+  /** text available to the speaker button (listening games / instructions). Never the hidden reading answer. */
   promptSay?: string;
   /** spoken only when the 🔊 on the prompt is tapped (not automatically) */
   hearSay?: string;
@@ -80,8 +83,8 @@ export function Quiz({ gameId, title, generate }: Props) {
   useEffect(restart, [vowelsKey, restart]);
 
   useEffect(() => {
-    if (q?.promptSay && !done) {
-      const t = setTimeout(() => void speak(q.promptSay!), 350);
+    if (q?.autoSay && !done) {
+      const t = setTimeout(() => void speak(q.autoSay!, { speechText: q.autoSpeech }), 350);
       return () => clearTimeout(t);
     }
   }, [q, done]);
@@ -152,10 +155,13 @@ export function Quiz({ gameId, title, generate }: Props) {
       </div>
       <div className="quiz-prompt pop-in" key={q.key} data-testid="quiz-prompt" data-solved={solved ? "1" : "0"}>
         {solved && q.solved ? q.solved : q.prompt}
-        {(q.promptSay || q.hearSay) && (
+        {(q.autoSay || (solved && q.solvedSay) || q.promptSay || q.hearSay) && (
           <button
             className="icon-btn soft speak-btn"
-            onClick={() => void speak(q.hearSay ?? q.promptSay!, { speechText: q.hearSpeech })}
+            onClick={() => {
+              if (solved && q.solvedSay) void speak(q.solvedSay);
+              else void speak((q.hearSay ?? q.autoSay ?? q.promptSay)!, { speechText: q.autoSpeech ?? q.hearSpeech });
+            }}
             aria-label="השמע"
             data-testid="prompt-speaker"
           >

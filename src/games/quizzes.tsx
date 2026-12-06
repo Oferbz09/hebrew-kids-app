@@ -4,10 +4,9 @@ import type { Question } from './Quiz';
 import type { VowelId } from '../data/nikud';
 import { VOWEL_BY_ID } from '../data/nikud';
 import { BASE_LETTERS, LETTER_BY_ID } from '../data/letters';
-import { wordsFor, sentencesFor, type WordEntry } from '../lib/content';
+import { wordsFor, sentencesFor, syllablesFor, activeLetters, type WordEntry } from '../lib/content';
 import { DIFFICULTY } from '../config';
 import { childLevel } from '../state/store';
-import { activeLetters } from '../lib/content';
 
 const roundLength = () => DIFFICULTY[childLevel()].quizLength;
 import {
@@ -68,7 +67,6 @@ export function fillLetterQuestions(vowels: VowelId[]): Question[] {
           <WordWithGap word={w.word} u={u} gap={<span className="gap-box">{'\u25CC' + vowelMarks}{u.mater?.text}</span>} />
         </>
       ),
-      promptSay: w.word,
       solved: (
         <>
           <span className="quiz-emoji">{w.emoji}</span>
@@ -115,7 +113,6 @@ export function chooseNikudQuestions(vowels: VowelId[]): Question[] {
           <WordWithGap word={w.word} u={u} gap={<span className="gap-box" data-testid="quiz-gap">{unitWithVowel(u, null)}</span>} />
         </>
       ),
-      promptSay: w.word,
       solved: (
         <>
           <span className="quiz-emoji">{w.emoji}</span>
@@ -146,7 +143,6 @@ export function pictureMatchQuestions(vowels: VowelId[]): Question[] {
       ? {
           key: `pm${qi}`,
           prompt: <span className="quiz-emoji huge" data-testid="picture-prompt">{w.emoji}</span>,
-          hearSay: w.word,
           solved: (
             <>
               <span className="quiz-emoji">{w.emoji}</span>
@@ -161,7 +157,6 @@ export function pictureMatchQuestions(vowels: VowelId[]): Question[] {
       : {
           key: `pm${qi}`,
           prompt: <span className="quiz-word nikud">{w.word}</span>,
-          promptSay: w.word,
           solvedSay: w.word,
           options: opts.map((o) => ({ id: o.word, content: <span className="opt-emoji">{o.emoji}</span>, correct: o === w })),
           vowels: w.vowels,
@@ -204,7 +199,6 @@ export function fillWordQuestions(vowels: VowelId[]): Question[] {
     );
     return {
       key: `fw${qi}`,
-      hearSay: s.text,
       prompt: (
         <>
           <span className="quiz-emoji">{s.emoji}</span>
@@ -222,4 +216,118 @@ export function fillWordQuestions(vowels: VowelId[]): Question[] {
       vowels: s.vowels,
     };
   });
+}
+
+
+// ---------------------------------------------------------------- listen and choose (auto-speaks the TARGET — this is a listening game)
+export function listenQuestions(vowels: VowelId[]): Question[] {
+  const letters = activeLetters();
+  const syls = syllablesFor(vowels, letters);
+  const n = roundLength();
+  const out: Question[] = [];
+  for (let qi = 0; qi < n; qi++) {
+    const useSyl = qi % 2 === 1 && syls.length >= 3;
+    if (useSyl) {
+      const pickS = pick(syls);
+      const distract = sample(syls.filter((s) => s.text !== pickS.text), Math.min(2, syls.length - 1));
+      if (!distract.length) continue;
+      const opts = shuffle([pickS, ...distract]);
+      out.push({
+        key: `ln${qi}${pickS.text}`,
+        prompt: <span className="quiz-emoji huge" data-testid="listen-prompt">👂</span>,
+        autoSay: pickS.text,
+        autoSpeech: pickS.speech,
+        promptSay: pickS.text,
+        hearSpeech: pickS.speech,
+        solvedSay: pickS.text,
+        options: opts.map((o) => ({
+          id: o.text,
+          content: <span className="opt-syl nikud">{o.text}</span>,
+          correct: o.text === pickS.text,
+        })),
+        vowels: [pickS.vowel],
+        optionClass: 'letters',
+      });
+    } else {
+      if (letters.length < 2) continue;
+      const correct = pick(letters);
+      const distract = sample(letters.filter((l) => l !== correct), Math.min(2, letters.length - 1));
+      const opts = shuffle([correct, ...distract]);
+      const name = LETTER_BY_ID[correct]?.name ?? correct;
+      out.push({
+        key: `ll${qi}${correct}`,
+        prompt: <span className="quiz-emoji huge" data-testid="listen-prompt">👂</span>,
+        autoSay: name,
+        promptSay: name,
+        solvedSay: name,
+        options: opts.map((l) => ({
+          id: l,
+          content: <span className="opt-letter">{l}</span>,
+          correct: l === correct,
+        })),
+        vowels: vowels.slice(0, 1),
+        optionClass: 'letters',
+      });
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- odd one out (category). Instruction may be auto-read; words are not.
+export function oddOneQuestions(vowels: VowelId[]): Question[] {
+  const pool = wordsFor(vowels);
+  const byCat = new Map<string, WordEntry[]>();
+  for (const w of pool) {
+    const list = byCat.get(w.category) ?? [];
+    list.push(w);
+    byCat.set(w.category, list);
+  }
+  const cats = [...byCat.entries()].filter(([, ws]) => ws.length >= 2);
+  const out: Question[] = [];
+  const n = roundLength();
+  const used = new Set<string>();
+  let guard = 0;
+  while (out.length < n && guard++ < 80 && cats.length >= 2) {
+    const [catA, listA] = pick(cats);
+    const others = cats.filter(([c]) => c !== catA);
+    if (!others.length) break;
+    const [, listB] = pick(others);
+    const pair = sample(listA.filter((w) => !used.has(w.word)), 2);
+    const oddPool = listB.filter((w) => !used.has(w.word));
+    if (pair.length < 2 || !oddPool.length) continue;
+    const odd = pick(oddPool);
+    used.add(pair[0].word); used.add(pair[1].word); used.add(odd.word);
+    const opts = shuffle([...pair, odd]);
+    out.push({
+      key: `od${out.length}${odd.word}`,
+      prompt: (
+        <span className="quiz-prompt-text nikud" data-testid="odd-prompt">
+          מִי הַשּׁוֹנֶה?
+        </span>
+      ),
+      autoSay: 'מִי הַשּׁוֹנֶה?',
+      promptSay: 'מִי הַשּׁוֹנֶה?',
+      solved: (
+        <>
+          <span className="quiz-emoji">{odd.emoji}</span>
+          <span className="quiz-word nikud">{odd.word}</span>
+        </>
+      ),
+      solvedSay: odd.word,
+      options: opts.map((o) => ({
+        id: o.word,
+        content: (
+          <span className="opt-odd">
+            <span className="opt-emoji">{o.emoji}</span>
+            <span className="opt-word nikud">{o.word}</span>
+          </span>
+        ),
+        correct: o.word === odd.word,
+      })),
+      vowels: odd.vowels,
+      optionClass: 'emojis',
+      successSay: 'מָצָאת אֶת הַשּׁוֹנֶה!',
+    });
+  }
+  return out;
 }

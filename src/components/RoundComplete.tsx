@@ -14,8 +14,9 @@ export function RoundComplete({ stars, onAgain, back = 'games' }: { stars: numbe
   }, []);
   return (
     <div className="round-complete pop-in" data-testid="round-complete">
-      <Mascot mood="happy" size={170} animKey={1} />
-      <div className="big-stars">{'⭐'.repeat(stars)}</div>
+      <Mascot mood="happy" size={150} animKey={1} />
+      <div className="big-stars sparkle">{'⭐'.repeat(stars)}</div>
+      <p className="celebrate-title nikud">כַּמָּה כֵּיף!</p>
       <div className="row">
         <button className="big-btn green" onClick={onAgain} data-testid="again">
           🔄 <span className="nikud">שׁוּב</span>

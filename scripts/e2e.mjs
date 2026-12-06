@@ -279,10 +279,7 @@ await shot('09-games');
 for (const g of ['picture', 'letter', 'nikud', 'sentence']) {
   await go('games/' + g);
   await page.locator('[data-testid=option]').first().waitFor({ state: 'visible', timeout: 10000 });
-  if (g === 'picture') {
-    ok(await page.locator('[data-testid=prompt-speaker]').count() >= 1, 'picture: speaker button on the prompt (picture→word)');
-  }
-  ok(await page.locator('[data-testid=prompt-speaker]').count() >= 1, `${g}: prompt has a speaker button`);
+  ok((await page.locator('[data-testid=prompt-speaker]').count()) === 0, `${g}: no speaker that would read the answer before a choice`);
   ok((await page.locator('[data-testid=option-speaker]').count()) === 0, `${g}: no speaker on answer options (would reveal the answer)`);
   // options may only use the selected nikud (kamatz, patach, hirik) – never pad with others
   const optTexts = await page.locator('[data-testid=option]').allInnerTexts();
@@ -318,6 +315,55 @@ await shot('11-round-complete');
 await page.click('[data-testid=again]');
 await page.waitForTimeout(400);
 ok((await page.locator('[data-testid=option]').count()) >= 3, 'quiz: restart works');
+
+// ---- new games (listen / odd / spell / find)
+await go('games/listen');
+await page.locator('[data-testid=option]').first().waitFor({ state: 'visible', timeout: 10000 });
+ok(await page.locator('[data-testid=prompt-speaker]').count() >= 1, 'listen: speaker is available (listening game)');
+ok((await page.locator('[data-testid=option-speaker]').count()) === 0, 'listen: no speakers on options');
+await page.locator('[data-testid=option][data-correct="0"]').first().click();
+await page.waitForTimeout(300);
+ok((await page.locator('.option.wrong').count()) === 1, 'listen: wrong answer is gentle');
+for (let q = 0; q < 12 && !(await page.locator('[data-testid=round-complete]').count()); q++) {
+  await page.locator('[data-testid=option][data-correct="1"]').click();
+  await page.waitForTimeout(2100);
+}
+ok(await page.locator('[data-testid=round-complete]').isVisible(), 'listen: round completed');
+
+await go('games/odd');
+await page.locator('[data-testid=option]').first().waitFor({ state: 'visible', timeout: 10000 });
+ok((await page.locator('[data-testid=option-speaker]').count()) === 0, 'odd: no option speakers');
+for (let q = 0; q < 12 && !(await page.locator('[data-testid=round-complete]').count()); q++) {
+  await page.locator('[data-testid=option][data-correct="1"]').click();
+  await page.waitForTimeout(2100);
+}
+ok(await page.locator('[data-testid=round-complete]').isVisible(), 'odd: round completed');
+
+await go('games/spell');
+await page.locator('[data-testid=option]').first().waitFor({ state: 'visible', timeout: 10000 });
+ok((await page.locator('[data-testid=spell-picture]').count()) >= 1, 'spell: picture prompt, word is built by the child');
+ok((await page.locator('[data-testid=quiz-prompt] .quiz-word').count()) === 0, 'spell: target word is hidden until solved');
+for (let q = 0; q < 40 && !(await page.locator('[data-testid=round-complete]').count()); q++) {
+  const tile = page.locator('[data-testid=option][data-correct="1"]:not([disabled])').first();
+  if (!(await tile.count())) break;
+  await tile.click();
+  await page.waitForTimeout(400);
+  if (await page.locator('[data-testid=quiz-prompt][data-solved="1"]').count()) await page.waitForTimeout(1800);
+}
+ok(await page.locator('[data-testid=round-complete]').isVisible(), 'spell: round completed');
+
+await go('games/find');
+await page.locator('[data-testid=option]').first().waitFor({ state: 'visible', timeout: 10000 });
+ok(await page.locator('[data-testid=prompt-speaker]').count() >= 1, 'find: instruction speaker only');
+ok((await page.locator('[data-testid=option-speaker]').count()) === 0, 'find: no speakers on letters');
+await page.locator('[data-testid=option][data-correct="0"]').first().click();
+await page.waitForTimeout(300);
+ok((await page.locator('.option.wrong').count()) === 1, 'find: wrong letter is gentle');
+for (let q = 0; q < 12 && !(await page.locator('[data-testid=round-complete]').count()); q++) {
+  await page.locator('[data-testid=option][data-correct="1"]').first().click();
+  await page.waitForTimeout(2100);
+}
+ok(await page.locator('[data-testid=round-complete]').isVisible(), 'find: round completed');
 
 // ---- bubbles
 await go('games/bubbles');

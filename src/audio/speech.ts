@@ -1,6 +1,7 @@
 import { RECORDINGS } from './recordings';
 import { AUDIO_FILES, AUDIO_WORDS } from './manifest.gen';
 import { audioKey } from '../lib/audioKey';
+import { speechPronunciation } from './pronounce';
 
 /**
  * Audio layer: recorded file → Web Speech API (he-IL) → silent fallback.
@@ -120,10 +121,11 @@ export function speak(text: string, opts: { speechText?: string; interrupt?: boo
 }
 
 function ttsSpeak(text: string): Promise<void> {
+  const spoken = speechPronunciation(text);
   if (!synth) return wait(estimate(text));
   pickVoice();
   return new Promise((resolve) => {
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(spoken);
     u.lang = 'he-IL';
     if (hebrewVoice) u.voice = hebrewVoice;
     u.rate = rate;
