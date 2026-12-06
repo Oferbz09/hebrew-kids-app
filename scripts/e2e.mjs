@@ -116,7 +116,28 @@ await traceAll();
 await page.waitForTimeout(600);
 ok((await page.locator('[data-testid=tracer]').getAttribute('data-finished')) === '1', 'tracing: letter ב completed');
 await shot('05-tracing-done');
-ok((await stars()) > before, 'tracing: stars awarded');
+ok(await page.locator('[data-testid=lesson-dots]').isVisible(), 'letter: step dots are shown');
+ok(await page.locator('[data-testid=lesson-next]:not([disabled])').isVisible(), 'letter: next is enabled after writing');
+await page.click('[data-testid=lesson-next]');
+await page.waitForTimeout(400);
+ok(await page.locator('[data-testid=lesson-find]').isVisible(), 'letter: find step opens after writing');
+ok((await page.locator('[data-testid=option-speaker]').count()) === 0, 'letter find: no speakers on options');
+for (let i = 0; i < 16 && !(await page.locator('[data-testid=lesson-complete]').count()); i++) {
+  const next = page.locator('[data-testid=lesson-next]:not([disabled])');
+  const hit = page.locator('[data-testid=option][data-correct="1"]').first();
+  if (await hit.count()) {
+    await hit.click();
+    await page.waitForTimeout(350);
+  } else if (await next.count()) {
+    await next.click();
+    await page.waitForTimeout(400);
+  } else {
+    break;
+  }
+}
+ok(await page.locator('[data-testid=lesson-complete]').isVisible(), 'letter: lesson completes with a stamp');
+ok(await page.locator('[data-testid=letter-stamp]').isVisible(), 'letter: completion stamp is shown');
+ok((await stars()) > before, 'letter: stars awarded when the lesson is finished');
 // trace a 3-stroke letter too
 await go('letters/' + encodeURIComponent('א'));
 await page.click('[data-testid=tab-trace]');
@@ -136,16 +157,21 @@ await shot('05b-practice');
 await go('nikud');
 await page.waitForTimeout(300);
 ok((await page.locator('text=לְשַׂחֵק').count()) === 0, 'nikud: no "play" button on the learning screen');
-ok((await page.locator('.syllable-card').count()) === 4, 'nikud: filter adds vowels (4 cards)');
-await page.click('[data-testid="strip-ל"]');
-await page.click('[data-testid=syl-kamatz]');
+ok((await page.locator('[data-testid=nikud-card]').count()) === 4, 'nikud: filter adds vowels (4 lesson cards)');
+ok((await page.locator('[data-testid=nikud-hint]').count()) === 1, 'nikud: a short hint invites the child into a lesson');
+await page.click('[data-testid=nikud-card][data-vowel=kamatz]');
 await page.waitForTimeout(400);
+ok(await page.locator('[data-testid=nikud-lesson]').isVisible(), 'nikud: a selected vowel opens its lesson');
+ok(await page.locator('[data-testid=lesson-dots]').isVisible(), 'nikud: step dots are shown');
+await page.click('[data-testid=lesson-next]');
+await page.waitForTimeout(300);
+ok(await page.locator('[data-testid=nikud-build]').isVisible(), 'nikud: build step opens');
+await page.click('[data-testid="strip-ל"]');
+await page.waitForTimeout(300);
 await shot('06-nikud');
-const syls = await page.locator('.syl').allInnerTexts();
-ok(syls.join(' ') === 'לָ לַ לִ לוֹ', 'nikud: syllables for ל = ' + syls.join(' '));
-ok((await page.locator('.mini-stars').count()) === 0, 'nikud: no unexplained per-vowel stars');
-ok((await page.locator('[data-testid=nikud-hint]').count()) === 1, 'nikud: a short hint explains that tiles play the sound');
-ok((await page.locator('[data-testid=owl-speech]').count()) === 0, 'nikud: tapping a sound does not make the owl comment');
+ok((await page.locator('[data-testid=syl-kamatz]').innerText()).trim() === 'לָ', 'nikud: ל + kamatz builds לָ');
+ok((await page.locator('[data-testid=owl-speech]').count()) === 0, 'nikud: building a syllable does not make the owl comment');
+ok((await page.locator('[data-testid=option-speaker]').count()) === 0, 'nikud: no option speakers');
 // back to kamatz+patach for the filter test; only the first 10 letters
 await go('practice');
 await passGate();
@@ -153,8 +179,12 @@ await page.click('[data-vowel=hirik]');
 await page.click('[data-vowel=holam]');
 await page.click('[data-testid=letters-preset-first10]');
 await go('nikud');
-ok((await page.locator('[data-testid^=strip-]').count()) === 10, 'practice: letter selection limits the nikud screen to 10 letters');
 ok((await page.locator('[data-vowel=tsere]').count()) === 0 && (await page.locator('[data-vowel=segol]').count()) === 0, 'nikud: unselected vowels are not shown');
+ok((await page.locator('[data-testid=nikud-card]').count()) === 2, 'nikud: only the two selected vowels are listed');
+await page.click('[data-testid=nikud-card][data-vowel=kamatz]');
+await page.click('[data-testid=lesson-next]');
+await page.waitForTimeout(300);
+ok((await page.locator('[data-testid^=strip-]').count()) === 10, 'practice: letter selection limits the nikud build step to 10 letters');
 await go('letters');
 ok((await page.locator('.letter-tile').count()) <= 15, 'letters: grid follows the selected practice letters');
 await go('practice');
@@ -436,7 +466,7 @@ await go('map');
 await page.waitForTimeout(600);
 ok((await page.locator('[data-testid=map-node]').count()) >= 27, 'map: progress path rendered');
 await shot('16-map');
-await page.locator('[data-testid=map-node]').first().click();
+await page.locator('[data-testid=map-node]').first().click({ force: true });
 await page.waitForTimeout(400);
 ok(await page.locator('[data-testid=letter-detail]').isVisible(), 'map: tapping a letter node opens the letter screen');
 ok(await page.locator('[data-testid=tab-trace]').isVisible(), 'map: the letter screen has one write button');
@@ -485,10 +515,9 @@ for (const [hash, name] of [['stories', '19-stories-phone'], ['games', '20-games
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   ok(!overflow, `${hash}: no horizontal overflow at 390px`);
   if (hash === 'nikud') {
-    ok((await page.locator('.mini-stars').count()) === 0, 'nikud phone: no unexplained stars');
-    const last = await page.locator('.syllable-card').last().boundingBox();
+    const last = await page.locator('[data-testid=nikud-card]').last().boundingBox();
     const dock = await page.locator('[data-testid=owl-dock]').boundingBox();
-    ok(last && dock && last.y + last.height <= dock.y + 2, 'nikud: owl dock does not cover the last syllable card');
+    ok(last && dock && last.y + last.height <= dock.y + 2, 'nikud: owl dock does not cover the last lesson card');
   }
   await shot(name);
 }
@@ -572,13 +601,15 @@ for (const [w, h, label] of [[360, 640, 'small-phone'], [820, 1180, 'tablet']]) 
   if (label === 'small-phone') {
     await go('nikud');
     await page.waitForTimeout(300);
-    await page.locator('.syllable-card').last().scrollIntoViewIfNeeded();
+    await page.locator('[data-testid=nikud-card]').last().scrollIntoViewIfNeeded();
     await page.waitForTimeout(200);
-    const last = await page.locator('.syllable-card').last().boundingBox();
+    const last = await page.locator('[data-testid=nikud-card]').last().boundingBox();
     const dock = await page.locator('[data-testid=owl-dock]').boundingBox();
-    ok(last && dock && last.y + last.height <= dock.y + 2, 'nikud small-phone: owl dock does not cover the last syllable card');
-    await page.click('[data-testid=syl-kamatz]');
+    ok(last && dock && last.y + last.height <= dock.y + 2, 'nikud small-phone: owl dock does not cover the last lesson card');
+    await page.click('[data-testid=nikud-card][data-vowel=kamatz]');
     await page.waitForTimeout(400);
+    await page.click('[data-testid=nikud-hear-sound]');
+    await page.waitForTimeout(300);
     ok((await page.locator('[data-testid=owl-speech]').count()) === 0, 'nikud small-phone: tapping a sound does not make the owl comment');
     await shot('nikud-small-phone');
   }

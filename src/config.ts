@@ -20,6 +20,9 @@ export const STARS_PER_ROUND = 3;
 /** Stars granted for finishing a story. */
 export const STARS_PER_STORY = 2;
 
+/** Stars awarded the first time a letter or nikud lesson is finished. */
+export const STARS_PER_LESSON = 3;
+
 /** XP thresholds for nikud levels 1..3 (correct answers containing that vowel). */
 export const NIKUD_LEVEL_XP = [8, 20, 40];
 

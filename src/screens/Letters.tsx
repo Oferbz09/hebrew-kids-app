@@ -30,6 +30,7 @@ export function Letters() {
               data-testid={`letter-${l.id}`}
             >
               <span className="letter-glyph">{l.id}</span>
+              {s > 0 && <span className="letter-stamp-mini" aria-hidden>🏅</span>}
               <span className="mini-stars">{'★'.repeat(s)}{'☆'.repeat(3 - s)}</span>
             </button>
           );

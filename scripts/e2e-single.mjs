@@ -67,14 +67,30 @@ for (let i = 0; i < n; i++) {
 }
 await page.waitForTimeout(400);
 ok((await page.locator('[data-testid=tracer]').getAttribute('data-finished')) === '1', 'tracing letter ג completed');
-ok((await stars()) >= 1, 'stars awarded for tracing');
+await page.click('[data-testid=lesson-next]');
+await page.waitForTimeout(300);
+for (let i = 0; i < 16 && !(await page.locator('[data-testid=lesson-complete]').count()); i++) {
+  const next = page.locator('[data-testid=lesson-next]:not([disabled])');
+  const hit = page.locator('[data-testid=option][data-correct="1"]').first();
+  if (await hit.count()) {
+    await hit.click();
+    await page.waitForTimeout(300);
+  } else if (await next.count()) {
+    await next.click();
+    await page.waitForTimeout(300);
+  } else break;
+}
+ok(await page.locator('[data-testid=lesson-complete]').isVisible(), 'letter lesson completed');
+ok((await stars()) >= 1, 'stars awarded for the letter lesson');
 
-// nikud: tiles play audio only — no unexplained stars, no owl comment
+// nikud: list + lesson, no owl comment on a sound
 await go('nikud');
-ok((await page.locator('.mini-stars').count()) === 0, 'nikud: no unexplained per-vowel stars');
-ok((await page.locator('[data-testid=nikud-hint]').count()) === 1, 'nikud: hint explains that tiles play the sound');
-await page.click('[data-testid=syl-kamatz]');
+ok((await page.locator('[data-testid=nikud-hint]').count()) === 1, 'nikud: hint invites the child into a lesson');
+ok((await page.locator('[data-testid=nikud-card]').count()) >= 2, 'nikud: selected vowels are listed as lessons');
+await page.click('[data-testid=nikud-card][data-vowel=kamatz]');
 await page.waitForTimeout(400);
+await page.click('[data-testid=nikud-hear-sound]');
+await page.waitForTimeout(300);
 ok((await page.locator('[data-testid=owl-speech]').count()) === 0, 'nikud: tapping a sound does not make the owl comment');
 
 // story

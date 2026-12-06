@@ -2,7 +2,7 @@ import { TopBar } from '../components/TopBar';
 import { LETTERS } from '../data/letters';
 import { VOWELS } from '../data/nikud';
 import { activeLetters } from '../lib/content';
-import { nikudLevel, useAppState } from '../state/store';
+import { useAppState } from '../state/store';
 import { navigate } from '../lib/router';
 import { fromFinal, syllable } from '../lib/hebrew';
 import owlImg from '../assets/mascot-owl.webp';
@@ -27,7 +27,7 @@ export function MapScreen() {
     nodes.push({ key: l.id, label: l.id, stars: progress.letters[l.id] ?? 0, to: `letters/${encodeURIComponent(l.id)}`, kind: 'letter' });
     if (i % 3 === 2 && vs.length) {
       const v = vs.shift()!;
-      nodes.push({ key: v.id, label: syllable('ב', v.id), stars: nikudLevel(progress.nikudXp[v.id]), to: 'nikud', kind: 'nikud', color: v.color });
+      nodes.push({ key: v.id, label: syllable('ב', v.id), stars: progress.nikudLessons[v.id] ?? 0, to: `nikud/${v.id}`, kind: 'nikud', color: v.color });
     }
   });
   const current = nodes.findIndex((n) => n.stars === 0);
@@ -56,6 +56,7 @@ export function MapScreen() {
                 data-testid="map-node"
               >
                 <span className="node-label nikud">{n.label}</span>
+                {n.stars > 0 && <span className="map-stamp" aria-hidden>🏅</span>}
                 <span className="node-stars">{'★'.repeat(n.stars)}{'☆'.repeat(3 - n.stars)}</span>
                 {i === current && <img src={owlImg} className="map-owl owl-idle" alt="" />}
               </button>

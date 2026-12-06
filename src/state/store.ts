@@ -36,6 +36,8 @@ export interface Progress {
   letters: Record<string, number>;
   /** xp per vowel (correct answers that used it) */
   nikudXp: Partial<Record<VowelId, number>>;
+  /** best lesson result per nikud (0-3 stars), shown as a stamp on the map */
+  nikudLessons: Partial<Record<VowelId, number>>;
   storiesRead: string[];
   gamesPlayed: Record<string, number>;
   /** in-progress reader: page + completed page checks, so leaving mid-story can resume */
@@ -65,7 +67,7 @@ const defaultState = (): AppState => ({
     owlSpeaks: true,
     sfx: true,
   },
-  progress: { stars: 0, stickers: 0, letters: {}, nikudXp: {}, storiesRead: [], gamesPlayed: {}, storyCursor: {} },
+  progress: { stars: 0, stickers: 0, letters: {}, nikudXp: {}, nikudLessons: {}, storiesRead: [], gamesPlayed: {}, storyCursor: {} },
 });
 
 function load(): AppState {
@@ -78,7 +80,7 @@ function load(): AppState {
     // Progress (stars, stickers, letters, nikud xp, stories, games) is kept as-is.
     const vowels = (parsed.settings?.vowels ?? d.settings.vowels).filter((v) => ALL_VOWEL_IDS.includes(v));
     const letters = (parsed.settings?.letters ?? ALL_LETTERS).filter((l) => ALL_LETTERS.includes(l));
-    const progress = { ...d.progress, ...parsed.progress, storyCursor: { ...d.progress.storyCursor, ...(parsed.progress?.storyCursor ?? {}) } };
+    const progress = { ...d.progress, ...parsed.progress, nikudLessons: { ...d.progress.nikudLessons, ...(parsed.progress?.nikudLessons ?? {}) }, storyCursor: { ...d.progress.storyCursor, ...(parsed.progress?.storyCursor ?? {}) } };
     const profile = { ...d.profile, ...parsed.profile };
     // Returning v1 users (progress already saved, no profile yet) skip first-launch
     // onboarding so their stars and settings stay; they can fill the profile later.
@@ -163,6 +165,13 @@ export const actions = {
   recordLetter(letter: string, stars: number) {
     const prev = state.progress.letters[letter] ?? 0;
     set({ ...state, progress: { ...state.progress, letters: { ...state.progress.letters, [letter]: Math.max(prev, stars) } } });
+  },
+  recordNikudLesson(vowel: VowelId, stars: number) {
+    const prev = state.progress.nikudLessons[vowel] ?? 0;
+    set({
+      ...state,
+      progress: { ...state.progress, nikudLessons: { ...state.progress.nikudLessons, [vowel]: Math.max(prev, stars) } },
+    });
   },
   addNikudXp(vowels: Iterable<VowelId>, amount = 1) {
     const xp = { ...state.progress.nikudXp };

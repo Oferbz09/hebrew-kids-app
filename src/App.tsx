@@ -4,6 +4,7 @@ import { Home } from './screens/Home';
 import { Letters } from './screens/Letters';
 import { LetterDetail } from './screens/LetterDetail';
 import { Nikud } from './screens/Nikud';
+import { NikudLesson } from './screens/NikudLesson';
 import { Stories, SeriesScreen } from './screens/Stories';
 import { StoryReader } from './screens/StoryReader';
 import { GameRouter } from './screens/GameRouter';
@@ -44,7 +45,7 @@ export default function App() {
       screen = param ? <LetterDetail id={param} /> : <Letters />;
       break;
     case 'nikud':
-      screen = <Nikud />;
+      screen = param ? <NikudLesson id={param} /> : <Nikud />;
       break;
     case 'stories':
       screen = !param ? <Stories /> : param.startsWith('series-') ? <SeriesScreen id={param.slice(7)} /> : <StoryReader key={param} id={param} />;
