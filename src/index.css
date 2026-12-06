@@ -203,13 +203,13 @@ button:disabled { cursor: default; }
 .trace-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
 
 /* tracing */
-.trace-wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.tracer { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.trace-wrap { position: relative; flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; overflow: hidden; }
+.tracer { position: relative; flex: 1 1 0%; min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .tracer-bar { display: flex; justify-content: flex-start; flex-shrink: 0; padding: 0 4px; }
 .tracer-bar .icon-btn { position: static; width: 48px; height: 48px; }
 .tracer-svg {
-  width: min(88vw, 62vh, 520px); aspect-ratio: 100/104; background: #fff; border-radius: 36px; box-shadow: var(--shadow);
-  touch-action: none; display: block;
+  width: min(88vw, 36vh, 520px); aspect-ratio: 100/104; background: #fff; border-radius: 36px; box-shadow: var(--shadow);
+  touch-action: none; display: block; max-width: 100%; max-height: 100%; height: auto; flex: 0 1 auto;
 }
 .guide-line { stroke: #e6e0f5; stroke-width: .6; stroke-dasharray: 2 2; }
 .guide-line.base { stroke: #cfc6ea; }
@@ -736,6 +736,7 @@ button:disabled { cursor: default; }
   .giant-letter { width: min(42vw, 22vh, 150px); font-size: min(28vw, 18vh, 120px); border-radius: 24px; }
   .lesson-cta { margin-top: 4px; }
   .lesson-dots { padding: 0; }
+  .tracer-svg { width: min(68vw, 32vh, 240px); }
   .example-emoji { font-size: 42px; }
   .example-word { font-size: 32px; }
   .letter-detail { gap: 8px; }

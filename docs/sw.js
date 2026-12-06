@@ -3,7 +3,7 @@
  * - audio/*.mp3: cache first (filled as clips are played, or all at once from the parent screen)
  * Cache name is stamped at publish time so a new build always installs a new worker.
  */
-const PAGE = 'page-vmxc85gfr';
+const PAGE = 'page-vmxc8es0z';
 const AUDIO = 'audio-v1';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(PAGE).then((c) => c.add('./')).then(() => self.skipWaiting()));
