@@ -1,4 +1,4 @@
-import owlImg from '../assets/mascot-owl.webp';
+import luluImg from '../assets/mascot-lulu.webp';
 import { MASCOT } from '../config';
 import type { OwlMood } from '../state/owl';
 
@@ -23,7 +23,7 @@ export function Mascot({ mood = 'idle', size = 120, text, animKey, bubbleSide = 
       )}
       <img
         key={`o${animKey}`}
-        src={owlImg}
+        src={luluImg}
         alt={MASCOT.name}
         className={`owl owl-${mood}`}
         width={size}

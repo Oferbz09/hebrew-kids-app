@@ -3,13 +3,13 @@ import { ART_CHARS } from '../assets/art';
 /** Consistent story characters (watercolor cutouts, SVG fallback). */
 export type ActorId =
   | 'boy' | 'girl' | 'dad' | 'mom' | 'grandpa' | 'grandma' | 'teacher'
-  | 'turtle' | 'elephant' | 'monkey' | 'dog' | 'cat' | 'owl' | 'hedgehog' | 'rabbit'
+  | 'turtle' | 'elephant' | 'monkey' | 'dog' | 'cat' | 'owl' | 'fox' | 'hedgehog' | 'rabbit'
   | 'horse' | 'camel' | 'cow' | 'fish' | 'butterfly' | 'bird' | 'alien' | 'mouse';
 
 const EMOJI: Record<string, ActorId> = {
   '👦': 'boy', '👧': 'girl', '👨': 'dad', '👩': 'mom', '👴': 'grandpa', '👵': 'grandma',
   '👩‍🏫': 'teacher', '🐢': 'turtle', '🐘': 'elephant', '🐒': 'monkey', '🐶': 'dog', '🐕': 'dog',
-  '🐱': 'cat', '🐈': 'cat', '🦉': 'owl', '🦔': 'hedgehog', '🐇': 'rabbit', '🐴': 'horse', '🐫': 'camel', '🐄': 'cow', '🐮': 'cow',
+  '🐱': 'cat', '🐈': 'cat', '🦉': 'owl', '🦊': 'fox', '🦔': 'hedgehog', '🐇': 'rabbit', '🐴': 'horse', '🐫': 'camel', '🐄': 'cow', '🐮': 'cow',
   '🐟': 'fish', '🦋': 'butterfly', '🐦': 'bird', '👽': 'alien', '🐭': 'mouse',
 };
 

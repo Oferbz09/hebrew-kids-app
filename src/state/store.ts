@@ -42,6 +42,8 @@ export interface Progress {
   gamesPlayed: Record<string, number>;
   /** in-progress reader: page + completed page checks, so leaving mid-story can resume */
   storyCursor: Record<string, { page: number; ready: number[]; phase?: 'read' | 'quiz' }>;
+  /** "לַמְּדִי אֶת לוּלוּ": words / syllables the child taught Lulu (her reading notebook) */
+  taught?: string[];
 }
 
 export interface AppState {
@@ -200,6 +202,13 @@ export const actions = {
   recordGame(id: string) {
     const g = state.progress.gamesPlayed;
     set({ ...state, progress: { ...state.progress, gamesPlayed: { ...g, [id]: (g[id] ?? 0) + 1 } } });
+  },
+  /** Adds newly taught items to Lulu's notebook; returns how many were new. */
+  recordTaught(keys: string[]): number {
+    const prev = state.progress.taught ?? [];
+    const fresh = [...new Set(keys)].filter((k) => !prev.includes(k));
+    if (fresh.length) set({ ...state, progress: { ...state.progress, taught: [...prev, ...fresh] } });
+    return fresh.length;
   },
   resetProgress() {
     set({ ...state, progress: defaultState().progress });

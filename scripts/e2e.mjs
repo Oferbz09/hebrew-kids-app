@@ -636,6 +636,57 @@ ok(covered === false, 'owl dock does not cover quiz answers (' + covered + ')');
 const dock = await page.locator('[data-testid=owl-dock]').boundingBox();
 ok(dock && dock.y + 4 >= 844 - 160, 'owl dock sits in the reserved bottom area');
 
+
+// ---- teach Lulu ("לַמְּדִי אֶת לוּלוּ")
+await page.setViewportSize({ width: 390, height: 844 });
+await go('');
+await page.waitForTimeout(400);
+ok(await page.locator('[data-testid=teach-entry]').isVisible(), 'teach: prominent entry on the home screen');
+await page.click('[data-testid=teach-entry]');
+await page.waitForTimeout(400);
+ok(await page.locator('[data-testid=teach-screen]').isVisible(), 'teach: screen opens');
+ok((await page.locator('[data-testid=owl-dock]').count()) === 0, 'teach: no second mascot dock (Lulu is on the stage)');
+await page.click('[data-testid=teach-start]');
+await page.waitForTimeout(500);
+const teachWords = [];
+let sawCorrect = false;
+let sawMistake = false;
+for (let r = 0; r < 8; r++) {
+  const scr = page.locator('[data-testid=teach-screen]');
+  await page.locator('[data-testid=teach-judge]').waitFor({ state: 'visible', timeout: 8000 });
+  const word = (await page.locator('[data-testid=teach-word]').innerText()).trim();
+  teachWords.push(word);
+  const lulu = await scr.getAttribute('data-lulu');
+  if (lulu === 'correct') {
+    sawCorrect = true;
+    await page.click('[data-testid=teach-correct]');
+  } else {
+    sawMistake = true;
+    await page.click('[data-testid=teach-wrong]');
+    await page.locator('[data-testid=teach-options]').waitFor({ state: 'visible', timeout: 5000 });
+    const opts = page.locator('[data-testid=teach-option]');
+    ok((await opts.count()) >= 2 && (await opts.count()) <= 3, `teach: mistake round offers 2–3 spoken options (${await opts.count()})`);
+    ok((await opts.allInnerTexts()).every((s) => !/[\u05D0-\u05EA]/.test(s)), 'teach: options are speakers, not written words');
+    await page.locator('[data-testid=teach-option][data-correct="1"]').click();
+  }
+  // wait for the next round or the end
+  await page.waitForFunction(
+    (prev) => {
+      const s = document.querySelector('[data-testid=teach-screen]');
+      return s && (s.getAttribute('data-phase') === 'done' || Number(s.getAttribute('data-round')) !== prev);
+    },
+    r,
+    { timeout: 10000 },
+  );
+}
+ok(new Set(teachWords).size === teachWords.length, 'teach: no repeated word in a session');
+ok(sawCorrect && sawMistake, `teach: session mixes correct and mistaken readings (correct=${sawCorrect}, mistake=${sawMistake})`);
+ok(await page.locator('[data-testid=teach-done]').isVisible(), 'teach: session ends after 8 rounds');
+const nb = await page.locator('[data-testid=teach-notebook]').innerText();
+ok(/לִמַּדְתְּ אוֹתִי/.test(nb), 'teach: notebook shows how many words the child taught Lulu (' + nb.trim() + ')');
+const taughtSaved = await page.evaluate(() => JSON.parse(localStorage.getItem('hebrew-kids-app:v1') || '{}').progress?.taught?.length ?? 0);
+ok(taughtSaved > 0, `teach: notebook is persisted in localStorage (${taughtSaved})`);
+
 const real = errors.filter((e) => !/speech|favicon/i.test(e));
 ok(real.length === 0, 'no console/page errors' + (real.length ? ': ' + real.join(' | ') : ''));
 await browser.close();

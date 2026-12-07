@@ -1,7 +1,7 @@
-# לומדים עם פופה 🦉 — Hebrew reading & writing for 1st grade
+# לומדים עם לולו 🦊 — Hebrew reading & writing for 1st grade
 
 A kid-friendly, RTL, mobile/tablet-first PWA for learning Hebrew letters, nikud,
-reading and writing. Companion mascot: **פּוּפָּה הַיַּנְשׁוּפָה** (Pupa the owl).
+reading and writing. Companion mascot: **לוּלוּ הַשׁוּעָלָה** (Lulu the fox).
 
 React 19 + TypeScript + Vite 8, no backend — progress & settings live in `localStorage`.
 

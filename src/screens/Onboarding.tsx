@@ -56,7 +56,7 @@ export function Onboarding({ edit = false, onDone }: { edit?: boolean; onDone?: 
           data-testid="profile-name"
           dir="rtl"
         />
-        <p className="muted">לא חובה. הינשופה תפנה לפעמים בשם. מומלץ לכתוב עם ניקוד.</p>
+        <p className="muted">לא חובה. השועלה תפנה לפעמים בשם. מומלץ לכתוב עם ניקוד.</p>
       </section>
       <section className="panel">
         <h2>פונים אל…</h2>

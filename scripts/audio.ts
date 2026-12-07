@@ -10,6 +10,7 @@
  * Batch prompt = items on separate lines; the alignment's word list maps 1:1 to prompt tokens.
  */
 import fs from 'node:fs';
+import { RETIRED_AUDIO_KEYS } from '../src/audio/retired';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -204,6 +205,7 @@ function manifest() {
   for (const it of audioItems()) {
     const e = cache[audioKey(it.speech)];
     if (!e) { missing++; continue; }
+    if (RETIRED_AUDIO_KEYS.has(audioKey(it.speech))) continue; // retired (e.g. old mascot name) → Web Speech fallback
     for (const k of it.keys) {
       files[k] = e.file;
       if (it.timings && e.words) words[k] = e.words;

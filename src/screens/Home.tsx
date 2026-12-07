@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Mascot } from '../components/Mascot';
+import luluImg from '../assets/mascot-lulu.webp';
 import { navigate } from '../lib/router';
 import { useAppState } from '../state/store';
 import { speak } from '../audio/speech';
@@ -66,6 +67,21 @@ export function Home() {
           )}
         </button>
       </div>
+      <button
+        type="button"
+        className="teach-entry clay pop-in"
+        onClick={() => {
+          sfx.tap();
+          navigate('teach');
+        }}
+        data-testid="teach-entry"
+      >
+      <img src={luluImg} alt="" className="teach-entry-img" draggable={false} />
+      <span className="teach-entry-text">
+        <span className="tile-label nikud">לַמְּדִי אֶת לוּלוּ</span>
+        <small className="nikud">לוּלוּ צְרִיכָה אֶת הָעֶזְרָה שֶׁלָּךְ!</small>
+      </span>
+      </button>
       <div className="home-stage">
         <div className="home-owl">
           <Mascot

@@ -1,6 +1,7 @@
 import { RECORDINGS } from './recordings';
 import { AUDIO_FILES, AUDIO_WORDS } from './manifest.gen';
 import { audioKey } from '../lib/audioKey';
+import { RETIRED_AUDIO_KEYS } from './retired';
 import { speechPronunciation } from './pronounce';
 
 /**
@@ -32,6 +33,7 @@ export const audioStatus = () => ({ recordings: Object.keys(AUDIO_FILES).length 
 
 function recordingFor(text: string): string | null {
   const k = audioKey(text);
+  if (RETIRED_AUDIO_KEYS.has(k)) return null; // says the old mascot name → Web Speech with the new text
   if (RECORDINGS[k]) return RECORDINGS[k];
   const f = manifest[k] ?? AUDIO_FILES[k];
   return f ? new URL(`audio/${f}`, document.baseURI).href : null;

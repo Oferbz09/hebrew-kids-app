@@ -4,7 +4,7 @@ import { pick } from '../lib/hebrew';
 import { PHRASES, resolve, type PhraseKey } from '../data/phrases';
 import { getState } from './store';
 
-export type OwlMood = 'idle' | 'wave' | 'happy' | 'encourage' | 'think';
+export type OwlMood = 'idle' | 'wave' | 'happy' | 'encourage' | 'think' | 'confused';
 export interface OwlState {
   text: string | null;
   mood: OwlMood;

@@ -5,7 +5,7 @@ import { activeLetters } from '../lib/content';
 import { useAppState } from '../state/store';
 import { navigate } from '../lib/router';
 import { fromFinal, syllable } from '../lib/hebrew';
-import owlImg from '../assets/mascot-owl.webp';
+import luluImg from '../assets/mascot-lulu.webp';
 import { bgHome } from '../assets/art';
 
 interface Node {
@@ -60,7 +60,7 @@ export function MapScreen() {
                 <span className="node-label nikud">{n.label}</span>
                 {n.stars > 0 && <span className="map-stamp" aria-hidden>🏅</span>}
                 <span className="node-stars">{'★'.repeat(n.stars)}{'☆'.repeat(3 - n.stars)}</span>
-                {i === current && <img src={owlImg} className="map-owl owl-idle" alt="" />}
+                {i === current && <img src={luluImg} className="map-owl owl-idle" alt="" />}
               </button>
             );
           })}

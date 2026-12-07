@@ -4,13 +4,13 @@
  */
 export const MASCOT = {
   /** Display name with nikud (shown in the speech bubble / home screen). */
-  name: 'פּוּפָּה הַיַּנְשׁוּפָה',
+  name: 'לוּלוּ הַשׁוּעָלָה',
   /** Short name (used in titles). */
-  shortName: 'פּוּפָּה',
+  shortName: 'לוּלוּ',
   /** Image lives in src/assets – replace the file to change the look. */
 };
 
-export const APP_TITLE = 'לוֹמְדִים עִם פּוּפָּה';
+export const APP_TITLE = 'לוֹמְדִים עִם לוּלוּ';
 
 /** How many stars are needed to unlock the next sticker. */
 export const STARS_PER_STICKER = 10;

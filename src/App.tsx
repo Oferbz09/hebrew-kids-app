@@ -21,6 +21,7 @@ import { setSfxEnabled } from './audio/sfx';
 import { owlClear } from './state/owl';
 import { resetConfetti } from './lib/confetti';
 import { UpdateBanner } from './components/UpdateBanner';
+import { TeachLulu } from './screens/TeachLulu';
 
 export default function App() {
   const route = useRoute();
@@ -65,11 +66,14 @@ export default function App() {
     case 'practice':
       screen = <Practice />;
       break;
+    case 'teach':
+      screen = <TeachLulu />;
+      break;
     default:
       screen = <Home />;
   }
   if (!profile.onboarded) screen = <Onboarding />;
-  const showDock = profile.onboarded && section && !['parent', 'practice'].includes(section);
+  const showDock = profile.onboarded && section && !['parent', 'practice', 'teach'].includes(section);
   return (
     <div className="app" dir="rtl">
       <UpdateBanner />

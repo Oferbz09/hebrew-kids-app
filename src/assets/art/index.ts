@@ -34,6 +34,7 @@ import charFish from './char-fish.webp';
 import charButterfly from './char-butterfly.webp';
 import charAlien from './char-alien.webp';
 import charOwl from './char-owl.webp';
+import mascotLulu from '../mascot-lulu.webp';
 
 export { bgHome, bgGarden, bgSea, bgRoom, bgSchool, bgForest, bgNight, bgRain, bgMoon, bgPrizes };
 export { charGirl, charBoy };
@@ -69,6 +70,7 @@ export const ART_CHARS: Record<string, string> = {
   dog: charDog,
   cat: charCat,
   owl: charOwl,
+  fox: mascotLulu,
   hedgehog: charHedgehog,
   rabbit: charRabbit,
   horse: charHorse,

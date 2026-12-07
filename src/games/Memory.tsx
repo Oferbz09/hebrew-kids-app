@@ -11,7 +11,7 @@ import { owlEncourage, owlPraise } from '../state/owl';
 import { burst } from '../lib/confetti';
 import { DIFFICULTY, STARS_PER_ROUND } from '../config';
 import { childLevel } from '../state/store';
-import owlImg from '../assets/mascot-owl.webp';
+import luluImg from '../assets/mascot-lulu.webp';
 
 interface Card {
   id: number;
@@ -119,7 +119,7 @@ export function Memory() {
               data-pair={c.pair}
             >
               <span className="mem-inner">
-                <span className="mem-back"><img src={owlImg} alt="" draggable={false} /></span>
+                <span className="mem-back"><img src={luluImg} alt="" draggable={false} /></span>
                 <span className="mem-front">
                   {c.kind === 'pic' ? <span className="mem-emoji">{c.emoji}</span> : <span className="mem-word nikud">{c.word}</span>}
                 </span>

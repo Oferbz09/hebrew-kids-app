@@ -34,8 +34,8 @@ export default defineConfig(({ mode }) => {
             registerType: 'autoUpdate',
             includeAssets: ['icon-192.png', 'icon-512.png', 'audio/manifest.json'],
             manifest: {
-              name: 'לומדים עם פופה',
-              short_name: 'פופה',
+              name: 'לומדים עם לולו',
+              short_name: 'לולו',
               description: 'לימוד קריאה וכתיבה לכיתה א׳ – אותיות, ניקוד, סיפורים ומשחקים',
               lang: 'he',
               dir: 'rtl',
