@@ -124,11 +124,6 @@ export function FindLetter() {
       <TopBar
         title={<span className="nikud">מְחַפְּשִׂים אוֹת</span>}
         back="games"
-        right={
-          <button className="icon-btn soft" onClick={restart} aria-label="מחדש" data-testid="restart">
-            🔄
-          </button>
-        }
       />
       <NikudChips compact />
       <div className="progress-bar">

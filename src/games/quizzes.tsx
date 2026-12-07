@@ -1,3 +1,4 @@
+import { FitText } from '../components/FitText';
 import React from 'react';
 /** Question generators for the quiz-style games. All respect the selected nikud. */
 import type { Question } from './Quiz';
@@ -24,7 +25,7 @@ function WordWithGap({ word, u, gap }: { word: string; u: Unit; gap: React.React
   const cs = clusters(word);
   const skip = new Set([u.index, ...(u.mater ? [cs.indexOf(u.mater)] : [])]);
   return (
-    <span className="quiz-word nikud">
+    <FitText className="quiz-word nikud">
       {cs.map((c, i) =>
         i === u.index ? (
           <span key={i} className="gap">{gap}</span>
@@ -32,7 +33,7 @@ function WordWithGap({ word, u, gap }: { word: string; u: Unit; gap: React.React
           <span key={i}>{c.text}</span>
         ),
       )}
-    </span>
+    </FitText>
   );
 }
 
@@ -146,17 +147,17 @@ export function pictureMatchQuestions(vowels: VowelId[]): Question[] {
           solved: (
             <>
               <span className="quiz-emoji">{w.emoji}</span>
-              <span className="quiz-word nikud">{w.word}</span>
+              <FitText className="quiz-word nikud">{w.word}</FitText>
             </>
           ),
           solvedSay: w.word,
-          options: opts.map((o) => ({ id: o.word, content: <span className="opt-word nikud">{o.word}</span>, correct: o === w })),
+          options: opts.map((o) => ({ id: o.word, content: <FitText className="opt-word nikud">{o.word}</FitText>, correct: o === w })),
           vowels: w.vowels,
           hiddenAnswer: w.word,
         }
       : {
           key: `pm${qi}`,
-          prompt: <span className="quiz-word nikud">{w.word}</span>,
+          prompt: <FitText className="quiz-word nikud">{w.word}</FitText>,
           solvedSay: w.word,
           options: opts.map((o) => ({ id: o.word, content: <span className="opt-emoji">{o.emoji}</span>, correct: o === w })),
           vowels: w.vowels,
@@ -212,7 +213,7 @@ export function fillWordQuestions(vowels: VowelId[]): Question[] {
         </>
       ),
       solvedSay: s.text,
-      options: shuffle([answer, ...distract]).map((o) => ({ id: o, content: <span className="opt-word nikud">{o}</span>, correct: o === answer })),
+      options: shuffle([answer, ...distract]).map((o) => ({ id: o, content: <FitText className="opt-word nikud">{o}</FitText>, correct: o === answer })),
       vowels: s.vowels,
     };
   });
@@ -234,7 +235,8 @@ export function listenQuestions(vowels: VowelId[]): Question[] {
       const opts = shuffle([pickS, ...distract]);
       out.push({
         key: `ln${qi}${pickS.text}`,
-        prompt: <span className="quiz-emoji huge" data-testid="listen-prompt">👂</span>,
+        prompt: <span className="listen-label nikud" data-testid="listen-prompt">שִׁמְעוּ וּבַחֲרוּ</span>,
+        bigSpeaker: true,
         autoSay: pickS.text,
         autoSpeech: pickS.speech,
         promptSay: pickS.text,
@@ -256,7 +258,8 @@ export function listenQuestions(vowels: VowelId[]): Question[] {
       const name = LETTER_BY_ID[correct]?.name ?? correct;
       out.push({
         key: `ll${qi}${correct}`,
-        prompt: <span className="quiz-emoji huge" data-testid="listen-prompt">👂</span>,
+        prompt: <span className="listen-label nikud" data-testid="listen-prompt">שִׁמְעוּ וּבַחֲרוּ</span>,
+        bigSpeaker: true,
         autoSay: name,
         promptSay: name,
         solvedSay: name,
@@ -310,7 +313,7 @@ export function oddOneQuestions(vowels: VowelId[]): Question[] {
       solved: (
         <>
           <span className="quiz-emoji">{odd.emoji}</span>
-          <span className="quiz-word nikud">{odd.word}</span>
+          <FitText className="quiz-word nikud">{odd.word}</FitText>
         </>
       ),
       solvedSay: odd.word,
@@ -319,7 +322,7 @@ export function oddOneQuestions(vowels: VowelId[]): Question[] {
         content: (
           <span className="opt-odd">
             <span className="opt-emoji">{o.emoji}</span>
-            <span className="opt-word nikud">{o.word}</span>
+            <FitText className="opt-word nikud">{o.word}</FitText>
           </span>
         ),
         correct: o.word === odd.word,

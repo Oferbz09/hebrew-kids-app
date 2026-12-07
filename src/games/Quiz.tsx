@@ -23,6 +23,8 @@ export interface QOption {
 export interface Question {
   key: string;
   prompt: ReactNode;
+  /** listening game: a large play-sound button instead of a picture */
+  bigSpeaker?: boolean;
   /** Instruction or listening-game target, spoken automatically when the question appears. Never the hidden reading answer. */
   autoSay?: string;
   autoSpeech?: string;
@@ -141,11 +143,6 @@ export function Quiz({ gameId, title, generate }: Props) {
       <TopBar
         title={title}
         back="games"
-        right={
-          <button className="icon-btn soft" onClick={restart} aria-label="מחדש" data-testid="restart">
-            🔄
-          </button>
-        }
       />
       <NikudChips compact />
       <div className="progress-bar" aria-label="התקדמות">
@@ -153,20 +150,37 @@ export function Quiz({ gameId, title, generate }: Props) {
           <span key={k} className={`pb-dot ${k < i || (k === i && solved) ? 'on' : ''} ${k === i ? 'cur' : ''}`} />
         ))}
       </div>
-      <div className="quiz-prompt pop-in" key={q.key} data-testid="quiz-prompt" data-solved={solved ? "1" : "0"}>
-        {solved && q.solved ? q.solved : q.prompt}
-        {(q.autoSay || (solved && q.solvedSay) || q.promptSay || q.hearSay) && (
-          <button
-            className="icon-btn soft speak-btn"
-            onClick={() => {
-              if (solved && q.solvedSay) void speak(q.solvedSay);
-              else void speak((q.hearSay ?? q.autoSay ?? q.promptSay)!, { speechText: q.autoSpeech ?? q.hearSpeech });
-            }}
-            aria-label="השמע"
-            data-testid="prompt-speaker"
-          >
-            🔊
-          </button>
+      <div className={`quiz-prompt pop-in ${q.bigSpeaker ? 'listen' : ''}`} key={q.key} data-testid="quiz-prompt" data-solved={solved ? "1" : "0"}>
+        {q.bigSpeaker ? (
+          <>
+            <button
+              type="button"
+              className="big-speaker"
+              onClick={() => void speak((q.hearSay ?? q.autoSay ?? q.promptSay)!, { speechText: q.autoSpeech ?? q.hearSpeech })}
+              aria-label="השמע"
+              data-testid="prompt-speaker"
+            >
+              <span aria-hidden>🔊</span>
+            </button>
+            {q.prompt}
+          </>
+        ) : (
+          <>
+            {solved && q.solved ? q.solved : q.prompt}
+            {(q.autoSay || (solved && q.solvedSay) || q.promptSay || q.hearSay) && (
+              <button
+                className="icon-btn soft speak-btn"
+                onClick={() => {
+                  if (solved && q.solvedSay) void speak(q.solvedSay);
+                  else void speak((q.hearSay ?? q.autoSay ?? q.promptSay)!, { speechText: q.autoSpeech ?? q.hearSpeech });
+                }}
+                aria-label="השמע"
+                data-testid="prompt-speaker"
+              >
+                🔊
+              </button>
+            )}
+          </>
         )}
       </div>
       <div className={`quiz-options ${q.optionClass ?? ''}`} key={`o${q.key}`}>

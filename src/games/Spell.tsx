@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { FitText } from '../components/FitText';
 import { TopBar } from '../components/TopBar';
 import { NikudChips } from '../components/NikudChips';
 import { RoundComplete } from '../components/RoundComplete';
@@ -122,11 +123,6 @@ export function Spell() {
       <TopBar
         title={<span className="nikud">בּוֹנִים מִלָּה</span>}
         back="games"
-        right={
-          <button className="icon-btn soft" onClick={restart} aria-label="מחדש" data-testid="restart">
-            🔄
-          </button>
-        }
       />
       <NikudChips compact />
       <div className="progress-bar">
@@ -137,7 +133,7 @@ export function Spell() {
       <div className="quiz-prompt pop-in" data-testid="quiz-prompt" data-solved={solved ? '1' : '0'}>
         <span className="quiz-emoji huge" data-testid="spell-picture">{r.emoji}</span>
         {solved ? (
-          <span className="quiz-word nikud">{r.word}</span>
+          <FitText className="quiz-word nikud">{r.word}</FitText>
         ) : (
           <span className="spell-slots" data-testid="spell-slots">
             {r.letters.map((_, k) => (
@@ -146,6 +142,21 @@ export function Spell() {
               </span>
             ))}
           </span>
+        )}
+        {!solved && (
+          <button
+            type="button"
+            className="spell-clear"
+            disabled={built.length === 0}
+            onClick={() => {
+              sfx.tap();
+              setBuilt([]);
+              setWrong(new Set());
+            }}
+            data-testid="spell-clear"
+          >
+            <span className="nikud">נַקֵּה</span>
+          </button>
         )}
       </div>
       <div className="spell-tiles" data-testid="spell-tiles">

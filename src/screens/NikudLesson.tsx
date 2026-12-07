@@ -1,3 +1,4 @@
+import { FitText } from '../components/FitText';
 import { useEffect, useMemo, useState } from 'react';
 import { TopBar } from '../components/TopBar';
 import { LessonCta, LessonDots } from '../components/LessonChrome';
@@ -286,9 +287,9 @@ export function NikudLesson({ id }: { id: string }) {
             <>
               <div className="read-card">
                 {readDone && <span className="quiz-emoji">{readWords[readI].emoji}</span>}
-                <span className="quiz-word nikud" data-testid="read-word">
+                <FitText className="quiz-word nikud" data-testid="read-word">
                   {readWords[readI].word}
-                </span>
+                </FitText>
               </div>
               {!readDone ? (
                 <button type="button" className="big-btn green" onClick={onReadDone} data-testid="read-done">

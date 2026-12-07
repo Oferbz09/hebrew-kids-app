@@ -100,11 +100,6 @@ export function Memory() {
       <TopBar
         title={<span>🃏 {matched.size}/{PAIRS}</span>}
         back="games"
-        right={
-          <button className="icon-btn soft" onClick={restart} aria-label="מחדש" data-testid="restart">
-            🔄
-          </button>
-        }
       />
       <NikudChips compact />
       <div className="memory-grid" data-testid="memory-grid" data-n={cards.length}>

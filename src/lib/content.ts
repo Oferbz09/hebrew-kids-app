@@ -2,7 +2,8 @@ import { BASE_LETTERS } from '../data/letters';
 import type { VowelId } from '../data/nikud';
 import { SERIES, STORIES, type Series, type Story } from '../data/stories';
 import { WORDS, type WordItem } from '../data/words';
-import { fromFinal, syllable, syllableSpeech, textVowels, wordVowels, stripNikud } from './hebrew';
+import { fromFinal, syllable, syllableSpeech, wordVowels, stripNikud } from './hebrew';
+import { storyVowels } from './sight';
 import { getState } from '../state/store';
 
 export interface WordEntry extends WordItem {
@@ -20,7 +21,7 @@ export interface StoryEntry extends Story {
 }
 export const STORY_ENTRIES: StoryEntry[] = STORIES.map((s) => ({
   ...s,
-  vowels: textVowels([s.title, ...s.pages.map((p) => p.text), s.quiz.question, ...s.quiz.options.map((o) => o.text)].join(' ')),
+  vowels: storyVowels([s.title, ...s.pages.map((p) => p.text), s.quiz.question, ...s.quiz.options.map((o) => o.text)].join(' ')),
 }));
 
 /** How many of the item's vowels are NOT in the selection (0 = perfect match). */
@@ -89,7 +90,7 @@ export function sentencesFor(selected: VowelId[], min = 6): Sentence[] {
           seen.add(t);
           return true;
         })
-        .map((t) => ({ text: t, emoji: p.actors[0], vowels: textVowels(t) })),
+        .map((t) => ({ text: t, emoji: p.actors[0], vowels: storyVowels(t) })),
     ),
   );
   const exact = all.filter((s) => extraVowels(s.vowels, selected) === 0);

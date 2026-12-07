@@ -134,11 +134,6 @@ export function Catch() {
       <TopBar
         title={<span>🧺 {score}/{GOAL}</span>}
         back="games"
-        right={
-          <button className="icon-btn soft" onClick={restart} aria-label="מחדש" data-testid="restart">
-            🔄
-          </button>
-        }
       />
       <div className="game-head">
         <ModeToggle mode={mode} onChange={setMode} />

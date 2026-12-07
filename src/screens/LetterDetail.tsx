@@ -232,14 +232,16 @@ export function LetterDetail({ id }: { id: string }) {
           </div>
         )}
 
-        <div className="row nav-row" data-testid="letter-nav">
-          <button type="button" className="icon-btn" onClick={() => goLetter(-1)} aria-label="הקודמת" data-testid="prev-letter">
-            <ArrowIcon />
-          </button>
-          <button type="button" className="icon-btn" onClick={() => goLetter(1)} aria-label="הבאה" data-testid="next-letter">
-            <ArrowIcon flip />
-          </button>
-        </div>
+        {step === 0 && (
+          <div className="row nav-row" data-testid="letter-nav">
+            <button type="button" className="icon-btn" onClick={() => goLetter(-1)} aria-label="הקודמת" data-testid="prev-letter">
+              <ArrowIcon />
+            </button>
+            <button type="button" className="icon-btn" onClick={() => goLetter(1)} aria-label="הבאה" data-testid="next-letter">
+              <ArrowIcon flip />
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
